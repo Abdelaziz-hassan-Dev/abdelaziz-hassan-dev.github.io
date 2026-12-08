@@ -46,7 +46,7 @@ _Revision (2026-12-08): removed "looking to join a small team that ships real pr
 
 1. **Education:** B.Sc. Computer Engineering — Altınbaş University
 2. **Core Focus:** Real-Time Firmware — STM32, ESP32 & FreeRTOS
-3. **Leadership:** Team Leader — Teknofest UAV (6 members)
+3. **Leadership:** Team & Software Lead — Teknofest UAV (6 members)
 4. **Recognition:** Academic Excellence — İlim Talebesi Vakfı
 
 ---
@@ -91,23 +91,34 @@ _Revision (2026-12-08): removed "looking to join a small team that ships real pr
 
 ---
 
-## 4. Experience & Education Timeline — Status: ✅ Approved (2026-12-08)
+## 4. Experience & Education Timeline — Status: ✅ Approved (2026-12-08, updated with Featured Teknofest Card)
 
 - **Section heading:** `Experience & Education`
 
-1. **`02/2026 – 05/2026` · Team Leader — Teknofest Rotary-Wing UAV Competition**
-   > Led a 6-member team through the preliminary design phase of an autonomous rotary-wing UAV; conducted a flight-controller trade-off study and validated mission logic in PX4 and Gazebo SITL.
+### 4.1 Featured Experience Card — Teknofest Rotary-Wing UAV Competition
+- **Meta:** `Preliminary Design & Simulation · Team of 6 · 02/2026 – 05/2026`
+- **Role & Organization:** `Team Leader & Software Lead — Teknofest Rotary-Wing UAV Competition`
+- **Summary:**
+  > Led a 6-member multidisciplinary team through the Preliminary Design Report (PDR) phase of an autonomous rotary-wing UAV. Although the team did not advance to the flight finals, the submitted PDR scored 8/10 on the software section and earned near-full marks across the project timetable, equipment plan, and team-structure sections.
+- **Structured Contributions:**
+  - **Software, Algorithms & Simulation (8/10 PDR):** Led the software sub-team, contributed to algorithm selection and hardware–software compatibility trade-offs (flight controller and onboard stack), and validated takeoff and waypoint mission logic in PX4, Gazebo Sim, and QGroundControl SITL.
+  - **Long-Horizon Project Planning:** Built a 3–4 month forward timetable, equipment/BOM plan, and team organization diagram — a planning discipline that directly shaped how I scope and execute subsequent engineering projects.
+  - **Cross-Background Leadership:** Coordinated 6 members from diverse backgrounds, aligned deliverables across sub-teams, and maintained strict adherence to competition deadlines.
+- **Pills:** `Team & Software Lead` `PDR: 8/10 Software` `PX4 & Gazebo SITL` `QGroundControl` `Hardware–Software Trade-off` `3–4 Month Roadmapping`
+- **Visual:** `assets/experience/teknofest-sitl.png` — Caption: `PX4 SITL, Gazebo Sim (x500_0) & QGroundControl mission validation`
 
-2. **`08/2025 – 10/2025` · Embedded Systems Trainee — Nwat-Alnahda**
+### 4.2 Chronological Entries
+
+1. **`08/2025 – 10/2025` · Embedded Systems Trainee — Nwat-Alnahda**
    > Completed intensive STM32 firmware training covering interrupts, hardware timers, PWM, UART, and USB CDC communication.
 
-3. **`08/2025` · Academic Excellence Recognition — İlim Talebesi Vakfı**
+2. **`08/2025` · Academic Excellence Recognition — İlim Talebesi Vakfı**
    > Recognized for academic performance among university students in Istanbul.
 
-4. **`2022 – 2026` · B.Sc. in Computer Engineering — Altınbaş University, Istanbul**
+3. **`2022 – 2026` · B.Sc. in Computer Engineering — Altınbaş University, Istanbul**
    > _(Note: GPA `3.14` is kept in the CV only per `01_requirements.md` §4.)_
 
-5. **`06/2023 – 09/2023` · Freelance Data Analyst — Upwork**
+4. **`06/2023 – 09/2023` · Freelance Data Analyst — Upwork**
    > Delivered client spreadsheets, dashboards, and forecasting models in Excel.
 
 ---

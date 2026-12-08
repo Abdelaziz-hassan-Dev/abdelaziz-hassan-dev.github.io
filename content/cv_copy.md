@@ -45,8 +45,8 @@
 
 ### EXPERIENCE
 
-**Team Leader**, Teknofest Rotary-Wing UAV Competition | `02/2026 – 05/2026`
-Led a 6-member team through the preliminary design phase of an autonomous rotary-wing UAV; conducted a flight-controller trade-off study and validated mission logic in PX4 and Gazebo SITL.
+**Team Leader & Software Lead**, Teknofest Rotary-Wing UAV Competition | `02/2026 – 05/2026`
+Led a 6-member team and its software sub-team through the Preliminary Design Report (PDR) phase, scoring 8/10 on software (algorithm selection & hardware–software trade-offs) and near-full marks on project planning.
 
 **Embedded Systems Trainee**, Nwat-Alnahda | `08/2025 – 10/2025`
 Completed intensive STM32 firmware training covering interrupts, hardware timers, PWM, UART, and USB CDC communication.

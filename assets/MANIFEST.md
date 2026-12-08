@@ -97,7 +97,7 @@ Earlier Work card on the home page (links to GitHub).
 
 | File | Priority | Recommended Format / Notes | Status |
 | :--- | :--- | :--- | :---: |
-| `assets/experience/teknofest-sitl.png` | Optional | Ubuntu Linux screenshot running PX4 SITL (`commander takeoff`), Gazebo Sim (`x500_0`), and QGroundControl | ✅ |
+| `assets/experience/teknofest-sitl.png` | Recommended (Active in Featured Experience Card) | Ubuntu Linux screenshot running PX4 SITL (`commander takeoff`), Gazebo Sim (`x500_0`), and QGroundControl | ✅ |
 
 ---
 

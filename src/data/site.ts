@@ -44,7 +44,7 @@ export const highlights: HighlightItem[] = [
   },
   {
     label: 'Leadership',
-    title: 'Team Leader',
+    title: 'Team & Software Lead',
     detail: 'Teknofest UAV (6 members)',
   },
   {
@@ -66,6 +66,62 @@ export const earlierWork = {
     'Arduino Uno wired with a TCS3200 color sensor and an I2C LCD reading Color Sensor Ready',
 } as const;
 
+export interface FeaturedExperienceBullet {
+  label: string;
+  text: string;
+}
+
+export interface FeaturedExperience {
+  period: string;
+  meta: string;
+  role: string;
+  organization: string;
+  summary: string;
+  bullets: FeaturedExperienceBullet[];
+  pills: string[];
+  visual: {
+    src: string;
+    alt: string;
+    caption: string;
+  };
+}
+
+export const featuredExperience: FeaturedExperience = {
+  period: '02/2026 – 05/2026',
+  meta: 'Preliminary Design & Simulation · Team of 6 · 02/2026 – 05/2026',
+  role: 'Team Leader & Software Lead',
+  organization: 'Teknofest Rotary-Wing UAV Competition',
+  summary:
+    'Led a 6-member multidisciplinary team through the Preliminary Design Report (PDR) phase of an autonomous rotary-wing UAV. Although the team did not advance to the flight finals, the submitted PDR scored 8/10 on the software section and earned near-full marks across the project timetable, equipment plan, and team-structure sections.',
+  bullets: [
+    {
+      label: 'Software, Algorithms & Simulation (8/10 PDR)',
+      text: 'Led the software sub-team, contributed to algorithm selection and hardware–software compatibility trade-offs (flight controller and onboard stack), and validated takeoff and waypoint mission logic in PX4, Gazebo Sim, and QGroundControl SITL.',
+    },
+    {
+      label: 'Long-Horizon Project Planning',
+      text: 'Built a 3–4 month forward timetable, equipment/BOM plan, and team organization diagram — a planning discipline that directly shaped how I scope and execute subsequent engineering projects.',
+    },
+    {
+      label: 'Cross-Background Leadership',
+      text: 'Coordinated 6 members from diverse backgrounds, aligned deliverables across sub-teams, and maintained strict adherence to competition deadlines.',
+    },
+  ],
+  pills: [
+    'Team & Software Lead',
+    'PDR: 8/10 Software',
+    'PX4 & Gazebo SITL',
+    'QGroundControl',
+    'Hardware–Software Trade-off',
+    '3–4 Month Roadmapping',
+  ],
+  visual: {
+    src: 'assets/experience/teknofest-sitl.png',
+    alt: 'Ubuntu Linux desktop running PX4 Autopilot SITL takeoff terminal, Gazebo Sim 3D quadcopter world, default.sdf physics config, and QGroundControl live mission telemetry',
+    caption: 'PX4 SITL, Gazebo Sim (x500_0) & QGroundControl mission validation',
+  },
+};
+
 export interface TimelineEntry {
   period: string;
   role: string;
@@ -74,13 +130,6 @@ export interface TimelineEntry {
 }
 
 export const timelineEntries: TimelineEntry[] = [
-  {
-    period: '02/2026 – 05/2026',
-    role: 'Team Leader',
-    organization: 'Teknofest Rotary-Wing UAV Competition',
-    summary:
-      'Led a 6-member team through the preliminary design phase of an autonomous rotary-wing UAV; conducted a flight-controller trade-off study and validated mission logic in PX4 and Gazebo SITL.',
-  },
   {
     period: '08/2025 – 10/2025',
     role: 'Embedded Systems Trainee',

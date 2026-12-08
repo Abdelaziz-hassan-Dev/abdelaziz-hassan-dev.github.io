@@ -116,7 +116,7 @@
    * **4 Items (exact §5 order):**
      1. `Education` → `B.Sc. Computer Engineering` · `Altınbaş University`
      2. `Core Focus` → `Real-Time Firmware` · `STM32, ESP32 & FreeRTOS`
-     3. `Leadership` → `Team Leader` · `Teknofest UAV (6 members)`
+     3. `Leadership` → `Team & Software Lead` · `Teknofest UAV (6 members)`
      4. `Recognition` → `Academic Excellence` · `İlim Talebesi Vakfı`
 
 3. **Projects Section (`#projects`)**
@@ -133,8 +133,11 @@
 
 4. **Experience & Education Timeline (`#experience`)**
    * **Header:** `H2` `"Experience & Education"`.
-   * **Layout:** 5 clean rows separated by subtle borders or left timeline rail. Desktop: 2-column (`180px` monospace date column on left, Role + Organization + 1–2 line summary on right). Mobile: date stacked directly above Role.
-   * **Content:** Exact 5 approved entries from `content/home_copy.md` §4. GPA is omitted on the site (CV only).
+   * **Featured Leadership & Systems Card (Top of Section):**
+     * Bordered editorial card (`rounded-2xl`, `bg-card`, `1px` border) highlighting **Team Leader & Software Lead — Teknofest Rotary-Wing UAV Competition** (`02/2026 – 05/2026`).
+     * Desktop: 12-column split (`7 cols` structured text + 3 labeled bullets + monospace pills on left; `5 cols` `assets/experience/teknofest-sitl.png` via `AssetFrame` with `aspect="natural"` and caption on right). Mobile: stacked.
+   * **Remaining Timeline Rows:** 4 clean rows separated by subtle borders. Desktop: 2-column (`180px` monospace date column on left, Role + Organization + 1–2 line summary on right). Mobile: date stacked directly above Role.
+   * **Content:** Exact approved entries from `content/home_copy.md` §4. GPA is omitted on the site (CV only).
 
 5. **Skills Section (`#skills`)**
    * **Header:** `H2` `"Technical Skills"`.
