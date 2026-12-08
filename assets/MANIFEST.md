@@ -60,8 +60,8 @@ Matches route `/projects/fire-monitoring`.
 
 | File | Priority | Recommended Format / Notes | Status |
 | :--- | :--- | :--- | :---: |
-| `assets/projects/fire-monitoring/hero.jpg` | **Required** | Real camera photo of the physical ESP32 + sensors hardware setup (renders `<AssetFrame />` placeholder during Week 3 build) | ⏳ |
-| `assets/projects/fire-monitoring/architecture.png` | Recommended | System block diagram (DHT22 + IR Flame + MQ-2 → ESP32 → Telegram / Firebase / Sheets → Dashboard). _(Renamed from `hero.png` on 2026-12-08.)_ | ✅ |
+| `assets/projects/fire-monitoring/architecture.png` | **Required (V1 Hero)** | System block diagram (DHT22 + IR Flame + MQ-2 → ESP32 → Telegram / Firebase / Sheets → Dashboard). _(Approved 2026-12-08 as V1 card & hero visual while physical camera photo `hero.jpg` is deferred to V1.1.)_ | ✅ |
+| `assets/projects/fire-monitoring/hero.jpg` | Deferred (`V1.1`) | Real camera photo of the physical ESP32 + sensors hardware setup (deferred to future update per owner decision 2026-12-08) | ⏳ |
 | `assets/projects/fire-monitoring/code-structure.png` | Optional | PlatformIO project directory tree screenshot (`CE492-Project/`). _(Renamed from `architecture.png` on 2026-12-08.)_ | ✅ |
 | `assets/projects/fire-monitoring/dashboard.png` | Recommended | Live web dashboard screenshot (Temperature, Humidity, Fire Status, Gas Status) | ✅ |
 | `assets/projects/fire-monitoring/wiring.jpg` | Recommended | Breadboard wiring diagram (copied from repo `assets/wiring_diagram.jpg`) | ✅ |
@@ -110,8 +110,8 @@ Earlier Work card on the home page (links to GitHub).
 ---
 
 ## Launch Readiness Summary
-- **Required assets accepted (`✅`):** 3 / 4 (`portrait.jpg`, `ball-balancing/hero.jpg`, `cv.pdf`)
-- **Required assets still pending (`⏳`):**
-  1. `assets/projects/fire-monitoring/hero.jpg` — need 1 real camera photo of the physical ESP32 + sensors hardware (current `hero.png` is an illustrated block diagram)
+- **Required V1 assets accepted (`✅`):** 4 / 4 (`portrait.jpg`, `fire-monitoring/architecture.png`, `ball-balancing/hero.jpg`, `cv.pdf`)
+- **Deferred to V1.1 (`⏳`):**
+  1. `assets/projects/fire-monitoring/hero.jpg` — physical camera photo of ESP32 + sensors hardware (deferred 2026-12-08; `architecture.png` active in V1)
 - **Before Week 4 launch:**
   - Add live portfolio URL (`abdelaziz-hassan-dev.github.io`) to FlowCV header and re-export `cv.pdf` once the site is deployed

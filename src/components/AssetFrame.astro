@@ -16,6 +16,8 @@ interface Props {
   kind?: 'image' | 'video';
   /** Frame aspect preset */
   aspect?: 'portrait' | 'card' | 'hero' | 'natural' | 'thumb' | 'video-portrait' | 'video-landscape';
+  /** Object fit override ('cover' for photos, 'contain' for diagrams) */
+  fit?: 'cover' | 'contain';
   /** Image loading mode */
   loading?: 'eager' | 'lazy';
   /** Responsive widths for Astro image optimizer */
@@ -38,6 +40,7 @@ const {
   caption,
   kind,
   aspect = 'natural',
+  fit,
   loading = 'lazy',
   widths = [480, 768, 1024, 1440],
   sizes = '(min-width: 1024px) 896px, 100vw',
@@ -95,7 +98,9 @@ const placeholderMinHeight: Record<NonNullable<Props['aspect']>, string> = {
   'video-landscape': 'aspect-video',
 };
 
-const isImageFill = aspect === 'portrait' || aspect === 'card' || aspect === 'thumb';
+const resolvedFit =
+  fit ?? (aspect === 'portrait' || aspect === 'card' || aspect === 'thumb' ? 'cover' : 'contain');
+const hasFixedAspect = aspect !== 'natural';
 const fileNameLabel = path.basename(cleanSrc);
 ---
 
@@ -119,7 +124,11 @@ const fileNameLabel = path.basename(cleanSrc);
             fetchpriority={loading === 'eager' ? 'high' : 'auto'}
             class:list={[
               'w-full transition-transform duration-150',
-              isImageFill ? 'h-full object-cover' : 'h-auto object-contain',
+              resolvedFit === 'cover'
+                ? 'h-full object-cover'
+                : hasFixedAspect
+                  ? 'h-full object-contain p-2 bg-white'
+                  : 'h-auto object-contain',
             ]}
           />
         </div>

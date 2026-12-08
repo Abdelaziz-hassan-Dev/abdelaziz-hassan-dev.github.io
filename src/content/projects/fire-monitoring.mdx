@@ -17,9 +17,10 @@ quickSpecs:
   githubUrl: "https://github.com/Abdelaziz-hassan-Dev/IoT_Fire_Gas_Temperature_Monitor"
   hasDemoAnchor: true
 heroVisual:
-  src: "assets/projects/fire-monitoring/hero.jpg"
-  alt: "ESP32 prototype wired with DHT22 temperature/humidity, IR flame, and MQ-2 gas/smoke sensors"
-  caption: "ESP32 prototype wired with DHT22 temperature/humidity, IR flame, and MQ-2 gas/smoke sensors."
+  src: "assets/projects/fire-monitoring/architecture.png"
+  alt: "System architecture diagram showing DHT22, IR flame sensor, and MQ-2 gas sensor connected to ESP32 routing data to Telegram, Google Firebase Realtime Database, Google Sheets, and the real-time web dashboard"
+  caption: "Data flow from the three sensors on ESP32 out to Telegram, Firebase RTDB (syncing the Netlify web dashboard), and Google Sheets."
+  fit: "contain"
 nextCaseStudy:
   slug: "ball-balancing"
   label: "Ball Balancing Robot (STM32 Real-Time PID Firmware)"
@@ -39,14 +40,7 @@ In that situation, I did not need a complicated control panel — I was in the n
 
 ## 2. System Architecture
 
-<div class="not-prose my-8 max-w-4xl">
-  <AssetFrame
-    src="assets/projects/fire-monitoring/architecture.png"
-    alt="System architecture diagram showing DHT22, IR flame sensor, and MQ-2 gas sensor connected to ESP32 routing data to Telegram, Google Firebase Realtime Database, Google Sheets, and the real-time web dashboard"
-    caption="Data flow from the three sensors on ESP32 out to Telegram, Firebase RTDB (syncing the Netlify web dashboard), and Google Sheets."
-    aspect="natural"
-  />
-</div>
+{/* architecture.png is displayed as heroVisual above in V1 while physical hero.jpg is deferred to V1.1 */}
 
 Every `2000 ms` (`SYSTEM_TICK_INTERVAL`), the ESP32 samples all three sensors and routes data across three external channels, each chosen for a distinct job:
 

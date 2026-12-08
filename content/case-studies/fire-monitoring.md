@@ -21,8 +21,8 @@
 | Sole Developer (End-to-End) | ESP32 DevKit V1, DHT22, IR Flame, MQ-2 | C/C++, FreeRTOS, HTTPS OTA, Firebase RTDB, Telegram Bot API | [GitHub Repo ↗](https://github.com/Abdelaziz-hassan-Dev/IoT_Fire_Gas_Temperature_Monitor) · [Watch Demo ↓](#results) |
 
 ### Hero Visual
-- **Asset:** `assets/projects/fire-monitoring/hero.jpg` *(pending real camera photo of physical breadboard/prototype per `assets/MANIFEST.md`; renders `<AssetFrame />` placeholder during development)*
-- **Caption:** `ESP32 prototype wired with DHT22 temperature/humidity, IR flame, and MQ-2 gas/smoke sensors.`
+- **Asset:** `assets/projects/fire-monitoring/architecture.png` *(approved 2026-12-08 as V1 hero & card visual while physical camera photo `hero.jpg` is deferred to V1.1 per `assets/MANIFEST.md`)*
+- **Caption:** `Data flow from the three sensors on ESP32 out to Telegram, Firebase RTDB (syncing the Netlify web dashboard), and Google Sheets.`
 
 ---
 

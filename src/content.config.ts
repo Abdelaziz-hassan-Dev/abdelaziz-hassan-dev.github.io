@@ -21,6 +21,7 @@ const projects = defineCollection({
       src: z.string(),
       alt: z.string(),
       caption: z.string(),
+      fit: z.enum(['cover', 'contain']).optional(),
     }),
     nextCaseStudy: z.object({
       slug: z.string(),

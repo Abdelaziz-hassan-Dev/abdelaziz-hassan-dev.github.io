@@ -118,7 +118,8 @@ const { data } = entry;
           src={data.heroVisual.src}
           alt={data.heroVisual.alt}
           caption={data.heroVisual.caption}
-          aspect="hero"
+          aspect={data.heroVisual.fit === 'contain' ? 'natural' : 'hero'}
+          fit={data.heroVisual.fit}
           loading="eager"
           widths={[480, 768, 1024, 1440]}
           sizes="(min-width: 1024px) 896px, 100vw"

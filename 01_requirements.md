@@ -49,6 +49,7 @@ Land a **full-time Embedded Systems / IoT role in Turkey** as a 2026 Computer En
 * Turkish version (after review by a native speaker; unreviewed Turkish is never published)
 * Dark mode toggle
 * Custom domain (e.g., `abdelazizhassan.dev`)
+* Physical camera photo of the assembled Fire/Gas/Temp ESP32 hardware (`assets/projects/fire-monitoring/hero.jpg`; V1 uses `architecture.png` per owner decision on 2026-12-08)
 * Relay or actuation upgrade to the heater module (would allow renaming it a "Safety" system)
 
 ### Explicitly Out
@@ -199,6 +200,6 @@ Repos:
 - [x] LinkedIn URL
 - [x] Portrait photo (`assets/profile/portrait.jpg`, reviewed & accepted 2026-12-08)
 - [x] Ball balancing photos / video (`hero.jpg` & `demo.mp4` accepted; teammate consent confirmed 2026-12-08 for `with_project.jpeg` & `certificate.jpeg`)
-- [ ] Real camera photo of physical Fire/Gas/Temp ESP32 hardware (`assets/projects/fire-monitoring/hero.jpg`)
+- [x] Real camera photo of physical Fire/Gas/Temp ESP32 hardware (`assets/projects/fire-monitoring/hero.jpg`) — *Deferred to V1.1 on 2026-12-08; `architecture.png` approved as V1 hero & card visual.*
 - [x] Manual GitHub UI settings & CV update (`IoT_Fire_Gas_Temperature_Monitor` renamed & configured; `assets/cv/cv.pdf` verified & accepted 2026-12-08; at Week 4 launch re-export `cv.pdf` with live portfolio URL + `"control modeling,"` wording in Ball Balancing bullet)
 
