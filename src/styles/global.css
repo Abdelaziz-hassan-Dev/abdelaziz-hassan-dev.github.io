@@ -54,9 +54,9 @@
     overflow-x: hidden;
   }
 
-  /* Keyboard focus rings (portfolio_design_system.md §7) */
+  /* Keyboard focus rings (WCAG 2.1 SC 1.4.11 >= 3:1 contrast on light & dark surfaces) */
   :focus-visible {
-    outline: 2px solid var(--accent-primary);
+    outline: 2px solid var(--accent-text);
     outline-offset: 2px;
     border-radius: 4px;
   }

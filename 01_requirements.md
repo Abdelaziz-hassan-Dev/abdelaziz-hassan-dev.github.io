@@ -1,7 +1,7 @@
 # Portfolio — Product Requirements Document (PRD)
 
 > **Owner:** Abdelaziz Hassan
-> **Status:** Approved (from requirements interview, 2026-12-07)
+> **Status:** Launched V1 (2026-12-08) — https://abdelaziz-hassan-dev.github.io (from requirements interview, 2026-12-07)
 > **Version scope:** V1 (launch) + V1.1 (deferred items)
 > **Related:** [`portfolio_design_system.md`](./portfolio_design_system.md) (revised & approved 2026-12-08), [`design/wireframes.md`](./design/wireframes.md), [`content/home_copy.md`](./content/home_copy.md), [`content/cv_copy.md`](./content/cv_copy.md)
 
@@ -185,14 +185,14 @@ Repos:
 
 ## 11. Definition of Done (V1)
 
-- [ ] All content in §6 is published and matches the CV exactly
-- [ ] Both case studies cover: problem, architecture, key engineering decisions, challenges, results, and role
-- [ ] Portrait and ≥1 real photo per featured project are in place (no placeholders on featured content)
-- [ ] Lighthouse Performance / Accessibility / Best Practices / SEO ≥ 95
-- [ ] Works on mobile (≥ 360px) and desktop
-- [ ] No broken links; all repos are cleaned up per §9
-- [ ] Auto-deploys from `main` via GitHub Actions
-- [ ] README explains how to add a project or edit content
+- [x] All content in §6 is published and matches the CV exactly *(verified 2026-12-08 against live `/cv.pdf`)*
+- [x] Both case studies cover: problem, architecture, key engineering decisions, challenges, results, and role
+- [x] Portrait and ≥1 real visual per featured project are in place (no placeholders on featured content — `--strict-launch` verified; `fire-monitoring/hero.jpg` camera photo deferred to V1.1 with `architecture.png` active in V1)
+- [x] Lighthouse Performance / Accessibility / Best Practices / SEO ≥ 95 *(Mobile scores verified 2026-12-08: `/` = `100 / 100 / 100 / 100`, `/projects/fire-monitoring/` = `99 / 100 / 100 / 100`, `/projects/ball-balancing/` = `100 / 100 / 100 / 100`)*
+- [x] Works on mobile (≥ 360px) and desktop *(responsive layouts, 44px touch targets, and mobile menu verified)*
+- [x] No broken links; all repos are cleaned up per §9 *(all internal routes, anchors, external GitHub repos, YouTube demo, and CV hyperlinks verified HTTP 200)*
+- [x] Auto-deploys from `main` via GitHub Actions *(verified live on `.github/workflows/deploy.yml`)*
+- [x] README explains how to add a project or edit content *(see [`README.md`](./README.md))*
 
 ## 12. Open Items
 

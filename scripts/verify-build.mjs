@@ -13,6 +13,7 @@ const requiredFiles = [
   '404.html',
   'cv.pdf',
   'favicon.svg',
+  'robots.txt',
   'sitemap-index.xml',
 ];
 
