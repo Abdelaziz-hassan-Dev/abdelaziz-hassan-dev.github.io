@@ -1,0 +1,53 @@
+---
+import { siteMeta } from '../data/site';
+import { useTranslations } from '../i18n/ui';
+
+const t = useTranslations('en');
+---
+
+<footer class="border-t border-line-subtle bg-page">
+  <div class="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-ink-muted">
+      <a
+        href="/"
+        aria-label={`${siteMeta.owner} — Home`}
+        class="font-mono font-bold text-ink-primary transition-opacity duration-150 hover:opacity-85"
+      >
+        <span>{siteMeta.wordmark}</span><span class="text-accent" aria-hidden="true">_</span>
+      </a>
+      <span aria-hidden="true">·</span>
+      <span>{t('footer.copyright')}</span>
+    </div>
+
+    <nav aria-label="Footer" class="flex flex-wrap items-center gap-5 text-sm font-medium">
+      <a
+        href={siteMeta.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+      >
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        href={siteMeta.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+      >
+        LinkedIn <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        href={`mailto:${siteMeta.email}`}
+        class="text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+      >
+        {t('footer.email')}
+      </a>
+      <a
+        href={siteMeta.cvUrl}
+        class="text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+      >
+        {t('footer.cv')}
+      </a>
+    </nav>
+  </div>
+</footer>

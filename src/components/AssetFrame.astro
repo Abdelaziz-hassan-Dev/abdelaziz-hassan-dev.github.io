@@ -1,0 +1,200 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { Cpu, Video, ExternalLink } from '@lucide/astro';
+
+interface Props {
+  /** Path relative to repo root, e.g. "assets/profile/portrait.jpg" */
+  src: string;
+  /** Descriptive alt text for images (required for WCAG accessibility) */
+  alt?: string;
+  /** Optional caption rendered below the frame */
+  caption?: string;
+  /** Asset kind; inferred from extension if omitted */
+  kind?: 'image' | 'video';
+  /** Frame aspect preset */
+  aspect?: 'portrait' | 'card' | 'hero' | 'natural' | 'thumb' | 'video-portrait' | 'video-landscape';
+  /** Image loading mode */
+  loading?: 'eager' | 'lazy';
+  /** Responsive widths for Astro image optimizer */
+  widths?: number[];
+  /** Responsive sizes attribute */
+  sizes?: string;
+  /** Optional poster image path from assets/... for videos */
+  posterSrc?: string;
+  /** Optional external video fallback/companion URL (e.g. YouTube Shorts) */
+  externalUrl?: string;
+  /** Label for external video link */
+  externalLabel?: string;
+  /** Extra wrapper classes */
+  class?: string;
+}
+
+const {
+  src,
+  alt = '',
+  caption,
+  kind,
+  aspect = 'natural',
+  loading = 'lazy',
+  widths = [480, 768, 1024, 1440],
+  sizes = '(min-width: 1024px) 896px, 100vw',
+  posterSrc,
+  externalUrl,
+  externalLabel,
+  class: className = '',
+} = Astro.props;
+
+const cleanSrc = src.replace(/^\/+/, '');
+const globKey = `/${cleanSrc}`;
+const inferredKind = kind ?? (cleanSrc.toLowerCase().endsWith('.mp4') ? 'video' : 'image');
+
+// Eagerly glob all image assets in /assets so missing files don't fail compilation
+const imageModules = import.meta.glob<{ default: ImageMetadata }>(
+  '/assets/**/*.{jpg,jpeg,png,webp}',
+  { eager: true }
+);
+
+const imageMeta = imageModules[globKey]?.default;
+
+let posterUrl: string | undefined;
+if (posterSrc) {
+  const cleanPoster = posterSrc.replace(/^\/+/, '');
+  posterUrl = imageModules[`/${cleanPoster}`]?.default?.src;
+}
+
+// Check video existence at build time (videos are synced from assets/ to public/media/ by sync-public.mjs)
+let videoExists = false;
+let publicVideoUrl = '';
+if (inferredKind === 'video') {
+  const diskPath = path.resolve(process.cwd(), cleanSrc);
+  videoExists = fs.existsSync(diskPath);
+  // Map "assets/projects/<slug>/demo.mp4" -> "/media/projects/<slug>/demo.mp4"
+  publicVideoUrl = `/${cleanSrc.replace(/^assets\//, 'media/')}`;
+}
+
+const aspectClasses: Record<NonNullable<Props['aspect']>, string> = {
+  portrait: 'aspect-[4/5] w-full',
+  card: 'aspect-[16/11] w-full',
+  hero: 'aspect-[16/10] w-full',
+  natural: 'w-full',
+  thumb: 'aspect-[4/3] w-full',
+  'video-portrait': 'aspect-[9/16] w-full max-w-xs sm:max-w-sm mx-auto',
+  'video-landscape': 'aspect-video w-full',
+};
+
+const placeholderMinHeight: Record<NonNullable<Props['aspect']>, string> = {
+  portrait: 'aspect-[4/5]',
+  card: 'aspect-[16/11]',
+  hero: 'aspect-[16/10]',
+  natural: 'min-h-[240px] sm:min-h-[320px]',
+  thumb: 'aspect-[4/3]',
+  'video-portrait': 'aspect-[9/16] max-w-xs sm:max-w-sm mx-auto',
+  'video-landscape': 'aspect-video',
+};
+
+const isImageFill = aspect === 'portrait' || aspect === 'card' || aspect === 'thumb';
+const fileNameLabel = path.basename(cleanSrc);
+---
+
+<figure class:list={['group/asset', className]}>
+  {
+    inferredKind === 'image' ? (
+      imageMeta ? (
+        <div
+          class:list={[
+            'overflow-hidden rounded-2xl border border-line-subtle bg-card',
+            aspectClasses[aspect],
+          ]}
+        >
+          <Image
+            src={imageMeta}
+            alt={alt}
+            widths={widths}
+            sizes={sizes}
+            loading={loading}
+            decoding={loading === 'eager' ? 'sync' : 'async'}
+            fetchpriority={loading === 'eager' ? 'high' : 'auto'}
+            class:list={[
+              'w-full transition-transform duration-150',
+              isImageFill ? 'h-full object-cover' : 'h-auto object-contain',
+            ]}
+          />
+        </div>
+      ) : (
+        <div
+          role="img"
+          aria-label={alt || `Hardware visual placeholder: ${fileNameLabel}`}
+          class:list={[
+            'flex w-full flex-col items-center justify-center gap-2.5 rounded-2xl border border-dashed border-line-subtle bg-surface px-6 py-8 text-center',
+            placeholderMinHeight[aspect],
+          ]}
+        >
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-line-subtle bg-card text-ink-muted">
+            <Cpu class="h-5 w-5" stroke-width={1.75} aria-hidden="true" />
+          </div>
+          <p class="font-mono text-xs font-medium text-ink-primary">
+            Hardware photo pending · {fileNameLabel}
+          </p>
+          {alt && <p class="max-w-md text-xs text-ink-muted">{alt}</p>}
+        </div>
+      )
+    ) : videoExists ? (
+      <div
+        class:list={[
+          'overflow-hidden rounded-2xl border border-line-subtle bg-zinc-950',
+          aspectClasses[aspect],
+        ]}
+      >
+        <video
+          controls
+          preload="none"
+          playsinline
+          poster={posterUrl}
+          aria-label={alt || caption || `Project demo video (${fileNameLabel})`}
+          class="h-full w-full object-contain"
+        >
+          <source src={publicVideoUrl} type="video/mp4" />
+          Your browser does not support embedded HTML5 video.
+        </video>
+      </div>
+    ) : (
+      <div
+        role="img"
+        aria-label={alt || `Demo video placeholder: ${fileNameLabel}`}
+        class:list={[
+          'flex w-full flex-col items-center justify-center gap-2.5 rounded-2xl border border-dashed border-line-subtle bg-surface px-6 py-8 text-center',
+          placeholderMinHeight[aspect],
+        ]}
+      >
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-line-subtle bg-card text-ink-muted">
+          <Video class="h-5 w-5" stroke-width={1.75} aria-hidden="true" />
+        </div>
+        <p class="font-mono text-xs font-medium text-ink-primary">
+          Demo video pending · {fileNameLabel}
+        </p>
+      </div>
+    )
+  }
+
+  {
+    (caption || externalUrl) && (
+      <figcaption class="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs leading-relaxed text-ink-muted">
+        {caption && <span class="font-mono">{caption}</span>}
+        {externalUrl && (
+          <a
+            href={externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 font-mono font-medium text-ink-secondary underline decoration-line-subtle underline-offset-4 transition-colors duration-150 hover:text-accent-text"
+          >
+            <span>{externalLabel ?? 'Watch on YouTube'}</span>
+            <ExternalLink class="h-3.5 w-3.5" stroke-width={1.75} aria-hidden="true" />
+          </a>
+        )}
+      </figcaption>
+    )
+  }
+</figure>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — Page Not Found | Abdelaziz Hassan">
+  <section class="py-24 sm:py-32">
+    <div class="mx-auto max-w-5xl px-5 sm:px-8">
+      <p class="font-mono text-sm font-bold text-ink-primary">
+        404<span class="text-accent" aria-hidden="true">_</span>
+      </p>
+      <h1 class="mt-3 text-3xl font-bold tracking-[-0.03em] text-ink-primary sm:text-4xl">
+        Page not found.
+      </h1>
+      <p class="mt-3 max-w-md text-base leading-[1.65] text-ink-secondary">
+        The page you requested does not exist or has been moved.
+      </p>
+      <div class="mt-7">
+        <a
+          href="/"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-cta px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-cta-hover"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Back to Home</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

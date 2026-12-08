@@ -1,0 +1,109 @@
+---
+import { Menu, X } from '@lucide/astro';
+import { siteMeta } from '../data/site';
+import { useTranslations } from '../i18n/ui';
+
+const t = useTranslations('en');
+
+const navItems = [
+  { label: t('nav.projects'), href: '/#projects' },
+  { label: t('nav.experience'), href: '/#experience' },
+  { label: t('nav.skills'), href: '/#skills' },
+  { label: t('nav.contact'), href: '/#contact' },
+];
+---
+
+<header class="sticky top-0 z-40 h-16 border-b border-line-subtle bg-page/90 backdrop-blur-md">
+  <div class="mx-auto flex h-full max-w-5xl items-center justify-between px-5 sm:px-8">
+    <a
+      href="/"
+      aria-label={`${siteMeta.owner} — Home`}
+      class="inline-flex items-center font-mono text-lg font-bold tracking-tight text-ink-primary transition-opacity duration-150 hover:opacity-85"
+    >
+      <span>{siteMeta.wordmark}</span><span class="text-accent" aria-hidden="true">_</span>
+    </a>
+
+    {/* Desktop Navigation (≥ 640px) */}
+    <nav aria-label="Primary" class="hidden sm:flex sm:items-center sm:gap-7">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="text-sm font-medium text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    {/* Mobile Compact Dropdown Button (< 640px) */}
+    <button
+      type="button"
+      id="mobile-menu-btn"
+      aria-expanded="false"
+      aria-controls="mobile-nav-menu"
+      aria-label={t('nav.menuToggle')}
+      class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line-subtle bg-card text-ink-primary transition-colors duration-150 hover:bg-surface sm:hidden"
+    >
+      <Menu id="menu-icon-open" class="h-5 w-5" stroke-width={1.75} aria-hidden="true" />
+      <X id="menu-icon-close" class="hidden h-5 w-5" stroke-width={1.75} aria-hidden="true" />
+    </button>
+  </div>
+
+  {/* Mobile Dropdown Panel */}
+  <nav
+    id="mobile-nav-menu"
+    aria-label="Mobile Primary"
+    class="hidden border-b border-line-subtle bg-card px-5 py-3 shadow-sm sm:hidden"
+  >
+    <ul class="flex flex-col divide-y divide-line-subtle">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              data-mobile-link
+              class="flex min-h-[44px] items-center text-sm font-medium text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-nav-menu');
+    const openIcon = document.getElementById('menu-icon-open');
+    const closeIcon = document.getElementById('menu-icon-close');
+    if (!btn || !menu || !openIcon || !closeIcon) return;
+
+    const setOpen = (isOpen) => {
+      btn.setAttribute('aria-expanded', String(isOpen));
+      menu.classList.toggle('hidden', !isOpen);
+      openIcon.classList.toggle('hidden', isOpen);
+      closeIcon.classList.toggle('hidden', !isOpen);
+    };
+
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      setOpen(!expanded);
+    });
+
+    menu.querySelectorAll('[data-mobile-link]').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+  })();
+</script>

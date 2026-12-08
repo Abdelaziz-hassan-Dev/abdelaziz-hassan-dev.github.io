@@ -1,0 +1,131 @@
+---
+import { Mail, Copy, Check, Download } from '@lucide/astro';
+import { siteMeta } from '../../data/site';
+import { useTranslations } from '../../i18n/ui';
+
+const t = useTranslations('en');
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-heading"
+  class="border-t border-line-subtle py-14 sm:py-20"
+>
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <h2
+      id="contact-heading"
+      class="text-2xl font-semibold leading-[1.25] tracking-[-0.02em] text-ink-primary sm:text-[28px]"
+    >
+      {t('contact.heading')}
+    </h2>
+    <p class="mt-2.5 text-base leading-[1.65] text-ink-secondary">
+      {t('contact.subtext')}
+    </p>
+
+    <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      {/* Email + Inline Copy Compound Control */}
+      <div class="flex min-h-[44px] w-full items-stretch overflow-hidden rounded-lg border border-line-subtle bg-card sm:w-auto">
+        <a
+          href={`mailto:${siteMeta.email}`}
+          class="inline-flex min-w-0 flex-1 items-center gap-2.5 px-4 py-2.5 font-mono text-xs font-medium text-ink-primary transition-colors duration-150 hover:bg-surface sm:text-sm"
+        >
+          <Mail class="h-4 w-4 shrink-0 text-ink-muted" stroke-width={1.75} aria-hidden="true" />
+          <span class="truncate">{siteMeta.email}</span>
+        </a>
+        <button
+          type="button"
+          id="copy-email-btn"
+          data-email={siteMeta.email}
+          data-label-copy={t('contact.copy')}
+          data-label-copied={t('contact.copied')}
+          aria-label={t('contact.copyAria')}
+          class="inline-flex shrink-0 items-center gap-1.5 border-l border-line-subtle bg-surface px-3.5 py-2.5 font-mono text-xs font-medium text-ink-primary transition-colors duration-150 hover:bg-surface-hover"
+        >
+          <Copy id="copy-icon-default" class="h-3.5 w-3.5" stroke-width={1.75} aria-hidden="true" />
+          <Check
+            id="copy-icon-success"
+            class="hidden h-3.5 w-3.5 text-accent-text"
+            stroke-width={2}
+            aria-hidden="true"
+          />
+          <span id="copy-email-status" aria-live="polite">{t('contact.copy')}</span>
+        </button>
+      </div>
+
+      {/* LinkedIn & GitHub */}
+      <div class="grid grid-cols-2 gap-3 sm:flex sm:items-center">
+        <a
+          href={siteMeta.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-line-subtle bg-card px-4 py-2.5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:bg-surface"
+        >
+          <span>{t('contact.linkedin')}</span>
+          <span aria-hidden="true" class="text-ink-muted">↗</span>
+        </a>
+        <a
+          href={siteMeta.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-line-subtle bg-card px-4 py-2.5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:bg-surface"
+        >
+          <span>{t('contact.github')}</span>
+          <span aria-hidden="true" class="text-ink-muted">↗</span>
+        </a>
+      </div>
+
+      {/* Download CV */}
+      <a
+        href={siteMeta.cvUrl}
+        class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-line-subtle bg-surface px-4 py-2.5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:bg-surface-hover"
+      >
+        <span>{t('contact.downloadCv')}</span>
+        <Download class="h-4 w-4" stroke-width={1.75} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('copy-email-btn');
+    const statusEl = document.getElementById('copy-email-status');
+    const iconDefault = document.getElementById('copy-icon-default');
+    const iconSuccess = document.getElementById('copy-icon-success');
+    if (!btn || !statusEl || !iconDefault || !iconSuccess) return;
+
+    let resetTimer;
+    btn.addEventListener('click', async () => {
+      const email = btn.getAttribute('data-email') || '';
+      const labelCopy = btn.getAttribute('data-label-copy') || 'Copy';
+      const labelCopied = btn.getAttribute('data-label-copied') || 'Copied!';
+
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+
+      statusEl.textContent = labelCopied;
+      statusEl.classList.add('text-accent-text');
+      iconDefault.classList.add('hidden');
+      iconSuccess.classList.remove('hidden');
+
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        statusEl.textContent = labelCopy;
+        statusEl.classList.remove('text-accent-text');
+        iconDefault.classList.remove('hidden');
+        iconSuccess.classList.add('hidden');
+      }, 2000);
+    });
+  })();
+</script>
