@@ -18,9 +18,21 @@ const navItems = [
     <a
       href="/"
       aria-label={`${siteMeta.owner} — Home`}
-      class="inline-flex items-center font-mono text-lg font-bold tracking-tight text-ink-primary transition-opacity duration-150 hover:opacity-85"
+      class="inline-flex items-center font-mono text-lg font-bold tracking-tight text-ink-primary transition-opacity duration-150 hover:opacity-90"
     >
-      <span>{siteMeta.wordmark}</span><span class="text-accent" aria-hidden="true">_</span>
+      <span
+        class="brand-visual"
+        data-reserved={`${siteMeta.wordmark}_`}
+        data-wordmark={siteMeta.wordmark}
+        aria-hidden="true"
+      >
+        <span class="brand-live">
+          <span id="brand-wordmark-text">{siteMeta.wordmark}</span><span
+            id="brand-wordmark-cursor"
+            class="brand-cursor text-accent is-blinking">_</span
+          >
+        </span>
+      </span>
     </a>
 
     {/* Right Controls: Desktop Nav + Theme Toggle + Mobile Menu Button */}
@@ -31,7 +43,7 @@ const navItems = [
           navItems.map((item) => (
             <a
               href={item.href}
-              class="text-sm font-medium text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+              class="text-sm font-medium text-ink-secondary transition-colors duration-150 hover:text-accent-text"
             >
               {item.label}
             </a>
@@ -50,7 +62,7 @@ const navItems = [
         aria-label={t('nav.themeToLight')}
         aria-pressed="true"
         title={t('nav.themeToLight')}
-        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line-subtle bg-card text-ink-secondary transition-colors duration-150 hover:border-line-hover hover:bg-surface hover:text-ink-primary sm:h-9 sm:w-9"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line-subtle bg-card text-ink-secondary transition-colors duration-150 hover:border-line-hover hover:bg-surface hover:text-accent-text sm:h-9 sm:w-9"
       >
         <Moon
           class="block h-[18px] w-[18px] dark:hidden"
@@ -177,5 +189,52 @@ const navItems = [
       const isDark = root.getAttribute('data-theme') === 'dark';
       setTheme(isDark ? 'light' : 'dark', true);
     });
+
+    /* Terminal wordmark delete & retype animation (respects prefers-reduced-motion) */
+    const wordmarkText = document.getElementById('brand-wordmark-text');
+    const wordmarkCursor = document.getElementById('brand-wordmark-cursor');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (wordmarkText && wordmarkCursor && !reducedMotion) {
+      const fullWord = wordmarkText.textContent || 'abdelaziz';
+      const DELETE_MS = 50;
+      const TYPE_MS = 85;
+      const PAUSE_EMPTY_MS = 320;
+      const INITIAL_DELAY_MS = 3600;
+      const CYCLE_INTERVAL_MS = 16000;
+
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      const restartBlink = () => {
+        wordmarkCursor.classList.remove('is-blinking');
+        void wordmarkCursor.offsetWidth;
+        wordmarkCursor.classList.add('is-blinking');
+      };
+
+      const runCycle = async () => {
+        if (document.visibilityState !== 'visible') {
+          setTimeout(runCycle, CYCLE_INTERVAL_MS);
+          return;
+        }
+
+        wordmarkCursor.classList.remove('is-blinking');
+
+        for (let i = fullWord.length - 1; i >= 0; i--) {
+          wordmarkText.textContent = fullWord.slice(0, i);
+          await sleep(DELETE_MS);
+        }
+
+        await sleep(PAUSE_EMPTY_MS);
+
+        for (let i = 1; i <= fullWord.length; i++) {
+          wordmarkText.textContent = fullWord.slice(0, i);
+          await sleep(TYPE_MS);
+        }
+
+        restartBlink();
+        setTimeout(runCycle, CYCLE_INTERVAL_MS);
+      };
+
+      setTimeout(runCycle, INITIAL_DELAY_MS);
+    }
   })();
 </script>

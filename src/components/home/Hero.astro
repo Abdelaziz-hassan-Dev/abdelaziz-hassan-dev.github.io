@@ -17,7 +17,7 @@ const t = useTranslations('en');
       >
         {heroContent.headline}
       </h1>
-      <p class="mt-2.5 text-xl font-semibold leading-[1.3] tracking-[-0.015em] text-ink-secondary sm:text-2xl">
+      <p class="mt-2.5 text-xl font-semibold leading-[1.3] tracking-[-0.015em] text-accent-text sm:text-2xl">
         {heroContent.subtitle}
       </p>
       <p class="mt-5 max-w-xl text-base leading-[1.65] text-ink-secondary sm:text-[17px]">
@@ -27,13 +27,13 @@ const t = useTranslations('en');
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
         <a
           href="#projects"
-          class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-cta px-5 py-2.5 text-sm font-medium text-cta-ink transition-colors duration-150 hover:bg-cta-hover"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-cta px-5 py-2.5 text-sm font-semibold text-cta-ink shadow-[var(--cta-shadow)] transition-colors duration-150 hover:bg-cta-hover"
         >
           {t('hero.viewProjects')}
         </a>
         <a
           href={siteMeta.cvUrl}
-          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-line-subtle bg-surface px-5 py-2.5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:bg-surface-hover"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-line-subtle bg-surface px-5 py-2.5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:border-line-hover hover:bg-surface-hover"
         >
           <span>{t('hero.downloadCv')}</span>
           <Download class="h-4 w-4" stroke-width={1.75} aria-hidden="true" />
@@ -43,14 +43,16 @@ const t = useTranslations('en');
 
     {/* Portrait Column */}
     <div class="mx-auto w-full max-w-xs sm:max-w-sm lg:col-span-5 lg:max-w-none">
-      <AssetFrame
-        src={heroContent.portraitPath}
-        alt={heroContent.portraitAlt}
-        aspect="portrait"
-        loading="eager"
-        widths={[360, 540, 720]}
-        sizes="(min-width: 1024px) 380px, (min-width: 640px) 384px, 320px"
-      />
+      <div class="rounded-2xl ring-1 ring-accent/35 shadow-[0_0_38px_-10px_rgba(16,185,129,0.28)]">
+        <AssetFrame
+          src={heroContent.portraitPath}
+          alt={heroContent.portraitAlt}
+          aspect="portrait"
+          loading="eager"
+          widths={[360, 540, 720]}
+          sizes="(min-width: 1024px) 380px, (min-width: 640px) 384px, 320px"
+        />
+      </div>
     </div>
   </div>
 </section>

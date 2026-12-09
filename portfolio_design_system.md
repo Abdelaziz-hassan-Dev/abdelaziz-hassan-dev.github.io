@@ -28,41 +28,41 @@
 | :--- | :--- | :--- | :--- |
 | `--bg-primary` | `#FAFAFA` | `zinc-50` | Main page background |
 | `--bg-header` | `rgb(250 250 250 / 0.88)` | `bg-header` | Translucent sticky navbar backdrop |
-| `--bg-card` | `#FFFFFF` | `white` | Project cards, skill cards, Quick Specs bar |
+| `--bg-card` | `rgb(255 255 255 / 0.9)` | `bg-card` | Project cards, skill cards, Quick Specs bar |
 | `--bg-surface` | `#F4F4F5` | `zinc-100` | Tech pills, secondary buttons, missing-asset placeholders |
 | `--bg-surface-hover` | `#E4E4E7` | `zinc-200` | Hover state for pills and secondary buttons |
 | `--text-primary` | `#09090B` | `zinc-950` | Headings, primary copy, wordmark |
 | `--text-secondary` | `#3F3F46` | `zinc-700` | Body prose, project summaries, timeline descriptions |
 | `--text-muted` | `#52525B` | `zinc-600` | Dates, metadata labels, captions (WCAG AA ≥ 4.5:1 on `#FAFAFA` / `#FFFFFF`) |
 | `--border-subtle` | `#E4E4E7` | `zinc-200` | `1px` hairline dividers and card borders |
-| `--border-hover` | `#D4D4D8` | `zinc-300` | Interactive card and button hover borders |
-| `--accent-primary` | `#10B981` | `emerald-500` | Decorative accents only: wordmark underscore `_` and bullet dots |
-| `--accent-text` | `#047857` | `emerald-700` | Accessible accent text, focus rings, and inline status feedback (e.g., `"Copied!"`, WCAG AA ≥ 4.5:1) |
-| `--cta-primary-bg` | `#18181B` | `zinc-900` | Primary CTA button background |
-| `--cta-primary-hover` | `#27272A` | `zinc-800` | Primary CTA hover background |
-| `--cta-primary-text` | `#FFFFFF` | `white` | Primary CTA button foreground text |
+| `--border-hover` | `rgb(22 100 52 / 0.35)` | `border-line-hover` | Subtle emerald hover border on cards & buttons |
+| `--accent-primary` | `#10B981` | `emerald-500` | Decorative accents: wordmark cursor `_`, portrait ring, bullet dots |
+| `--accent-text` | `#166434` | `text-accent-text` | Accessible green text (Hero subtitle, Highlights titles, links, focus rings, `≥ 6.7:1`) |
+| `--cta-primary-bg` | `#166434` | `bg-cta` | Primary forest-green CTA button background (`7.1:1` with `#FFFFFF` text) |
+| `--cta-primary-hover` | `#1B7A40` | `hover:bg-cta-hover` | Primary CTA hover background |
+| `--cta-primary-text` | `#FFFFFF` | `text-cta-ink` | Primary CTA button foreground text |
 
 > **Accessibility Rule (Lighthouse ≥ 95):** Never use `#10B981` (`emerald-500`) or `#71717A` (`zinc-500`) for small text on light backgrounds; use `--accent-text` (`#047857` light / `#34D399` dark) and `--text-muted` (`#52525B` light / `#A1A1AA` dark) so every text element passes WCAG AA contrast (`≥ 4.5:1`).
 
-### Dark Mode (`[data-theme='dark']`, Active in V1.1)
+### Dark Mode (`[data-theme='dark']`, Default in V1.1)
 
 | CSS Token | Hex | Usage |
 | :--- | :--- | :--- |
-| `--bg-primary` | `#09090B` | Main background |
-| `--bg-header` | `rgb(9 9 11 / 0.85)` | Translucent sticky navbar backdrop |
-| `--bg-card` | `#121215` | Elevated cards |
+| `--bg-primary` | `#09090B` | Main obsidian background (with subtle blurred emerald ambient orbs at `opacity: 0.16`) |
+| `--bg-header` | `rgb(9 9 11 / 0.80)` | Translucent sticky navbar & footer backdrop |
+| `--bg-card` | `rgb(18 18 22 / 0.86)` | Elevated translucent cards floating over ambient glow |
 | `--bg-surface` | `#18181B` | Pills & secondary buttons |
-| `--bg-surface-hover` | `#27272A` | Hover states |
+| `--bg-surface-hover` | `#242429` | Hover states |
 | `--text-primary` | `#FAFAFA` | Headings & primary copy |
 | `--text-secondary` | `#D4D4D8` | Body prose |
 | `--text-muted` | `#A1A1AA` | Dates & metadata |
 | `--border-subtle` | `#27272A` | Hairline borders |
-| `--border-hover` | `#3F3F46` | Interactive hover borders |
-| `--accent-primary` | `#10B981` | Decorative accents (`_` wordmark, bullet dots) |
-| `--accent-text` | `#34D399` | Accessible accent text & focus rings (`≥ 9:1` on dark surfaces) |
-| `--cta-primary-bg` | `#FAFAFA` | Primary CTA background |
-| `--cta-primary-hover` | `#E4E4E7` | Primary CTA hover background |
-| `--cta-primary-text` | `#09090B` | Primary CTA foreground text |
+| `--border-hover` | `rgb(52 211 153 / 0.42)` | Subtle emerald hover border on cards & buttons |
+| `--accent-primary` | `#10B981` | Decorative accents (`_` cursor, portrait ring, bullet dots) |
+| `--accent-text` | `#34D399` | Accessible emerald text (Hero subtitle, Highlights titles, hover links, focus rings, `≥ 9.5:1`) |
+| `--cta-primary-bg` | `#166434` | Primary forest-green CTA background (`7.1:1` with `#FFFFFF` text) |
+| `--cta-primary-hover` | `#1B7A40` | Primary CTA hover background |
+| `--cta-primary-text` | `#FFFFFF` | Primary CTA foreground text |
 
 ---
 
@@ -103,7 +103,7 @@
 
 ### A. Sticky Navigation Bar
 * **Height & Layout:** `h-16` (`64px`), `flex justify-between items-center`, subtle bottom border (`1px solid var(--border-subtle)`), translucent backdrop blur on scroll.
-* **Left:** Wordmark `abdelaziz_` in bold monospace (`_` in `--accent-primary`), links to `/`.
+* **Left:** Animated terminal wordmark `abdelaziz_` in bold monospace (`_` cursor in `--accent-primary`), periodically deleting and retyping smoothly with zero layout shift (`inline-grid` reservation; respects `prefers-reduced-motion`), links to `/`.
 * **Right (Desktop):** Anchor links `Projects` (`/#projects`), `Experience` (`/#experience`), `Skills` (`/#skills`), `Contact` (`/#contact`), hairline divider, and `Sun`/`Moon` Dark Mode toggle button (`36×36px`).
 * **Right (Mobile `< 640px`):** `Sun`/`Moon` Dark Mode toggle button (`44×44px`) paired beside the compact menu button (`44×44px`) toggling a clean vertical dropdown.
 * **Omissions:** No language switcher in V1/V1.1 (`TR` deferred until native-speaker review).
