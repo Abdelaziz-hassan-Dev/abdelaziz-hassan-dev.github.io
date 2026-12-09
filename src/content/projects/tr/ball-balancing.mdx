@@ -1,0 +1,147 @@
+---
+lang: "tr"
+projectSlug: "ball-balancing"
+order: 2
+title: "Top Dengeleme Robotu"
+meta: "Ekip Projesi · Firmware · 09/2025 – 10/2025"
+cardSummary: "Bir topu platformun merkezinde dengede tutan üç servolu mekanizma. Gerçek zamanlı STM32 kontrol firmware’ini (PID, ters kinematik, PWM) ben yazdım; modelleme, görüntü işleme ve mekanik ekip arkadaşlarım tarafından geliştirildi."
+cardTechPills:
+  - "STM32"
+  - "C / HAL"
+  - "PID"
+  - "Ters Kinematik"
+  - "PWM"
+  - "USB CDC"
+leadSummary: "Üç servolu dengeleme platformu için gerçek zamanlı STM32F103 (C / HAL) firmware’i: USB CDC üzerinden canlı (X, Y) top koordinatlarını ayrıştırır, C dilinde 2 eksenli PID kontrolü ve 3-RPS ters kinematik hesaplar, 500 ms top kaybı güvenlik zaman aşımıyla 50 Hz donanım PWM sürer. Nwat-Alnahda bitirme yarışmasında genel klasmanda 2. oldu."
+quickSpecs:
+  role: "Gömülü Firmware Mühendisi (5 Kişilik Ekip)"
+  hardware: "STM32F103C8T6 (Blue Pill), 3× Hobi Servo, ST-LINK V2"
+  coreStack: "C, STM32 HAL, TIM2 Donanım PWM, USB CDC, PID & Ters Kinematik (C Portu)"
+  githubUrl: "https://github.com/Abdelaziz-hassan-Dev/Ball_Balancing_Robot"
+  hasDemoAnchor: true
+heroVisual:
+  src: "assets/projects/ball-balancing/hero.jpg"
+  alt: "OpenCV gerçek zamanlı top takip ekranını gösteren dizüstü bilgisayarın yanında üç servolu top dengeleme robotu donanımı"
+  caption: "Dizüstü bilgisayardaki OpenCV top takip yayınıyla birlikte masaüstü canlı test aşamasındaki üç servolu dengeleme platformu."
+nextCaseStudy:
+  slug: "fire-monitoring"
+  label: "IoT Yangın, Gaz & Sıcaklık İzleme Modülü (ESP32 & FreeRTOS)"
+---
+
+import AssetFrame from '../../../components/AssetFrame.astro';
+
+## 1. Problem ve Kapsam
+
+Bu robotu `09/2025 – 10/2025` döneminde **Nwat-Alnahda** Gömülü Sistemler eğitim programının final bitirme yarışması için geliştirdik. Amaç, üç servo motorlu kol tarafından hareket ettirilen dairesel bir platform (`3-RPS` paralel mekanizma) üzerinde bir masa tenisi topunu merkezde dengede tutmak ve elle itildiğinde tekrar merkeze döndürmekti.
+
+Bu proje **5 kişilik çok disiplinli bir ekip çalışmasıydı** — ve tamamen farklı alanlarda çalışan ekip arkadaşlarıyla gömülü firmware entegrasyonu yaptığım ilk gerçek deneyimimdi. Kimin neyi üstlendiğini net şekilde belirtmek gerekirse:
+
+- **STM32 Kontrol Firmware’i (`1` kişi — Abdelaziz Hassan):** `STM32F103C8T6` (Blue Pill) üzerindeki mikrodenetleyici alt sisteminin tamamını — USB’den ham seri baytların alınmasından üç servo motorun sürülmesine kadar — ben üstlendim. Bu kapsamda `STM32CubeIDE` saat ve çevre birimi yapılandırmasını, `USB CDC` paket alımı ve ayrıştırmasını, kontrol ekibinin matematiksel denklemlerini C diline aktarmayı, fiziksel servo nötr kalibrasyonu ile güvenlik sınırlarını, `50 Hz` donanım `PWM` üretimini ve top kaybı güvenlik mekanizmasını geliştirdim.
+- **Kontrol & Kinematik Modelleme (`2` ekip arkadaşı):** **MATLAB** ortamında `2` eksenli PID kontrolcüyü, kazanç katsayılarını ve `3-RPS` ters kinematik denklemlerini türetip simüle ettiler ve firmware uygulaması için matematiksel formülleri teslim ettiler.
+- **Görüntü İşleme & Mekanik Montaj (`2` ekip arkadaşı):** Turuncu topu takip eden Python/OpenCV üst kamera betiğini yazdılar ve fiziksel üç servolu platform ile bağlantı mekanizmasını üretip monte ettiler.
+
+### Alt Sistem Arayüz Sözleşmesi
+
+Sistemin geri kalanıyla aramdaki sınır, görüntü işleme tarafındaki arkadaşımla kararlaştırdığımız basit bir seri haberleşme sözleşmesiydi:
+
+- Dizüstü bilgisayar, `640 × 480` kamera karesi (`Xsetpoint = 320`, `Ysetpoint = 240`) için USB sanal COM portu üzerinden satır sonu karakterli ASCII koordinatları (`"X,Y\n"`) gönderir.
+- `0,0` koordinatı topun görünmediğini belirtir ve kontrol matematiği tarafından yok sayılır.
+- Geçerli bir top paketi gelmeden `500 ms`’den fazla süre geçerse STM32 otomatik olarak üç servoyu da düz nötr açılarına döndürür.
+
+## 2. Sistem Mimarisi
+
+<div class="not-prose my-8 max-w-4xl">
+  <AssetFrame
+    src="assets/projects/ball-balancing/code-logic.jpg"
+    alt="Başlangıç nötr kalibrasyonu, USB CDC paket kontrolü, PID ve ters kinematik hesaplaması, PWM güncellemesi ve 0.5 saniyelik zaman aşımı korumasını gösteren STM32 firmware akış şeması"
+    caption="Başlangıç nötr kalibrasyonundan USB CDC paket doğrulamasına, açı hesabına ve 0.5 sn top kaybı güvenlik mekanizmasına kadar firmware yürütme akışı."
+    aspect="natural"
+  />
+</div>
+
+`STM32F103C8T6` üzerinde firmware, USB ve zamanlayıcı çevre birimleriyle desteklenen bare-metal olay güdümlü bir C döngüsü olarak çalışır:
+
+1. **Saat Ağacı & Başlangıç Referansı (`main.c`):** `8 MHz` harici kristal (`HSE`), PLL (`×9`) üzerinden `SYSCLK` saatini `72 MHz`’e çıkarır; `1.5` bölücü ise Full-Speed USB için tam gereken `48 MHz` saat sinyalini üretir. Açılışta `Machine_init` ölçülen fiziksel kol geometrisini yükler (`d = 5.70 cm` taban yarıçapı, `e = 8.50 cm` tabla yarıçapı, `f = 3.10 cm` alt kol, `g = 9.90 cm` üst itme çubuğu, başlangıç yüksekliği `Hz = 10.25 cm`), düz tabla referans açılarını (`theta0A`, `theta0B`, `theta0C`) önceden hesaplar ve tablayı yatay konuma getirir.
+2. **Kesme Tabanlı `USB CDC` Alımı (`usbd_cdc_if.c`):** Bilgisayardan bir USB OUT paketi geldiğinde ara katman `CDC_Receive_FS` geri çağırımını tetikler. Gelen baytlar `'\n'` görülene kadar `16` baytlık paylaşılan `volatile` tampona eklenir, dizge sonlandırılır, yazma indeksi sıfırlanır ve `datareceived = 1` bayrağı kurulur.
+3. **C Kontrol & `3-RPS` Ters Kinematik Adımı (`Control_Functions.c`):** `while (1)` içinde `main.c` `datareceived` bayrağını kontrol eder ve `"%d,%d"` biçimini `sscanf` ile ayrıştırır. Geçerli ve sıfır olmayan koordinatlar için:
+   - `PID_compute(Xpos, Ypos)`, MATLAB’de modellenen katsayılarla `(320, 240)` merkezine göre `X` ve `Y` hatasını hesaplar ve hedeflenen tabla eğimini `±maxSlope` (`±0.6`) aralığına sınırlar.
+   - `moveTo(...)`, hedeflenen yüzey normal vektörünü birbirinden `120°` aralıklı `A`, `B` ve `C` kolları için `Machine_theta` fonksiyonuna iletir; geometrik kol açılarını radyandan dereceye çevirir ve `(theta - theta0)` farkını her servonun kendi kalibre edilmiş nötr açısına ekler.
+4. **`50 Hz` Donanım `PWM` & Güvenlik Zaman Aşımı (`TIM2`):** `TIM2`, `72 MHz` zamanlayıcı saatini `72`’ye bölerek (`Prescaler = 72 - 1`) `1 µs` çözünürlük elde eder ve `20 ms` (`50 Hz`) servo periyodu için Kanal `1`, `2` ve `4` üzerinden `20000 - 1`’e kadar sayar. `ServoControl`, `[0°, 180°]` açı aralığını `__HAL_TIM_SET_COMPARE` ile `[500 µs, 2500 µs]` karşılaştırma değerlerine eşler. `HAL_GetTick() - timelapsed > 500` olduğunda döngü üç kanalı da nötr konuma döndürür.
+
+## 3. Temel Mühendislik Kararları
+
+### Harici `UART` Dönüştürücü Yerine Yerleşik `USB CDC`
+
+İlk başta mikrodenetleyiciyi dizüstü bilgisayara `UART` üzerinden bağlamayı denedik ancak donanım dönüştürücü sorunlarıyla karşılaştık. Kart zaten kamera betiğini çalıştıran bilgisayara bağlı durmak zorunda olduğundan Blue Pill’in yerleşik Full-Speed **`USB CDC`** arayüzüne geçmek iki sorunu birden çözdü: arada harici USB-seri dönüştürücü olmadan tek bir Micro-USB kablosuyla doğrudan ve düşük gecikmeli koordinat akışı sağlandı.
+
+### Düşük Maliyetli Hobi Servoları İçin Firmware Kalibrasyonu ve Sınırlama
+
+Yerel piyasadan aldığımız üç servo motor, belirgin mekanik toleranslara ve orta nokta sapmalarına sahip uygun fiyatlı hobi servolarıydı. Üç kola da `90°` komutu verildiğinde tabla gözle görülür biçimde eğik duruyordu. Servo kollarını tekrar tekrar söküp takmak yerine mekanik sapmaları `shared_variables.c` içinde yazılımla dengeledim:
+
+- Her motor için ayrı bir düz nötr açısı kalibre ettim (`servoNeutralA = 74°`, `servoNeutralB = 97°`, `servoNeutralC = 83°`).
+- Ters kinematik farkını `round(theta - theta0)` her motorun kendi nötr referansına göre uyguladım.
+- Agresif bir eğim komutunun servoyu mekanik sınıra dayayıp zorlamaması için tüm son komutları `[20°, 160°]` (`servoMin`, `servoMax`) aralığına sınırladım.
+
+### Kontrol Modüllerini `STM32CubeIDE` Şablon Kodundan Ayırmak
+
+`STM32CubeIDE`, `main.c` içinde yoğun başlangıç kodu üretir ve `.ioc` dosyasından kodu yeniden üretmek `USER CODE` blokları dışında kalan her şeyi siler. Projeyi yönetilebilir ve hızlı düzenlenebilir tutmak için firmware’i tek sorumluluklu dosyalara ayırdım:
+
+- `Control_Functions.c` / `.h` — tüm matematik, ters kinematik, açı sınırlama ve `TIM2` karşılaştırma güncellemeleri.
+- `shared_variables.c` / `.h` — tüm fiziksel ölçüler, kalibrasyon sabitleri, PID durum dizileri ve `volatile` USB bayrakları.
+- `main.c` — çevre birimi başlatma ve ~25 satırlık temiz olay döngüsü.
+
+## 4. Zorluklar ve Hata Ayıklama
+
+### 1. Ekipler Arası Sessiz Bir USB Protokol Uyuşmazlığını Üç Gün Aramak
+
+- **Belirti:** Dizüstü bilgisayardaki görüntü işleme betiğini STM32’ye ilk bağladığımızda platform kamera koordinatlarına hiç tepki vermiyordu.
+- **Kök Neden:** Farklı disiplinlerden oluşan bir ekipte küçük arayüz varsayımları sözlü kalmıştı. Firmware’in paket düşürdüğünü sanarak üç tam gün boyunca STM32 `USB CDC` yığınını ve alım geri çağırımını ayıkladım — ta ki Python betiğinden çıkan tam metni inceleyip üzerinde anlaştığımız `"%d,%d\n"` biçiminden ufak bir sapma (fazladan boşluk / format farkı) yüzünden `sscanf`’in her karede sessizce başarısız olduğunu görene kadar.
+- **Çözüm:** Görüntü işleme arkadaşımızla bayt düzeyinde kesin dizge biçimini eşleştirdik ve paketler anında ayrışmaya başladı. Bu deneyim bana ekip entegrasyonu için kalıcı bir ders verdi: tek tarafı izole şekilde hata ayıklamadan önce her zaman sınır hattındaki ham baytları kontrol et.
+
+### 2. MATLAB Kinematiğini C’ye Aktarınca Platformun Hiç Hareket Etmemesi
+
+- **Belirti:** Kontrol ve mekanik ekibinin ters kinematik formüllerini `Control_Functions.c` içine aktardığımda kod hatasız derlenip çökmeden çalışıyordu, ancak servolar tamamen hareketsiz kalıyordu.
+- **Kök Neden:** Mekanik kinematik kendi uzmanlık alanım olmadığı için MATLAB gösterimi ile `<math.h>` C fonksiyonları arasında `theta` açısının başlangıç referansı `theta0`’a göre radyan/derece temsiliyle ilgili ince bir ayrıntı kaybolmuş ve sıfır etkin servo farkı üretmişti.
+- **Çözüm:** Kontrol ekibiyle yan yana oturup örnek girdileri MATLAB denklemleri ile benim C değişkenlerim üzerinden adım adım izledik, `theta` / `theta0` referans farkını ve radyan-derece dönüşümünü (`180.0 / M_PI`) düzelterek üç kolu da canlandırdık.
+
+### 3. `STM32CubeIDE` Üzerindeki İlk Gerçek Bare-Metal Sistemim
+
+- **Belirti:** Küçük eğitim alıştırmalarından çıkıp harici `72 MHz` PLL saat ağacını, `48 MHz` USB Device ara katmanını ve üç `TIM2` PWM kanalını `STM32CubeIDE` içinde birlikte yapılandırmak başlangıçta dik bir öğrenme eğrisi getirdi.
+- **Çözüm:** Otomatik üretilen çevre birimi kodlarını el yazımı modüllerden (`Control_Functions.c`, `shared_variables.c`) temiz şekilde ayırdım ve `usbd_cdc_if.c` içindeki ara katman değişikliğini yalnızca `6` satırlık `CDC_Receive_FS` satır sonu işleyicisiyle sınırlı tuttum.
+
+<h2 id="results">5. Sonuçlar ve Rolüm</h2>
+
+<div class="not-prose my-8 max-w-4xl space-y-8">
+  <AssetFrame
+    src="assets/projects/ball-balancing/demo.mp4"
+    kind="video"
+    aspect="video-portrait"
+    posterSrc="assets/projects/ball-balancing/hero.jpg"
+    alt="STM32 top dengeleme robotunun topu merkezde tuttuğunu ve elle müdahale sonrası toparladığını gösteren canlı test videosu"
+    caption="Gerçek zamanlı dengeleme testi: STM32 firmware’i topu merkezde tutar ve elle itildiğinde tekrar dengeye getirir."
+  />
+
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+    <AssetFrame
+      src="assets/projects/ball-balancing/with_project.jpeg"
+      aspect="card"
+      alt="Tamamlanan üç servolu top dengeleme robotunu tutan 5 kişilik bitirme ekibi"
+      caption="Tamamlanan robotla 5 kişilik ekibimiz (STM32 firmware: Abdelaziz Hassan; MATLAB kontrol modelleme, OpenCV görüntü işleme ve mekanik: ekip arkadaşlarım)."
+    />
+    <AssetFrame
+      src="assets/projects/ball-balancing/certificate.jpeg"
+      aspect="card"
+      alt="Genel klasmanda 2. olan ekibin Nwat-Alnahda Gömülü Sistemler yarışması sertifikalarını alırken çekilmiş fotoğrafı"
+      caption="Genel klasmanda 2. olduğumuz Nwat-Alnahda Gömülü Sistemler bitirme yarışmasında sertifikalarımızı alırken."
+    />
+  </div>
+</div>
+
+### Yarışma Sonucu
+
+Final bitirme değerlendirmesinde entegre platform topu merkez hedefi etrafında kararlı biçimde tuttu, elle yapılan bozucu etkilere karşı güvenilir şekilde toparlandı ve top kaldırıldığında temiz biçimde nötr konuma döndü. Nwat-Alnahda eğitim programındaki tüm yarışmacı ekipler arasında robotumuz **genel klasmanda 2. oldu** ve birinciliği çok küçük bir farkla kaçırdı.
+
+### V2’de Neleri Geliştirirdim? (Firmware Kapsamı)
+
+1. **`USB CDC` alımında sınır kontrollü çift tamponlama (double-buffering):** Şu anda `CDC_Receive_FS`, `'\n'` gelene kadar baytları doğrudan `buffer[i++]` (`16` bayt) içine yazıyor; `main.c` ise aynı tamponu okuyup `memset` ile temizliyor. Açık bir sınır kontrolü (`i < buffer_size - 1`) ekleyip tamamlanan satırları `sscanf` öncesinde ayrı bir ayrıştırma tamponuna kopyalamak, bozuk seri veride taşma riskini ve kesme–ana döngü yarış durumunu ortadan kaldırır.
+2. **Sabit `20 ms` varsaymak yerine gerçek kare aralığı `dt` ölçümü:** `PID_compute` şu an her USB paketi geldiğinde sabit `LOOP_PERIOD_S = 0.02f` kullanıyor; paketler arasındaki gerçek süreyi `HAL_GetTick()` ile ölçmek, dizüstü kamera kare hızı dalgalandığında bile türev (D) hesabının doğruluğunu korur.

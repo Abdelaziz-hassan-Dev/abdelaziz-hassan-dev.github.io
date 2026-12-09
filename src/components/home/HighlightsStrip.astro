@@ -1,8 +1,17 @@
 ---
-import { highlights } from '../../data/site';
+import { getSiteData } from '../../data/site';
+import { defaultLang, useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const { highlights } = getSiteData(lang);
+const t = useTranslations(lang);
 ---
 
-<section aria-label="Key Highlights" class="border-t border-line-subtle py-10 sm:py-12">
+<section aria-label={t('highlights.aria')} class="border-t border-line-subtle py-10 sm:py-12">
   <div class="mx-auto max-w-5xl px-5 sm:px-8">
     <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-4">
       {

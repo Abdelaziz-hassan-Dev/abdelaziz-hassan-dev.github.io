@@ -4,7 +4,7 @@
 > **Status:** Revised & aligned with [`01_requirements.md`](./01_requirements.md) (§5, §6, §7, §8, §9) and [`content/home_copy.md`](./content/home_copy.md) — 2026-12-08
 > **Wireframes:** [`design/wireframes.md`](./design/wireframes.md)
 > **Reference Inspiration:** `ismail9k.com` (minimalist, editorial, terminal-inspired aesthetic)
-> **Scope:** V1.1 (`EN` only, Light & Dark Mode active; `TR` deferred for V1.1+)
+> **Scope:** V1.1 (`EN` & `TR` active, Dark Mode default with Light Mode toggle)
 
 ---
 
@@ -15,8 +15,7 @@
 * **Theme Mode:**
   * **V1.1 (active):** Dark Mode is the default theme (`<html data-theme="dark">`), with a persistent `Sun`/`Moon` navbar toggle (`localStorage`) allowing visitors to switch to Light Mode and back with zero FOUC.
 * **Language Support:**
-  * **V1:** English (`EN`) only, `LTR` only. No language switcher UI in V1, no Arabic (`AR`) fonts or `RTL` styles.
-  * **V1.1 (deferred):** Turkish (`TR`) after native-speaker review, enabled via Astro's built-in i18n routing.
+  * **V1.1 (active):** English (`EN`, default at `/`) and Turkish (`TR`, prefixed at `/tr/`, native-speaker reviewed), powered by Astro's built-in i18n routing with `hreflang` alternates and a smart page-preserving `TR / EN` switcher in the Navbar. No Arabic (`AR`) or `RTL`.
 
 ---
 
@@ -104,9 +103,8 @@
 ### A. Sticky Navigation Bar
 * **Height & Layout:** `h-16` (`64px`), `flex justify-between items-center`, subtle bottom border (`1px solid var(--border-subtle)`), translucent backdrop blur on scroll.
 * **Left:** Animated terminal wordmark `abdelaziz_` in bold monospace (`_` cursor in `--accent-primary`), periodically deleting and retyping smoothly with zero layout shift (`inline-grid` reservation; respects `prefers-reduced-motion`), links to `/`.
-* **Right (Desktop):** Anchor links `Projects` (`/#projects`), `Experience` (`/#experience`), `Skills` (`/#skills`), `Contact` (`/#contact`), hairline divider, and `Sun`/`Moon` Dark Mode toggle button (`36×36px`).
-* **Right (Mobile `< 640px`):** `Sun`/`Moon` Dark Mode toggle button (`44×44px`) paired beside the compact menu button (`44×44px`) toggling a clean vertical dropdown.
-* **Omissions:** No language switcher in V1/V1.1 (`TR` deferred until native-speaker review).
+* **Right (Desktop):** Anchor links `Projects` (`/#projects`), `Experience` (`/#experience`), `Skills` (`/#skills`), `Contact` (`/#contact`), hairline divider, `Sun`/`Moon` Theme toggle (`36×36px`), and `TR / EN` language switcher button.
+* **Right (Mobile `< 640px`):** `Sun`/`Moon` Theme toggle (`44×44px`), `TR / EN` language switcher (`44px` height), and compact menu button (`44×44px`) toggling a clean vertical dropdown.
 
 ### B. Home Page (`/`) — Exact Section Order (`01_requirements.md` §5)
 

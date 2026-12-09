@@ -46,7 +46,7 @@ Land a **full-time Embedded Systems / IoT role in Turkey** as a 2026 Computer En
 * Deployment on GitHub Pages with CI/CD (GitHub Actions)
 
 ### Deferred to V1.1+
-* Turkish version (after review by a native speaker; unreviewed Turkish is never published)
+* ~~Turkish version (after review by a native speaker; unreviewed Turkish is never published)~~ *(Shipped 2026-12-09 after native-speaker review: `/tr/`, `/tr/projects/fire-monitoring/`, `/tr/projects/ball-balancing/`, and `TR / EN` switcher)*
 * ~~Dark mode toggle~~ *(Shipped 2026-12-09: Dark Mode default for all visitors, zero-FOUC inline init, and persistent Dark/Light toggle in Navbar)*
 * Custom domain (e.g., `abdelazizhassan.dev`)
 * Physical camera photo of the assembled Fire/Gas/Temp ESP32 hardware (`assets/projects/fire-monitoring/hero.jpg`; V1 uses `architecture.png` per owner decision on 2026-12-08)

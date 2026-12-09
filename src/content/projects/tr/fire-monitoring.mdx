@@ -1,0 +1,135 @@
+---
+lang: "tr"
+projectSlug: "fire-monitoring"
+order: 1
+title: "IoT Yangın, Gaz & Sıcaklık İzleme Modülü"
+meta: "Bitirme Projesi · 11/2025 – 06/2026"
+cardSummary: "Yangın, gaz/duman ve aşırı ısınmayı algılayıp anında Telegram uyarısı gönderen ESP32 tabanlı tehlike izleme modülü. Çift çekirdekli FreeRTOS görevleri, canlı Firebase web panosu ve OTA güncellemeleriyle çalışır."
+cardTechPills:
+  - "ESP32"
+  - "FreeRTOS"
+  - "OTA"
+  - "Firebase"
+  - "Telegram Bot API"
+leadSummary: "İç mekânlar için geliştirilen ESP32 tehlike izleme modülü: her iki saniyede sıcaklık, nem, alev ve gaz/duman verilerini okur; yavaş HTTPS uyarılarını ve bulut kayıtlarını FreeRTOS kuyruklarıyla ikinci işlemci çekirdeğine aktarır ve kendi firmware’ini GitHub üzerinden OTA ile günceller."
+quickSpecs:
+  role: "Tek Geliştirici (Uçtan Uca)"
+  hardware: "ESP32 DevKit V1, DHT22, IR Alev Sensörü, MQ-2"
+  coreStack: "C/C++, FreeRTOS, HTTPS OTA, Firebase RTDB, Telegram Bot API"
+  githubUrl: "https://github.com/Abdelaziz-hassan-Dev/IoT_Fire_Gas_Temperature_Monitor"
+  hasDemoAnchor: true
+heroVisual:
+  src: "assets/projects/fire-monitoring/architecture.png"
+  alt: "DHT22, IR alev sensörü ve MQ-2 gaz sensöründen ESP32’ye, oradan Telegram, Google Firebase Realtime Database, Google Sheets ve gerçek zamanlı web panosuna veri akışını gösteren sistem mimarisi şeması"
+  caption: "ESP32 üzerindeki üç sensörden Telegram, Firebase RTDB (Netlify web panosunu besleyen) ve Google Sheets’e veri akışı."
+  fit: "contain"
+nextCaseStudy:
+  slug: "ball-balancing"
+  label: "Top Dengeleme Robotu (STM32 Gerçek Zamanlı PID Firmware)"
+---
+
+import AssetFrame from '../../../components/AssetFrame.astro';
+
+## 1. Problem ve Kapsam
+
+Proje fikri kendi evimde yaşadığım küçük bir tehlikeyle ortaya çıktı. Elektrikli ısıtıcının yanında kuruması için bir tişört bırakıp yemek yapmak üzere mutfağa geçtim. Odaya geri döndüğümde kumaş kararmaya ve duman çıkarmaya başlamıştı — bir iki dakika daha geç kalsam yangın çıkabilirdi. Sonrasında konut yangını istatistiklerini incelediğimde, ABD yangın raporlarında ısıtma ekipmanlarının yemek pişirmeden hemen sonra ikinci en büyük ev yangını nedeni olduğunu gördüm.
+
+Böyle bir durumda karmaşık bir kontrol paneline ihtiyacım yoktu — yan odadaydım ve duman açık aleve dönüşmeden telefonuma anında bir uyarı gelmesi yeterliydi. İki dönemlik bitirme projemde (`CE491` / `CE492`) neleri geliştireceğimi ve neleri bilinçli olarak kapsam dışı bırakacağımı bu ihtiyaç belirledi:
+
+- **Yalnızca izleme ve uyarı (şebeke enerjisini kesme yok):** Isıtıcının `220V` AC elektriğini kesmek için röle eklemeyi düşündüm ancak V1 için bilinçli olarak vazgeçtim. Hazır bir röle modülü bağlamak tek bir GPIO çıkışı (`digitalWrite`) gerektirirken, gerçek bir firmware derinliği eklemeden donanım maliyetini ve prototipte açık şebeke gerilimi riskini artırıyordu. Zamanımı çift çekirdekli FreeRTOS görev izolasyonuna, bulut senkronizasyonuna ve OTA firmware güncellemesine ayırmak projeye çok daha güçlü bir mühendislik değeri kattı.
+- **Eşik tabanlı tehlike tetikleyicileri:** `DHT22` (`GPIO 27`) yapılandırılabilir eşik değerlerine (`45.0 °C` ve `%80`) göre kontrol edilen sayısal sıcaklık ve bağıl nem okumaları sağlar. IR alev sensörü (`GPIO 14`) ve `MQ-2` gaz/duman modülü (`GPIO 26`) ise kalibre edilmiş analog PPM ölçümü yerine kart üzerindeki karşılaştırıcı dijital çıkışlarından (`Active-LOW`) hızlı ikili (binary) tehlike tetikleyicisi olarak okunur.
+- **İç mekân Wi-Fi varsayımı:** V1’de yerel buzzer veya hücresel (GSM) yedek bulunmuyor. Cihaz açıldığında `setup()`, geçmiş kayıtların hatalı zaman damgası içermemesi için ana döngüye geçmeden önce Wi-Fi bağlantısını ve geçerli bir `pool.ntp.org` NTP zaman senkronizasyonunu bekler.
+
+## 2. Sistem Mimarisi
+
+{/* V1 aşamasında heroVisual olarak architecture.png kullanılır; fiziksel donanım fotoğrafı (hero.jpg) V1.1’e bırakılmıştır */}
+
+ESP32 her `2000 ms`’de (`SYSTEM_TICK_INTERVAL`) üç sensörden veri toplar ve her biri farklı bir görev üstlenen üç dış kanala yönlendirir:
+
+1. **Anlık Uyarılar — Telegram Bot API:** Alev, gaz, aşırı sıcaklık veya yüksek nem algılandığında firmware bir Telegram botuna uyarı mesajı kuyruğa alır. Tehlike türüne özel bekleme süreleri (`cooldown`: alev ve gaz için `30 sn`, sıcaklık ve nem için `60 sn`) süregelen bir alarmın sohbeti mesaj yağmuruna tutmasını engeller. Başlangıçta acil durumda doğrudan telefon araması yapabilmesi için GSM/SIM modülü eklemek istemiştim; ancak donanım maliyetini öğrenci bütçesinde tutmak için Wi-Fi üzerinden Telegram ile devam ettim.
+2. **Canlı Durum & Yapılandırılmış Geçmiş — Firebase RTDB + Netlify Web Panosu:** ESP32 her `2 sn`’de bir Firebase Realtime Database’deki `/sensor` düğümünü (`temperature`, `humidity`, `flame`, `gas` ve `last_update`) günceller. **Netlify** üzerinde barındırılan harici web panosu `/sensor` düğümünü canlı olarak dinler ve değişiklikleri herhangi bir ağdan anlık yansıtır. Ayrıca her `60 sn`’de (`LOG_INTERVAL`) zaman damgalı bir JSON kaydı `/history` altına eklenerek zaman serisi verilerinin dışa aktarılması sağlanır.
+3. **Tablo Tabanlı Denetim Kaydı — Google Sheets (Apps Script):** Firebase `/history` kaydına paralel olarak bir arka plan görevi her `60 sn`’de Google Apps Script webhook’una (`doGet`, Google’ın HTTP `302` yönlendirmelerini `HTTPC_STRICT_FOLLOW_REDIRECTS` ile takip ederek) HTTPS `GET` isteği gönderir ve Google Sheets’e yeni bir satır ekler. Projenin ilk sürümünde kayıt altyapım Google Sheets’ti; canlı durumu ve yapılandırılmış geçmişi Firebase’e taşıdıktan sonra da kolay incelenebilir bir tablo kaydı olarak Sheets entegrasyonunu paralel çalışır durumda tuttum.
+
+## 3. Temel Mühendislik Kararları
+
+### Daha Güçlü Donanım Almadan Önce ESP32’nin İki Çekirdeğini Kullanmak
+
+Google Sheets kaydının yanına Telegram ve Firebase için HTTPS istekleri eklediğimde firmware belirgin biçimde yavaşlamaya başladı — ağ el sıkışmaları ve geciken yanıtlar ana döngüyü saniyelerce bloke ederek sensör kontrollerini aksatıyordu. İlk aklıma gelen daha güçlü bir geliştirme kartı almaktı; ancak durup elimdeki ESP32’den %100 verim almaya karar verdim.
+
+ESP32 çift çekirdekli bir işlemcidir; standart Arduino kodları `setup()` ve `loop()` fonksiyonlarını **Core 1** üzerinde çalıştırırken **Core 0** çoğunlukla Wi-Fi yığınına kalır. FreeRTOS (`xTaskCreatePinnedToCore`) kullanarak iş yükünü iki çekirdeğe ayırdım:
+
+- **Core 1 (`loop()`):** `2000 ms`’lik bloklamayan `millis()` sensör döngüsünü yürütür, canlı pano için `/sensor` düğümünü günceller, tehlike eşiklerini değerlendirir ve turlar arasında `10 ms` (`vTaskDelay`) bekler.
+- **Core 0 (`TelegramTask` & `LoggingTask`):** Core 0’a sabitlenmiş iki işçi görev (TLS yükü için her birine `8192` bayt stack, öncelik `1`) `xQueueReceive(..., portMAX_DELAY)` üzerinde bekler ve Telegram, Google Apps Script ve Firebase `/history` için yavaş HTTPS isteklerini Core 1’i geciktirmeden kendi hızında yürütür.
+
+### Sabit Boyutlu Verilerle Bloklamayan Kuyruklar
+
+Core 1 hiçbir zaman Core 0’ı beklemez. Her iki üretici `xQueueSend` çağrısını `pdMS_TO_TICKS(0)` zaman aşımıyla yapar — Wi-Fi takılıp kuyruk dolarsa firmware alev ve gaz okumasını dondurmak yerine sıradaki logu veya tekrarlayan uyarıyı düşürür.
+
+Çekirdekler arası bellek güvenliğini korumak için hiçbir kuyrukta heap üzerinde ayrılan Arduino `String` nesnesi taşınmaz (FreeRTOS kuyrukları elemanları `memcpy` ile kopyaladığından `String` geçirmek dangling pointer ve heap bozulması riski oluşturur):
+
+- `telegramQueue`, `10` adet sabit `char[150]` tamponu tutar.
+- `loggingQueue`, `5` adet düz `SensorLog_t` yapısı (`float temp`, `float hum`, `bool flame`, `bool gas`) taşır.
+
+### Açılışta HTTPS OTA Güncellemeleri (`min_spiffs.csv`)
+
+Wi-Fi TLS istemcisi, Firebase kütüphanesi, Telegram botu ve ArduinoJson bir araya gelince derlenen ikili dosya varsayılan ESP32 flash bölüm sınırına dayandı. PlatformIO bölümleme tablosunu `min_spiffs.csv` olarak değiştirip kullanılmayan SPIFFS alanını daralttım ve iki tam OTA uygulama bölümü için yer açtım.
+
+`setup()` sonunda (`v4.3.1` sürümüne kadar) `checkForUpdates()`, GitHub Raw üzerinden HTTPS ile `version.json` dosyasını çeker. `version` değeri `CURRENT_VERSION` ile farklıysa ESP32 bir Telegram bildirimi kuyruğa alır, GitHub’ın HTTP `302` CDN yönlendirmesini takip eder (`HTTPC_STRICT_FOLLOW_REDIRECTS`), `firmware.bin` dosyasını `Update.writeStream()` ile doğrudan flash belleğe yazar ve cihazı yeniden başlatır. Kontrolü yalnızca açılışta yapmak, aktif tehlike izleme sırasında ağır flash yazma riskini ortadan kaldırır; bunun karşılığında yeni sürümü çekmek için cihazın resetlenmesi gerekir.
+
+## 4. Zorluklar ve Hata Ayıklama
+
+### 1. Tek Dosyalık Kodun Büyümesi → Modüler `.h` / `.cpp` Yeniden Yapılandırması
+
+- **Belirti:** İki dönem boyunca Telegram, Google Sheets, Firebase, OTA ve son olarak `MQ-2` gaz sensörü eklendikçe her şeyin tek bir büyük dosyada tutulması yönetilemez hâle geldi. Her yeni özellik ilgisiz yerleri bozma riski taşıyor ve hata ayıklamayı yavaşlatıyordu.
+- **Kök Neden:** Donanım sürücüleri, ağ istemcileri, yapılandırma sabitleri ve zamanlama mantığı arasında arayüz ayrımının olmaması.
+- **Çözüm:** Firmware’i PlatformIO içinde her sorumluluk için ayrı başlık/uygulama çiftlerine (`include/*.h` ve `src/*.cpp`) ayırdım: `sensor_manager`, `telegram_manager`, `firebase_manager`, `cloud_manager`, `ota_manager` ve `rtos_queues`; gizli anahtarları ise `.gitignore` kapsamındaki `config.h` dosyasında izole ettim. Böylece `main.cpp` ~80 satırlık temiz bir orkestrasyon dosyasına indi ve `MQ-2` sensörü ile FreeRTOS kuyruklarını eklemek çok kolaylaştı.
+
+### 2. Tam RTOS Dönüşümünün Bozulması → Git Rollback ile Hibrit Mimariye Dönüş
+
+- **Belirti:** FreeRTOS’u projeye ilk eklediğimde sensör okuma, canlı Firebase güncellemesi, uyarılar ve loglama dâhil *her şeyi* ayrı RTOS görevlerine çevirmeye çalıştım. Kararlılık neredeyse anında çöktü ve firmware güvenilir çalışmaz oldu.
+- **Kök Neden:** Her işlemi eşzamanlı görevlere bölmek, tek hatlı `DHT22` okuma zamanlamasında çakışmalara ve paylaşılan ağ istemcilerinde çekişmeye yol açtı; deterministik `2 sn`’lik okuma döngüsüne gerçek bir katkı sağlamadı.
+- **Çözüm:** Gereksiz karmaşıklıkla savaşmak yerine Git ile son temiz noktaya geri döndüm ve hedefli bir hibrit mimari uyguladım: deterministik sensör okuması için Core 1’deki basit `millis()` döngüsünü korudum, *yalnızca* yavaş ve bloklayıcı HTTPS tüketicilerini (`TelegramTask` ve `LoggingTask`) kuyrukların arkasında Core 0’a taşıdım.
+
+### 3. OTA Sırasında Brownout Reset Döngüsü (Yazılım Gibi Görünen Donanım Hatası)
+
+- **Belirti:** HTTPS OTA güncellemelerini ilk test ettiğimde her deneme aynı şekilde başarısız oluyordu: ESP32 GitHub’daki yeni sürümü algılıyor, `firmware.bin` dosyasını indirmeye başlıyor ve ardından aniden bağlantıyı koparıp baştan yeniden başlıyordu.
+- **Kök Neden:** Uzun süre yazılımsal nedenlerin peşinden koştum — bölüm boyutlarını, akış tamponlarını ve HTTP istemci ayarlarını kontrol ettim ama reset durmadı. Gerçek sorun güç kaynağıydı. Tam hızda Wi-Fi üzerinden dosya indirirken eşzamanlı olarak dahili flash silip yazmak keskin akım sıçramaları oluşturuyor, zayıf USB güç kaynağının gerilimini düşürerek ESP32’nin brownout reset mekanizmasını tetikliyordu.
+- **Çözüm:** Daha yüksek akım verebilen kararlı bir güç kaynağına geçince gerilim düşümü ortadan kalktı ve aynı OTA kodu yeni firmware’i sorunsuz indirip flash’ladı ve başlattı.
+
+<h2 id="results">5. Sonuçlar ve Rolüm</h2>
+
+<div class="not-prose my-8 max-w-4xl space-y-8">
+  <AssetFrame
+    src="assets/projects/fire-monitoring/demo.mp4"
+    kind="video"
+    aspect="video-portrait"
+    posterSrc="assets/projects/fire-monitoring/dashboard.png"
+    alt="ESP32 yangın, gaz ve sıcaklık izleme modülünün uyarı gönderdiğini ve web panosunu canlı güncellediğini gösteren gerçek donanım demosu"
+    caption="Gerçek zamanlı tehlike algılama, Telegram uyarıları ve canlı pano güncellemelerini gösteren bitirme prototipi demosu."
+    externalUrl="https://youtube.com/shorts/E3eaTCnOFkE"
+    externalLabel="YouTube Shorts’ta İzle"
+  />
+
+  <AssetFrame
+    src="assets/projects/fire-monitoring/dashboard.png"
+    aspect="natural"
+    alt="Firebase Realtime Database ile senkronize canlı Netlify web panosu: 25.4 °C sıcaklık, %68.8 nem, Yangın Durumu Güvenli ve Gaz Durumu Güvenli"
+    caption="Firebase RTDB (/sensor) ile senkronize çalışan, sıcaklık, nem, yangın ve gaz durumunu gösteren canlı Netlify web panosu."
+  />
+</div>
+
+### Doğrulama ve Bitirme Savunması
+
+Bu projeyi **tek geliştirici** olarak uçtan uca tamamladım — breadboard prototipleme, modüler C++/FreeRTOS firmware (`src/` ve `include/`), Google Apps Script webhook kurulumu, Firebase RTDB şema tasarımı ve Netlify web panosunun tamamını üstlendim.
+
+Danışman hocamla yaptığımız final bitirme savunması demosunda tüm alt sistemleri canlı donanım üzerinde birlikte doğruladık:
+
+- Core 0’daki arka plan görevleri uyarı ve bulut kayıtlarını gönderirken Core 1 döngüsü **2 saniyelik örnekleme periyodunu** aksatmadan korudu.
+- Alev, gaz ve yüksek sıcaklık durumları tetiklendiğinde Netlify web panosu gerçek zamanlı güncellendi ve `30 sn` / `60 sn` bekleme pencerelerine uyarak Telegram uyarıları iletildi.
+- `60 sn`’lik geçmiş kayıtları doğru `Europe/Istanbul` / NTP zaman damgalarıyla hem Firebase RTDB (`/history`) hem Google Sheets’e yazıldı; açılış OTA güncellemeleri yeni sürümleri doğrudan GitHub’dan çekip kurdu.
+
+### V2’de Neleri Geliştirirdim?
+
+1. **Çekirdekler arası paylaşılan Firebase istemcisini korumak:** Şu anda tek bir global `FirebaseData fbdo` nesnesi Core 1’de `/sensor` güncellemelerini (`2 sn`), Core 0’daki `LoggingTask` içinde ise `/history` kayıtlarını (`60 sn`) yürütüyor. `fbdo`’yu bir FreeRTOS mutex ile korumak — veya tüm Firebase yazma işlemlerini tek bir Core 0 görevinde toplamak — iki aralığın çakıştığı anlarda eşzamanlı TLS tampon erişimi riskini tamamen ortadan kaldırır.
+2. **TLS kök sertifikalarını sabitlemek (`setCACert`):** Prototip bağlantıları CA sertifika yönetimini atlamak için şu an `client.setInsecure()` kullanıyor; kontrollü bir repo dışındaki OTA ikililerine güvenmeden önce kök sertifika sabitlemesi şart.
+3. **Çevrimdışı yerel alarm eklemek:** Elektrik arızası sırasında ev Wi-Fi’ı kesilse bile odada duyulabilir bir uyarı sağlamak için piezo buzzer (veya ilk planladığım GSM modülü) eklemek.

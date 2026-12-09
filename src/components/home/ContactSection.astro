@@ -1,9 +1,15 @@
 ---
 import { Mail, Copy, Check, Download } from '@lucide/astro';
-import { siteMeta } from '../../data/site';
-import { useTranslations } from '../../i18n/ui';
+import { getSiteData } from '../../data/site';
+import { defaultLang, useTranslations, type Lang } from '../../i18n/ui';
 
-const t = useTranslations('en');
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const { siteMeta } = getSiteData(lang);
+const t = useTranslations(lang);
 ---
 
 <section

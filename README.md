@@ -8,7 +8,7 @@ Static engineering portfolio for **Abdelaziz Hassan** (*Embedded Systems & IoT E
 
 | Layer | Choice | Notes |
 | :--- | :--- | :--- |
-| **Framework** | [Astro 5](https://astro.build/) (Static SSG) | Zero client JS by default; i18n-ready (`en` active, `tr` prepared for V1.1) |
+| **Framework** | [Astro 5](https://astro.build/) (Static SSG) | Zero client JS by default; native i18n routing (`en` at `/` and `tr` at `/tr/`) |
 | **Content** | MDX + Astro Content Collections | Type-checked project/case-study schema in `src/content.config.ts` |
 | **Styling** | Tailwind CSS + CSS Custom Properties | Design tokens in `src/styles/global.css` (Light & Dark modes active with zero-FOUC toggle) |
 | **Typography** | Self-hosted `Inter` (`latin` + `latin-ext`) & `JetBrains Mono` | Full Turkish glyph support (`ğ, ü, ş, ı, İ, ö, ç`) with zero external font requests |
@@ -52,7 +52,7 @@ As an Embedded Systems & IoT Engineer (not a dedicated frontend developer), I bu
 2. **Design System & Low-Fidelity Wireframes ([`portfolio_design_system.md`](./portfolio_design_system.md), [`design/wireframes.md`](./design/wireframes.md)):** Defined accessible WCAG AA Light/Dark CSS custom property tokens, typography scale, and desktop/360px mobile layouts upfront.
 3. **Asset Governance ([`assets/MANIFEST.md`](./assets/MANIFEST.md)):** Tracked every hardware photo, diagram, demo video, and CV export under a single source of truth with non-blocking development placeholders and a `--strict-launch` gate.
 4. **Automated CI/CD & Post-Build Verification ([`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)):** Every push to `main` runs `sync-public.mjs`, builds the static Astro bundle, executes `scripts/verify-build.mjs` (validating routes, internal links, hash anchors, assets, and scope rules), and deploys automatically to GitHub Pages.
-5. **Iterative Releases:** Shipped `V1` (English, Light Mode, Lighthouse `99–100 / 100 / 100 / 100`), followed by `V1.1` (default Dark Mode with zero-FOUC Light toggle and card UX refinements).
+5. **Iterative Releases:** Shipped `V1` (English, Light Mode, Lighthouse `99–100 / 100 / 100 / 100`), followed by `V1.1` (default Dark Mode with zero-FOUC Light toggle, emerald visual refresh, and native-reviewed Turkish `/tr/` localization).
 
 ---
 

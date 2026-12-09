@@ -4,6 +4,8 @@ import { glob } from 'astro/loaders';
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/projects' }),
   schema: z.object({
+    lang: z.enum(['en', 'tr']).default('en'),
+    projectSlug: z.string(),
     order: z.number(),
     title: z.string(),
     meta: z.string(),

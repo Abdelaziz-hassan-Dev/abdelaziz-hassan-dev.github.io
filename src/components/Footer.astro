@@ -1,8 +1,15 @@
 ---
-import { siteMeta } from '../data/site';
-import { useTranslations } from '../i18n/ui';
+import { getSiteData } from '../data/site';
+import { defaultLang, localizePath, useTranslations, type Lang } from '../i18n/ui';
 
-const t = useTranslations('en');
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const { siteMeta } = getSiteData(lang);
+const t = useTranslations(lang);
+const homeHref = localizePath(lang, '/');
 ---
 
 <footer class="relative z-10 border-t border-line-subtle bg-header backdrop-blur-sm">
@@ -10,8 +17,8 @@ const t = useTranslations('en');
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-ink-muted">
         <a
-          href="/"
-          aria-label={`${siteMeta.owner} — Home`}
+          href={homeHref}
+          aria-label={t('nav.homeAria')}
           class="font-mono font-bold text-ink-primary transition-opacity duration-150 hover:opacity-85"
         >
           <span>{siteMeta.wordmark}</span><span class="text-accent" aria-hidden="true">_</span>

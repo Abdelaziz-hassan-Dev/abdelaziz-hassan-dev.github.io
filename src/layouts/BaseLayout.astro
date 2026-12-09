@@ -2,27 +2,34 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import { siteMeta } from '../data/site';
-import { useTranslations } from '../i18n/ui';
+import { getSiteData } from '../data/site';
+import { defaultLang, getAlternatePath, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
+  lang?: Lang;
   title?: string;
   description?: string;
   noindex?: boolean;
 }
 
 const {
-  title = siteMeta.siteTitle,
-  description = siteMeta.description,
+  lang = defaultLang,
   noindex = false,
 } = Astro.props;
 
-const t = useTranslations('en');
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? siteMeta.siteUrl).toString();
+const { siteMeta } = getSiteData(lang);
+const title = Astro.props.title ?? siteMeta.siteTitle;
+const description = Astro.props.description ?? siteMeta.description;
+const t = useTranslations(lang);
+
+const baseOrigin = Astro.site ?? siteMeta.siteUrl;
+const canonicalUrl = new URL(Astro.url.pathname, baseOrigin).toString();
+const enAlternateUrl = new URL(getAlternatePath(Astro.url.pathname, 'en'), baseOrigin).toString();
+const trAlternateUrl = new URL(getAlternatePath(Astro.url.pathname, 'tr'), baseOrigin).toString();
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -59,10 +66,20 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? siteMeta.siteUrl)
     <meta name="author" content={siteMeta.owner} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
+    {
+      !noindex && (
+        <>
+          <link rel="alternate" hreflang="en" href={enAlternateUrl} />
+          <link rel="alternate" hreflang="tr" href={trAlternateUrl} />
+          <link rel="alternate" hreflang="x-default" href={enAlternateUrl} />
+        </>
+      )
+    }
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     {/* Open Graph / Social */}
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -86,12 +103,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? siteMeta.siteUrl)
       {t('nav.skipToContent')}
     </a>
 
-    <Navbar />
+    <Navbar lang={lang} />
 
     <main id="main-content" class="relative z-10 flex-1">
       <slot />
     </main>
 
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

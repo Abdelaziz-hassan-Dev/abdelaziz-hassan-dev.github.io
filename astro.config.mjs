@@ -12,12 +12,19 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     mdx(),
-    sitemap(),
+    sitemap({
+      i18n: {
+        defaultLocale: 'en',
+        locales: {
+          en: 'en',
+          tr: 'tr',
+        },
+      },
+    }),
   ],
-  // V1: English ('en') active; ready to add 'tr' in V1.1 after native-speaker review
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: ['en', 'tr'],
     routing: {
       prefixDefaultLocale: false,
     },
