@@ -53,7 +53,7 @@ assets/
 
 | File | Priority | Recommended Format / Notes | Status |
 | :--- | :--- | :--- | :---: |
-| `assets/profile/portrait.jpg` | **Required** | Sharp professional portrait in suit (Altınbaş University backdrop; 4:5 crop works well in Hero) | ✅ |
+| `assets/profile/portrait.jpg` | **Required** | Sharp professional portrait in navy suit on neutral mid-gray studio backdrop (4:5 crop; light & dark mode compatible) | ✅ |
 
 ---
 
