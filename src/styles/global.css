@@ -21,6 +21,10 @@
     --border-hover: #D4D4D8;
     --accent-primary: #10B981;
     --accent-text: #047857;
+    --accent-soft-bg: rgb(16 185 129 / 0.08);
+    --accent-soft-bg-hover: rgb(16 185 129 / 0.14);
+    --accent-soft-border: rgb(16 185 129 / 0.35);
+    --accent-soft-border-hover: rgb(4 120 87 / 0.55);
     --cta-primary-bg: #18181B;
     --cta-primary-hover: #27272A;
     --cta-primary-text: #FFFFFF;
@@ -41,6 +45,10 @@
     --border-hover: #3F3F46;
     --accent-primary: #10B981;
     --accent-text: #34D399;
+    --accent-soft-bg: rgb(16 185 129 / 0.12);
+    --accent-soft-bg-hover: rgb(16 185 129 / 0.2);
+    --accent-soft-border: rgb(52 211 153 / 0.32);
+    --accent-soft-border-hover: rgb(52 211 153 / 0.58);
     --cta-primary-bg: #FAFAFA;
     --cta-primary-hover: #E4E4E7;
     --cta-primary-text: #09090B;

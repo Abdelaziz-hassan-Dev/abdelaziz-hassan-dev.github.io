@@ -20,7 +20,7 @@ export const siteMeta = {
 export const heroContent = {
   headline: "Hi, I'm Abdelaziz Hassan.",
   subtitle: 'Embedded Systems & IoT Engineer.',
-  bio: 'I like working where software meets hardware: writing code and watching it move something real. I built an ESP32 fire-monitoring module end to end on FreeRTOS, and wrote the real-time control firmware for a team-built ball-balancing robot on STM32. Computer Engineering graduate (2026), based in Istanbul.',
+  bio: 'I like working where software meets hardware: writing code and watching it move something real. From solo prototypes to competition-tested team builds, I design real-time firmware and connected systems across STM32 and ESP32. Computer Engineering graduate (2026), based in Istanbul.',
   portraitPath: 'assets/profile/portrait.jpg',
   portraitAlt: 'Abdelaziz Hassan — Embedded Systems & IoT Engineer',
 } as const;

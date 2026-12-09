@@ -20,9 +20,9 @@ _Considered and rejected: name only (without "Hi, I'm")._
 ### Status badge — Status: ❌ Excluded (2026-12-08)
 No "Open to work" badge. See `01_requirements.md` §4.
 
-### Bio — Status: ✅ Approved (2026-12-08, Option B, revised)
+### Bio — Status: ✅ Approved (updated 2026-12-09)
 
-> I like working where software meets hardware: writing code and watching it move something real. I built an ESP32 fire-monitoring module end to end on FreeRTOS, and wrote the real-time control firmware for a team-built ball-balancing robot on STM32. Computer Engineering graduate (2026), based in Istanbul.
+> I like working where software meets hardware: writing code and watching it move something real. From solo prototypes to competition-tested team builds, I design real-time firmware and connected systems across STM32 and ESP32. Computer Engineering graduate (2026), based in Istanbul.
 
 _Revision (2026-12-08): removed "looking to join a small team that ships real products" for the same reason the status badge was excluded._
 
@@ -61,23 +61,23 @@ _(Removed `Recognition` banner on 2026-12-09; showcased with ceremony photo in E
 | Ball Balancing Robot | 09/2025 – 10/2025 |
 | Real-Time Color Recognition | 10/2024 – 01/2025 |
 
-### 3.1 Fire, Gas & Temperature Monitoring card — Status: ✅ Approved (2026-12-08, updated with MQ-2)
+### 3.1 Fire, Gas & Temperature Monitoring card — Status: ✅ Approved (tightened 2026-12-09)
 
 - **Meta:** `Graduation Project · 11/2025 – 06/2026`
 - **Title:** IoT Fire, Gas & Temperature Monitoring Module
 - **Summary:**
-  > An ESP32 module that monitors temperature, flame, and gas/smoke (`DHT22`, IR flame, `MQ-2`) and sends a Telegram alert on fire, gas leak, or overheating. FreeRTOS tasks and queues keep sensing, alerts, and cloud logging running without blocking each other, syncing live readings to a Firebase-backed web dashboard with OTA firmware updates.
+  > An ESP32 hazard monitor that detects fire, gas/smoke, and overheating and sends instant Telegram alerts. Uses dual-core FreeRTOS tasks, a live Firebase dashboard, and OTA updates.
 - **Tech pills:** `ESP32` `FreeRTOS` `OTA` `Firebase` `Telegram Bot API`
-- **Links:** `Case Study →` `GitHub ↗`
+- **Links:** `Full Project Details →` (emerald accent CTA button) `GitHub ↗`
 
-### 3.2 Ball Balancing card — Status: ✅ Approved (2026-12-08, updated with control modeling role split)
+### 3.2 Ball Balancing card — Status: ✅ Approved (tightened 2026-12-09)
 
 - **Meta:** `Team Project · Firmware · 09/2025 – 10/2025`
 - **Title:** Ball Balancing Robot
 - **Summary:**
-  > A three-servo platform that keeps a ball balanced at the center. I wrote the STM32 firmware: it receives ball coordinates over USB CDC, runs PID control and inverse kinematics, and drives the servos with PWM. Control modeling, vision, and mechanics were built by teammates.
+  > A three-servo platform that balances a ball at the center. I wrote the real-time STM32 control firmware (PID, inverse kinematics, PWM); teammates built modeling, vision, and mechanics.
 - **Tech pills:** `STM32` `C / HAL` `PID` `Inverse Kinematics` `PWM` `USB CDC`
-- **Links:** `Case Study →` `GitHub ↗`
+- **Links:** `Full Project Details →` (emerald accent CTA button) `GitHub ↗`
 
 ### 3.3 Earlier Work card (Color Sensor) — Status: ✅ Approved (2026-12-08)
 

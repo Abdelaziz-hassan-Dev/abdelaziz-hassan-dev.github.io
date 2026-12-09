@@ -26,7 +26,7 @@ export const ui = {
     'hero.downloadCv': 'Download CV',
 
     'projects.heading': 'Selected Projects',
-    'projects.caseStudy': 'Case Study',
+    'projects.caseStudy': 'Full Project Details',
     'projects.github': 'GitHub',
     'projects.earlierWork': 'Earlier Work',
 

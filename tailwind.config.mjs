@@ -48,6 +48,10 @@ export default {
         accent: {
           DEFAULT: 'var(--accent-primary)',
           text: 'var(--accent-text)',
+          soft: 'var(--accent-soft-bg)',
+          'soft-hover': 'var(--accent-soft-bg-hover)',
+          border: 'var(--accent-soft-border)',
+          'border-hover': 'var(--accent-soft-border-hover)',
         },
         cta: {
           DEFAULT: 'var(--cta-primary-bg)',

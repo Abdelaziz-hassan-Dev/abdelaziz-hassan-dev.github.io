@@ -134,7 +134,7 @@
      * Card 1 (Flagship): **IoT Fire, Gas & Temperature Monitoring Module** → `/projects/fire-monitoring`
      * Card 2 (Featured): **Ball Balancing Robot** → `/projects/ball-balancing`
      * **Card Layout:** 2-column horizontal split on desktop (`55%` content left, `45%` hardware photo right); stacked on mobile (photo top, content bottom).
-     * **Card Anatomy:** Monospace meta line (`Category · [Role] · Dates`) → `H3` Title → Approved 2–3 sentence summary → Monospace tech pills → Action row (`Case Study →` primary text link + `GitHub ↗` secondary external link).
+     * **Card Anatomy:** Monospace meta line (`Category · [Role] · Dates`) → `H3` Title → Approved concise 2-sentence summary → Monospace tech pills → Action row (`Full Project Details →` subtle emerald-accent CTA button + `GitHub ↗` bordered secondary button).
    * **Earlier Work Subsection:**
      * Compact bordered card below the 2 featured cards under muted monospace label `Earlier Work`.
      * Single-column or compact split row (optional small thumbnail `assets/projects/color-sensor/hero.jpg` if reviewed/accepted, otherwise text-only compact card so it stays visually subordinate to the 2 flagship cards).

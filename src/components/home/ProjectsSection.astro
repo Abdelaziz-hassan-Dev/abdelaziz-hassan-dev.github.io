@@ -80,19 +80,22 @@ const featuredProjects = allProjects.sort((a, b) => a.data.order - b.data.order)
                   </ul>
 
                   {/* Action Row */}
-                  <div class="mt-6 flex flex-wrap items-center gap-6 text-sm font-semibold">
+                  <div class="mt-6 flex flex-wrap items-center gap-3 text-sm">
                     <a
                       href={caseStudyHref}
-                      class="inline-flex min-h-[36px] items-center gap-1 text-ink-primary transition-colors duration-150 hover:text-accent-text"
+                      class="group/cta inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-accent-border bg-accent-soft px-4 py-2 font-semibold text-accent-text transition-all duration-150 hover:border-accent-border-hover hover:bg-accent-soft-hover"
                     >
                       <span>{t('projects.caseStudy')}</span>
-                      <span aria-hidden="true">→</span>
+                      <span
+                        aria-hidden="true"
+                        class="transition-transform duration-150 group-hover/cta:translate-x-0.5"
+                      >→</span>
                     </a>
                     <a
                       href={project.data.quickSpecs.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex min-h-[36px] items-center gap-1 font-medium text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+                      class="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-line-subtle bg-surface px-3.5 py-2 font-medium text-ink-secondary transition-colors duration-150 hover:border-line-hover hover:bg-surface-hover hover:text-ink-primary"
                     >
                       <span>{t('projects.github')}</span>
                       <span aria-hidden="true">↗</span>
