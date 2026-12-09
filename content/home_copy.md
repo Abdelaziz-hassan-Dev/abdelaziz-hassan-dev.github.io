@@ -105,7 +105,7 @@ _(Removed `Recognition` banner on 2026-12-09; showcased with ceremony photo in E
 - **Pills:** `Team & Software Lead` `PDR: 8/10 Software` `PX4 / Gazebo SITL` `Project Planning`
 - **Visual:** `assets/experience/teknofest-sitl.jpg` — Caption: `PX4 SITL, Gazebo Sim (x500_0) & QGroundControl mission validation`
 
-### 4.2 Visual Experience & Education Cards (2×2 Grid)
+### 4.2 Visual Experience & Education Cards (Vertical Stack — Text Left, Photo Right)
 
 1. **`08/2025 – 10/2025` · Embedded Systems Trainee — Nwat-Alnahda**
    > Completed intensive STM32 firmware training covering interrupts, hardware timers, PWM, UART, and USB CDC communication.

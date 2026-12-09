@@ -136,8 +136,8 @@
    * **Featured Leadership & Systems Card (Top of Section):**
      * Bordered editorial card (`rounded-2xl`, `bg-card`, `1px` border) highlighting **Team Leader & Software Lead — Teknofest Rotary-Wing UAV Competition** (`02/2026 – 05/2026`).
      * Desktop: 12-column split (`7 cols` 3 concise bullets + 4 monospace pills on left; `5 cols` `assets/experience/teknofest-sitl.jpg` via `AssetFrame` with `aspect="natural"` and caption on right). Mobile: stacked.
-   * **Visual Experience & Education Grid (2×2 Cards):**
-     * 2-column responsive grid (`md:grid-cols-2`, `gap-6`) of 4 visual cards with `aspect="card"` (`object-cover object-top`) photos:
+   * **Visual Experience & Education Cards (Vertical Stack):**
+     * Single-column vertical stack (`space-y-6`) matching the Teknofest card rhythm — Desktop: 12-column split (`7 cols` text left, `5 cols` `aspect="card"` `object-cover object-top` photo right); Mobile: stacked:
        1. `Embedded Systems Trainee — Nwat-Alnahda` (`assets/experience/nwat-alnahda.jpg`)
        2. `Academic Excellence Recognition — İlim Talebesi Vakfı` (`assets/experience/award.jpg`)
        3. `B.Sc. in Computer Engineering — Altınbaş University` (`assets/experience/graduation.jpg`, GPA omitted on site)
