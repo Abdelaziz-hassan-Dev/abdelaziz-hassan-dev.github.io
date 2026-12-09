@@ -47,11 +47,6 @@ export const highlights: HighlightItem[] = [
     title: 'Team & Software Lead',
     detail: 'Teknofest UAV (6 members)',
   },
-  {
-    label: 'Recognition',
-    title: 'Academic Excellence',
-    detail: 'İlim Talebesi Vakfı',
-  },
 ];
 
 export const earlierWork = {
@@ -112,7 +107,7 @@ export const featuredExperience: FeaturedExperience = {
     'Project Planning',
   ],
   visual: {
-    src: 'assets/experience/teknofest-sitl.png',
+    src: 'assets/experience/teknofest-sitl.jpg',
     alt: 'Ubuntu Linux desktop running PX4 Autopilot SITL takeoff terminal, Gazebo Sim 3D quadcopter world, default.sdf physics config, and QGroundControl live mission telemetry',
     caption: 'PX4 SITL, Gazebo Sim (x500_0) & QGroundControl mission validation',
   },
@@ -123,6 +118,13 @@ export interface TimelineEntry {
   role: string;
   organization: string;
   summary?: string;
+  image?: string;
+  imageAlt?: string;
+  imagePosition?: 'center' | 'top';
+  link?: {
+    href: string;
+    label: string;
+  };
 }
 
 export const timelineEntries: TimelineEntry[] = [
@@ -132,23 +134,39 @@ export const timelineEntries: TimelineEntry[] = [
     organization: 'Nwat-Alnahda',
     summary:
       'Completed intensive STM32 firmware training covering interrupts, hardware timers, PWM, UART, and USB CDC communication.',
+    image: 'assets/experience/nwat-alnahda.jpg',
+    imageAlt: 'Nwat-Alnahda Embedded Systems training cohort holding completion certificates',
+    imagePosition: 'top',
   },
   {
     period: '08/2025',
     role: 'Academic Excellence Recognition',
     organization: 'İlim Talebesi Vakfı',
     summary: 'Recognized for academic performance among university students in Istanbul.',
+    image: 'assets/experience/award.jpg',
+    imageAlt: 'Abdelaziz Hassan receiving the Academic Excellence certificate from İlim Talebesi Vakfı in 2025',
+    imagePosition: 'top',
   },
   {
     period: '2022 – 2026',
     role: 'B.Sc. in Computer Engineering',
     organization: 'Altınbaş University, Istanbul',
+    image: 'assets/experience/graduation.jpg',
+    imageAlt: 'Abdelaziz Hassan in Altınbaş University graduation gown holding his diploma',
+    imagePosition: 'top',
   },
   {
     period: '06/2023 – 09/2023',
     role: 'Freelance Data Analyst',
     organization: 'Upwork',
     summary: 'Delivered client spreadsheets, dashboards, and forecasting models in Excel.',
+    image: 'assets/experience/upwork.jpg',
+    imageAlt: 'Verified Upwork freelancer profile showing 5 completed jobs, 5/5 client feedback, and Excel analytics portfolio',
+    imagePosition: 'top',
+    link: {
+      href: 'https://www.upwork.com/freelancers/~0107ac785ac0292b5d',
+      label: 'Upwork Profile',
+    },
   },
 ];
 

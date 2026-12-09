@@ -18,6 +18,8 @@ interface Props {
   aspect?: 'portrait' | 'card' | 'hero' | 'natural' | 'thumb' | 'video-portrait' | 'video-landscape';
   /** Object fit override ('cover' for photos, 'contain' for diagrams) */
   fit?: 'cover' | 'contain';
+  /** Object position override when using cover ('center' or 'top' for portraits/screenshots) */
+  position?: 'center' | 'top';
   /** Image loading mode */
   loading?: 'eager' | 'lazy';
   /** Responsive widths for Astro image optimizer */
@@ -41,6 +43,7 @@ const {
   kind,
   aspect = 'natural',
   fit,
+  position = 'center',
   loading = 'lazy',
   widths = [480, 768, 1024, 1440],
   sizes = '(min-width: 1024px) 896px, 100vw',
@@ -125,7 +128,9 @@ const fileNameLabel = path.basename(cleanSrc);
             class:list={[
               'w-full transition-transform duration-150',
               resolvedFit === 'cover'
-                ? 'h-full object-cover'
+                ? position === 'top'
+                  ? 'h-full object-cover object-top'
+                  : 'h-full object-cover'
                 : hasFixedAspect
                   ? 'h-full object-contain p-2 bg-white'
                   : 'h-auto object-contain',

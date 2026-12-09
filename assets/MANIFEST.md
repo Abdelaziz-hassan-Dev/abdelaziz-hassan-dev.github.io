@@ -31,7 +31,11 @@ assets/
 │       ├── hero.jpg
 │       └── Circuit_Diagram.jpg
 ├── experience/
-│   └── teknofest-sitl.png
+│   ├── teknofest-sitl.jpg
+│   ├── nwat-alnahda.jpg
+│   ├── award.jpg
+│   ├── graduation.jpg
+│   └── upwork.jpg
 └── cv/
     └── cv.pdf
 ```
@@ -97,7 +101,11 @@ Earlier Work card on the home page (links to GitHub).
 
 | File | Priority | Recommended Format / Notes | Status |
 | :--- | :--- | :--- | :---: |
-| `assets/experience/teknofest-sitl.png` | Recommended (Active in Featured Experience Card) | Ubuntu Linux screenshot running PX4 SITL (`commander takeoff`), Gazebo Sim (`x500_0`), and QGroundControl | ✅ |
+| `assets/experience/teknofest-sitl.jpg` | Recommended (Active in Featured Experience Card) | Ubuntu Linux screenshot running PX4 SITL (`commander takeoff`), Gazebo Sim (`x500_0`), and QGroundControl | ✅ |
+| `assets/experience/nwat-alnahda.jpg` | Recommended (Active in Experience Grid) | Nwat-Alnahda Embedded Systems cohort holding completion certificates | ✅ |
+| `assets/experience/award.jpg` | Recommended (Active in Experience Grid) | Abdelaziz receiving Academic Excellence certificate from İlim Talebesi Vakfı (2025) | ✅ |
+| `assets/experience/graduation.jpg` | Recommended (Active in Experience Grid) | Abdelaziz in Altınbaş University graduation gown holding diploma | ✅ |
+| `assets/experience/upwork.jpg` | Recommended (Active in Experience Grid) | Verified Upwork freelancer profile screenshot (5 jobs, 5/5 feedback, Excel portfolio) | ✅ |
 
 ---
 

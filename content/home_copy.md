@@ -42,12 +42,12 @@ _Revision (2026-12-08): removed "looking to join a small team that ships real pr
 
 ---
 
-## 2. Highlights Strip (4 items) — Status: ✅ Approved (from `01_requirements.md` §5)
+## 2. Highlights Strip (3 items) — Status: ✅ Approved (updated 2026-12-09)
 
 1. **Education:** B.Sc. Computer Engineering — Altınbaş University
 2. **Core Focus:** Real-Time Firmware — STM32, ESP32 & FreeRTOS
 3. **Leadership:** Team & Software Lead — Teknofest UAV (6 members)
-4. **Recognition:** Academic Excellence — İlim Talebesi Vakfı
+_(Removed `Recognition` banner on 2026-12-09; showcased with ceremony photo in Experience & Education.)_
 
 ---
 
@@ -103,21 +103,26 @@ _Revision (2026-12-08): removed "looking to join a small team that ships real pr
   - **Software & Simulation (8/10 PDR):** Led the software sub-team on algorithm selection, hardware–software trade-offs, and PX4 / Gazebo / QGroundControl SITL validation.
   - **Project Planning (Near-Full Marks):** Built the 3–4 month roadmap, equipment plan, and team diagram — a habit I now apply across all projects.
 - **Pills:** `Team & Software Lead` `PDR: 8/10 Software` `PX4 / Gazebo SITL` `Project Planning`
-- **Visual:** `assets/experience/teknofest-sitl.png` — Caption: `PX4 SITL, Gazebo Sim (x500_0) & QGroundControl mission validation`
+- **Visual:** `assets/experience/teknofest-sitl.jpg` — Caption: `PX4 SITL, Gazebo Sim (x500_0) & QGroundControl mission validation`
 
-### 4.2 Chronological Entries
+### 4.2 Visual Experience & Education Cards (2×2 Grid)
 
 1. **`08/2025 – 10/2025` · Embedded Systems Trainee — Nwat-Alnahda**
    > Completed intensive STM32 firmware training covering interrupts, hardware timers, PWM, UART, and USB CDC communication.
+   - **Visual:** `assets/experience/nwat-alnahda.jpg`
 
 2. **`08/2025` · Academic Excellence Recognition — İlim Talebesi Vakfı**
    > Recognized for academic performance among university students in Istanbul.
+   - **Visual:** `assets/experience/award.jpg`
 
 3. **`2022 – 2026` · B.Sc. in Computer Engineering — Altınbaş University, Istanbul**
    > _(Note: GPA `3.14` is kept in the CV only per `01_requirements.md` §4.)_
+   - **Visual:** `assets/experience/graduation.jpg`
 
 4. **`06/2023 – 09/2023` · Freelance Data Analyst — Upwork**
    > Delivered client spreadsheets, dashboards, and forecasting models in Excel.
+   - **Visual:** `assets/experience/upwork.jpg`
+   - **Link:** `Upwork Profile ↗` (`https://www.upwork.com/freelancers/~0107ac785ac0292b5d`)
 
 ---
 

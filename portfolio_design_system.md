@@ -112,12 +112,12 @@
    * **Portrait Column:** `assets/profile/portrait.jpg` (`4:5` or `1:1` aspect ratio, `rounded-2xl`, `1px` border).
 
 2. **Highlights Strip**
-   * **Grid:** 4 columns on desktop (`lg:grid-cols-4`), `2×2` on mobile/tablet (`grid-cols-2`), `gap-4`.
-   * **4 Items (exact §5 order):**
+   * **Grid:** 3 columns on tablet/desktop (`sm:grid-cols-3`), 1-column stack on mobile (`grid-cols-1`), `gap-4`.
+   * **3 Items:**
      1. `Education` → `B.Sc. Computer Engineering` · `Altınbaş University`
      2. `Core Focus` → `Real-Time Firmware` · `STM32, ESP32 & FreeRTOS`
      3. `Leadership` → `Team & Software Lead` · `Teknofest UAV (6 members)`
-     4. `Recognition` → `Academic Excellence` · `İlim Talebesi Vakfı`
+   * _(Updated 2026-12-09: removed 4th `Recognition` banner; Academic Excellence is showcased with its ceremony photo in Experience & Education.)_
 
 3. **Projects Section (`#projects`)**
    * **Header:** `H2` `"Selected Projects"` *(no `"All projects →"` link; `/projects` index page is excluded in V1)*.
@@ -131,13 +131,17 @@
      * Single-column or compact split row (optional small thumbnail `assets/projects/color-sensor/hero.jpg` if reviewed/accepted, otherwise text-only compact card so it stays visually subordinate to the 2 flagship cards).
      * Content: `10/2024 – 01/2025` · **Real-Time Color Recognition** · Approved 1-sentence summary · Tech pills · `GitHub ↗` link only.
 
-4. **Experience & Education Timeline (`#experience`)**
+4. **Experience & Education (`#experience`)**
    * **Header:** `H2` `"Experience & Education"`.
    * **Featured Leadership & Systems Card (Top of Section):**
      * Bordered editorial card (`rounded-2xl`, `bg-card`, `1px` border) highlighting **Team Leader & Software Lead — Teknofest Rotary-Wing UAV Competition** (`02/2026 – 05/2026`).
-     * Desktop: 12-column split (`7 cols` structured text + 3 labeled bullets + monospace pills on left; `5 cols` `assets/experience/teknofest-sitl.png` via `AssetFrame` with `aspect="natural"` and caption on right). Mobile: stacked.
-   * **Remaining Timeline Rows:** 4 clean rows separated by subtle borders. Desktop: 2-column (`180px` monospace date column on left, Role + Organization + 1–2 line summary on right). Mobile: date stacked directly above Role.
-   * **Content:** Exact approved entries from `content/home_copy.md` §4. GPA is omitted on the site (CV only).
+     * Desktop: 12-column split (`7 cols` 3 concise bullets + 4 monospace pills on left; `5 cols` `assets/experience/teknofest-sitl.jpg` via `AssetFrame` with `aspect="natural"` and caption on right). Mobile: stacked.
+   * **Visual Experience & Education Grid (2×2 Cards):**
+     * 2-column responsive grid (`md:grid-cols-2`, `gap-6`) of 4 visual cards with `aspect="card"` (`object-cover object-top`) photos:
+       1. `Embedded Systems Trainee — Nwat-Alnahda` (`assets/experience/nwat-alnahda.jpg`)
+       2. `Academic Excellence Recognition — İlim Talebesi Vakfı` (`assets/experience/award.jpg`)
+       3. `B.Sc. in Computer Engineering — Altınbaş University` (`assets/experience/graduation.jpg`, GPA omitted on site)
+       4. `Freelance Data Analyst — Upwork` (`assets/experience/upwork.jpg` + `Upwork Profile ↗` link)
 
 5. **Skills Section (`#skills`)**
    * **Header:** `H2` `"Technical Skills"`.

@@ -75,11 +75,11 @@ Land a **full-time Embedded Systems / IoT role in Turkey** as a 2026 Computer En
 
 ### Home Page Section Order
 1. **Hero:** name, title, short bio, CTAs (`View Projects`, `Download CV`), professional portrait
-2. **Highlights strip (4):**
+2. **Highlights strip (3):**
    * Education: B.Sc. Computer Engineering — Altınbaş University
    * Core Focus: Real-Time Firmware — STM32, ESP32 & FreeRTOS
    * Leadership: Team & Software Lead — Teknofest UAV (6 members)
-   * Recognition: Academic Excellence — İlim Talebesi Vakfı
+   * _(Updated 2026-12-09: removed `Recognition` card from the Highlights strip; Academic Excellence is showcased with its ceremony photo in Experience & Education.)_
 3. **Projects:** 2 featured cards (link to case studies) + "Earlier Work" (Color Sensor, links to GitHub)
 4. **Experience & Education timeline**
 5. **Skills:** compact categorized summary
@@ -94,7 +94,7 @@ Land a **full-time Embedded Systems / IoT role in Turkey** as a 2026 Computer En
 | 1 | **IoT Fire, Gas & Temperature Monitoring Module** (graduation project) | Flagship, case study | Sole developer | ESP32, FreeRTOS tasks + queues, DHT22 + IR flame + MQ-2 gas/smoke sensors, OTA updates, Firebase RTDB, Telegram alerts, Google Sheets logging, live web dashboard (synced via Firebase), demo video. **Monitors and alerts only; no power cut-off.** _(Updated 2026-12-08: added MQ-2 gas/smoke monitoring; clarified that the web dashboard is synced via Firebase rather than served from the MCU.)_ |
 | 2 | **Ball Balancing Robot** | Featured, case study | **Firmware engineer** (team project) | STM32F103 (Blue Pill), C/HAL, PID & 3-RPS inverse kinematics (C implementation), 3× servo PWM (`TIM2`, `50 Hz`), USB CDC input of ball coordinates, `500 ms` ball-loss failsafe. Placed **2nd overall** in the Nwat-Alnahda capstone competition. _(Updated 2026-12-08: documented full 5-member team split — STM32 C/HAL firmware by Abdelaziz; MATLAB control/kinematics modeling by 2 teammates; OpenCV vision and mechanical assembly by 2 teammates.)_ |
 | 3 | **Real-Time Color Recognition** | Earlier Work card | Sole developer | Arduino Uno, TCS3200, calibration mode, I2C LCD, RGB LED. Beginner project, shown as part of the growth story. |
-| — | **Teknofest Rotary-Wing UAV** | **Featured card** at top of Experience & Education timeline (not a hardware project) | **Team Leader & Software Lead** | ~4 months (`02/2026 – 05/2026`); submitted Preliminary Design Report (PDR) — eliminated before flight finals, but scored **8/10** on Software and near-full marks on 3–4 month project timetable, equipment plan, and team org structure; contributed to algorithm selection, hardware–software compatibility trade-offs, and PX4 / Gazebo / QGroundControl SITL validation (`assets/experience/teknofest-sitl.png`). _(Updated 2026-12-08: upgraded from 2-line timeline entry to Featured Experience Card.)_ |
+| — | **Teknofest Rotary-Wing UAV** | **Featured card** at top of Experience & Education section (not a hardware project) | **Team Leader & Software Lead** | ~4 months (`02/2026 – 05/2026`); submitted Preliminary Design Report (PDR) — eliminated before flight finals, but scored **8/10** on Software and near-full marks on 3–4 month project timetable, equipment plan, and team org structure; contributed to algorithm selection, hardware–software compatibility trade-offs, and PX4 / Gazebo / QGroundControl SITL validation (`assets/experience/teknofest-sitl.jpg`). _(Updated 2026-12-09: tightened to 3 scannable bullets with leadership first.)_ |
 
 Repos:
 * https://github.com/Abdelaziz-hassan-Dev/IoT_Fire_Gas_Temperature_Monitor _(target rename from `Electric_Heaters_Seafty_device`)_
@@ -109,7 +109,7 @@ Repos:
 | 08/2025 – 10/2025 | **Embedded Systems Trainee**, Nwat-Alnahda: STM32 interrupts, timers, PWM, UART, USB CDC |
 | 08/2025 | **Academic Excellence Recognition**, İlim Talebesi Vakfı |
 | 2022 – 2026 | **B.Sc. Computer Engineering**, Altınbaş University, Istanbul |
-| 06/2023 – 09/2023 | **Freelance Data Analyst**, Upwork: delivered client dashboards and predictive models |
+| 06/2023 – 09/2023 | **Freelance Data Analyst**, Upwork: delivered client dashboards and forecasting models in Excel; links to verified Upwork profile (`https://www.upwork.com/freelancers/~0107ac785ac0292b5d`) |
 
 ### 6.3 Skills (compact)
 * **Embedded:** C, C++, FreeRTOS, STM32 (HAL), ESP32, UART, I2C, PWM, USB CDC, OTA

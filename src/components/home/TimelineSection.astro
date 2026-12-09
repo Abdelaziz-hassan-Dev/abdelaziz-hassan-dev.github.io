@@ -83,27 +83,55 @@ const t = useTranslations('en');
       </div>
     </article>
 
-    {/* Remaining Experience & Education Timeline */}
-    <div class="mt-8 divide-y divide-line-subtle border-y border-line-subtle">
+    {/* Experience & Education Visual Cards Grid */}
+    <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
       {
         timelineEntries.map((entry) => (
-          <div class="py-5 sm:grid sm:grid-cols-[180px_1fr] sm:gap-8 sm:py-6">
-            <p class="font-mono text-xs font-medium leading-relaxed text-ink-muted sm:pt-0.5 sm:text-sm">
-              {entry.period}
-            </p>
-            <div class="mt-1.5 sm:mt-0">
-              <h3 class="text-base font-semibold leading-[1.35] tracking-[-0.01em] text-ink-primary sm:text-lg">
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-line-subtle bg-card p-5 transition-colors duration-150 hover:border-zinc-300">
+            {entry.image && (
+              <div class="mb-4">
+                <AssetFrame
+                  src={entry.image}
+                  alt={entry.imageAlt ?? `${entry.role} — ${entry.organization}`}
+                  aspect="card"
+                  fit="cover"
+                  position={entry.imagePosition ?? 'center'}
+                  widths={[400, 640]}
+                  sizes="(min-width: 768px) 460px, 100vw"
+                />
+              </div>
+            )}
+
+            <div class="flex flex-1 flex-col">
+              <p class="font-mono text-xs font-medium text-ink-muted">
+                {entry.period}
+              </p>
+              <h3 class="mt-1.5 text-base font-semibold leading-[1.35] tracking-[-0.01em] text-ink-primary sm:text-lg">
                 <span>{entry.role}</span>
                 <span class="font-normal text-ink-muted" aria-hidden="true"> — </span>
                 <span class="font-medium text-ink-secondary">{entry.organization}</span>
               </h3>
               {entry.summary && (
-                <p class="mt-1.5 max-w-2xl text-sm leading-[1.65] text-ink-secondary sm:text-base">
+                <p class="mt-2 text-sm leading-[1.6] text-ink-secondary">
                   {entry.summary}
                 </p>
               )}
+
+              {entry.link && (
+                <div class="mt-auto pt-4">
+                  <a
+                    href={entry.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[36px] items-center gap-1 text-sm font-semibold text-ink-primary transition-colors duration-150 hover:text-accent-text"
+                  >
+                    <span>{entry.link.label}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              )}
             </div>
-          </div>
+          </article>
         ))
       }
     </div>
