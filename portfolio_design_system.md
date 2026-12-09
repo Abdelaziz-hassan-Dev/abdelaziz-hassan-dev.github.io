@@ -158,7 +158,7 @@
    * **3 Cards:**
      1. **Embedded Systems:** `C`, `C++`, `FreeRTOS`, `STM32 (HAL)`, `ESP32`, `UART`, `I2C`, `PWM`, `USB CDC`, `OTA`
      2. **IoT & Cloud:** `Firebase RTDB`, `Telegram Bot API`, `Google Sheets / Apps Script`, `Web Dashboards`
-     3. **Tools:** `Git / GitHub`, `PlatformIO`, `STM32CubeIDE`, `VS Code`, `Linux`
+     3. **Tools & Workflow:** `Git / GitHub`, `GitHub Actions (CI/CD)`, `PlatformIO`, `STM32CubeIDE`, `VS Code`, `Linux`, `AI Coding Agents`
 
 6. **Contact Section (`#contact`)**
    * **Header:** `H2` `"Get in Touch"` + subtext `"Based in Istanbul — easiest to reach by email or LinkedIn."`
@@ -197,6 +197,7 @@ Used by `/projects/fire-monitoring` and `/projects/ball-balancing`. Replaces the
 * **Layout:** Single clean row on desktop (stacked centered/left on mobile) above bottom padding, `1px solid var(--border-subtle)` top border.
 * **Left:** `abdelaziz_` · `© 2026 Abdelaziz Hassan · Istanbul, Turkey` *(no generic slogans)*.
 * **Right:** Quick links (`GitHub ↗`, `LinkedIn ↗`, `Email`, `CV`).
+* **Bottom Colophon:** Subtle monospace micro-line `Spec-driven build (Antigravity) · Automated CI/CD · Source ↗` linking to the repository documenting the PRD, Design System, Wireframes, and CI/CD pipeline.
 
 ---
 

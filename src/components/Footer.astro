@@ -6,48 +6,64 @@ const t = useTranslations('en');
 ---
 
 <footer class="border-t border-line-subtle bg-page">
-  <div class="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-ink-muted">
-      <a
-        href="/"
-        aria-label={`${siteMeta.owner} — Home`}
-        class="font-mono font-bold text-ink-primary transition-opacity duration-150 hover:opacity-85"
-      >
-        <span>{siteMeta.wordmark}</span><span class="text-accent" aria-hidden="true">_</span>
-      </a>
-      <span aria-hidden="true">·</span>
-      <span>{t('footer.copyright')}</span>
+  <div class="mx-auto max-w-5xl px-5 py-8 sm:px-8">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-ink-muted">
+        <a
+          href="/"
+          aria-label={`${siteMeta.owner} — Home`}
+          class="font-mono font-bold text-ink-primary transition-opacity duration-150 hover:opacity-85"
+        >
+          <span>{siteMeta.wordmark}</span><span class="text-accent" aria-hidden="true">_</span>
+        </a>
+        <span aria-hidden="true">·</span>
+        <span>{t('footer.copyright')}</span>
+      </div>
+
+      <nav aria-label="Footer" class="flex flex-wrap items-center gap-5 text-sm font-medium">
+        <a
+          href={siteMeta.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={siteMeta.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+        >
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={`mailto:${siteMeta.email}`}
+          class="text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+        >
+          {t('footer.email')}
+        </a>
+        <a
+          href={siteMeta.cvUrl}
+          class="text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+        >
+          {t('footer.cv')}
+        </a>
+      </nav>
     </div>
 
-    <nav aria-label="Footer" class="flex flex-wrap items-center gap-5 text-sm font-medium">
+    <p class="mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-ink-muted">
+      <span>{t('footer.colophon')}</span>
+      <span aria-hidden="true">·</span>
       <a
-        href={siteMeta.github}
+        href={siteMeta.siteRepoUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+        class="inline-flex items-center gap-1 text-ink-secondary underline decoration-line-subtle underline-offset-4 transition-colors duration-150 hover:text-accent-text hover:decoration-accent-text"
       >
-        GitHub <span aria-hidden="true">↗</span>
+        <span>{t('footer.source')}</span>
+        <span aria-hidden="true">↗</span>
       </a>
-      <a
-        href={siteMeta.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
-      >
-        LinkedIn <span aria-hidden="true">↗</span>
-      </a>
-      <a
-        href={`mailto:${siteMeta.email}`}
-        class="text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
-      >
-        {t('footer.email')}
-      </a>
-      <a
-        href={siteMeta.cvUrl}
-        class="text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
-      >
-        {t('footer.cv')}
-      </a>
-    </nav>
+    </p>
   </div>
 </footer>

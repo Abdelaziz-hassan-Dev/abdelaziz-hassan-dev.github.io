@@ -44,7 +44,19 @@ Static engineering portfolio for **Abdelaziz Hassan** (*Embedded Systems & IoT E
 
 ---
 
-## 2. Local Development
+## 2. Engineering Workflow (SDLC, CI/CD & AI-Assisted Development)
+
+As an Embedded Systems & IoT Engineer (not a dedicated frontend developer), I built this portfolio using a **spec-driven Software Development Life Cycle (SDLC)** paired with **Antigravity** as an AI coding agent — keeping strict engineering ownership over requirements, architecture, technical accuracy, and automated verification gates:
+
+1. **Requirements & Scope Definition ([`01_requirements.md`](./01_requirements.md)):** Locked the target audience, information architecture, explicit scope exclusions, and measurable Definition of Done (Lighthouse ≥ 95, zero broken links, 100% CV alignment) before writing code.
+2. **Design System & Low-Fidelity Wireframes ([`portfolio_design_system.md`](./portfolio_design_system.md), [`design/wireframes.md`](./design/wireframes.md)):** Defined accessible WCAG AA Light/Dark CSS custom property tokens, typography scale, and desktop/360px mobile layouts upfront.
+3. **Asset Governance ([`assets/MANIFEST.md`](./assets/MANIFEST.md)):** Tracked every hardware photo, diagram, demo video, and CV export under a single source of truth with non-blocking development placeholders and a `--strict-launch` gate.
+4. **Automated CI/CD & Post-Build Verification ([`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)):** Every push to `main` runs `sync-public.mjs`, builds the static Astro bundle, executes `scripts/verify-build.mjs` (validating routes, internal links, hash anchors, assets, and scope rules), and deploys automatically to GitHub Pages.
+5. **Iterative Releases:** Shipped `V1` (English, Light Mode, Lighthouse `99–100 / 100 / 100 / 100`), followed by `V1.1` (default Dark Mode with zero-FOUC Light toggle and card UX refinements).
+
+---
+
+## 3. Local Development
 
 **Prerequisites:** Node.js `>= 20` and `npm`.
 
@@ -67,7 +79,7 @@ node scripts/verify-build.mjs --strict-launch
 
 ---
 
-## 3. Maintenance Guide
+## 4. Maintenance Guide
 
 ### A. Editing Home Page Text (Bio, Timeline, Skills, Earlier Work, Contact)
 Open **`src/data/site.ts`** and edit the typed objects directly:
@@ -125,7 +137,7 @@ Adding a new project requires **no component or routing code changes**:
 
 ---
 
-## 4. GitHub Pages Deployment Setup
+## 5. GitHub Pages Deployment Setup
 
 1. Push this repository to **`Abdelaziz-hassan-Dev/abdelaziz-hassan-dev.github.io`** (`main` branch).
 2. On GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.

@@ -55,6 +55,8 @@ export const ui = {
     'footer.copyright': '© 2026 Abdelaziz Hassan · Istanbul, Turkey',
     'footer.email': 'Email',
     'footer.cv': 'CV',
+    'footer.colophon': 'Spec-driven build (Antigravity) · Automated CI/CD',
+    'footer.source': 'Source',
   },
 } as const;
 

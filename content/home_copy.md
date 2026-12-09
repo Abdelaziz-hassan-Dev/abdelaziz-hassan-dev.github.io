@@ -131,7 +131,7 @@ _(Removed `Recognition` banner on 2026-12-09; showcased with ceremony photo in E
 3-category layout (matches CV; `Robotics & Autonomy` removed 2026-12-08 and logged in `01_requirements.md` §6.3):
 - **Embedded Systems:** `C`, `C++`, `FreeRTOS`, `STM32 (HAL)`, `ESP32`, `UART`, `I2C`, `PWM`, `USB CDC`, `OTA`
 - **IoT & Cloud:** `Firebase RTDB`, `Telegram Bot API`, `Google Sheets / Apps Script`, `Web Dashboards`
-- **Tools:** `Git / GitHub`, `PlatformIO`, `STM32CubeIDE`, `VS Code`, `Linux`
+- **Tools & Workflow:** `Git / GitHub`, `GitHub Actions (CI/CD)`, `PlatformIO`, `STM32CubeIDE`, `VS Code`, `Linux`, `AI Coding Agents`
 
 ---
 
@@ -149,5 +149,6 @@ _(Removed `Recognition` banner on 2026-12-09; showcased with ceremony photo in E
 ### Footer & Navbar
 - **Brand logo:** `abdelaziz_`
 - **Navbar links:** `Projects`, `Experience`, `Skills`, `Contact`
-- **Footer text:** `© 2026 Abdelaziz Hassan · Istanbul, Turkey` _(removed template slogan "Built with clean code and precision")_
+- **Footer text:** `© 2026 Abdelaziz Hassan · Istanbul, Turkey`
+- **Footer colophon:** `Spec-driven build (Antigravity) · Automated CI/CD · Source ↗` (links to portfolio GitHub repo documenting PRD, Design System, Wireframes, and GitHub Actions workflow)
 

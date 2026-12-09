@@ -14,6 +14,7 @@ export const siteMeta = {
   email: 'abdelaziz.hassan.846@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abdelaziz-hassan-5b58b0216/',
   github: 'https://github.com/Abdelaziz-hassan-Dev',
+  siteRepoUrl: 'https://github.com/Abdelaziz-hassan-Dev/abdelaziz-hassan-dev.github.io',
   cvUrl: '/cv.pdf',
 } as const;
 
@@ -201,7 +202,15 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: 'Tools',
-    skills: ['Git / GitHub', 'PlatformIO', 'STM32CubeIDE', 'VS Code', 'Linux'],
+    title: 'Tools & Workflow',
+    skills: [
+      'Git / GitHub',
+      'GitHub Actions (CI/CD)',
+      'PlatformIO',
+      'STM32CubeIDE',
+      'VS Code',
+      'Linux',
+      'AI Coding Agents',
+    ],
   },
 ];

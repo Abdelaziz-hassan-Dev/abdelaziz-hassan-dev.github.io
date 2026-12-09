@@ -114,7 +114,7 @@ Repos:
 ### 6.3 Skills (compact)
 * **Embedded:** C, C++, FreeRTOS, STM32 (HAL), ESP32, UART, I2C, PWM, USB CDC, OTA
 * **IoT & Cloud:** Firebase RTDB, Telegram Bot API, Google Sheets / Apps Script, web dashboards
-* **Tools:** Git / GitHub, PlatformIO, STM32CubeIDE, VS Code, Linux
+* **Tools & Workflow:** Git / GitHub, GitHub Actions (CI/CD), PlatformIO, STM32CubeIDE, VS Code, Linux, AI Coding Agents
 * _(Updated 2026-12-08: removed the `Robotics & Autonomy` category from V1 Skills to match the CV and keep listed skills strictly within core Embedded/IoT interview readiness; PID and inverse kinematics remain documented on the Ball Balancing project.)_
 
 ### 6.4 Contact
