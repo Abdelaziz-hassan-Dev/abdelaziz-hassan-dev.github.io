@@ -22,10 +22,38 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? siteMeta.siteUrl)
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#09090B" id="theme-color-meta" />
+    <script is:inline>
+      (() => {
+        const STORAGE_KEY = 'theme';
+        const getStored = () => {
+          try {
+            const value = localStorage.getItem(STORAGE_KEY);
+            return value === 'dark' || value === 'light' ? value : null;
+          } catch {
+            return null;
+          }
+        };
+        const applyTheme = (theme) => {
+          const root = document.documentElement;
+          if (theme === 'dark') {
+            root.setAttribute('data-theme', 'dark');
+          } else {
+            root.removeAttribute('data-theme');
+          }
+          const meta = document.getElementById('theme-color-meta');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#09090B' : '#FAFAFA');
+          }
+        };
+        applyTheme(getStored() ?? 'dark');
+      })();
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={siteMeta.owner} />
@@ -46,7 +74,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? siteMeta.siteUrl)
   <body class="flex min-h-screen flex-col bg-page text-ink-primary antialiased">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-cta focus:px-4 focus:py-2.5 focus:font-mono focus:text-xs focus:font-medium focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-cta focus:px-4 focus:py-2.5 focus:font-mono focus:text-xs focus:font-medium focus:text-cta-ink"
     >
       {t('nav.skipToContent')}
     </a>

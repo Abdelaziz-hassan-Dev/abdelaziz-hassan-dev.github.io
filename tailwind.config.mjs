@@ -30,6 +30,7 @@ export default {
       },
       colors: {
         page: 'var(--bg-primary)',
+        header: 'var(--bg-header)',
         card: 'var(--bg-card)',
         surface: {
           DEFAULT: 'var(--bg-surface)',
@@ -42,6 +43,7 @@ export default {
         },
         line: {
           subtle: 'var(--border-subtle)',
+          hover: 'var(--border-hover)',
         },
         accent: {
           DEFAULT: 'var(--accent-primary)',
@@ -50,6 +52,7 @@ export default {
         cta: {
           DEFAULT: 'var(--cta-primary-bg)',
           hover: 'var(--cta-primary-hover)',
+          ink: 'var(--cta-primary-text)',
         },
       },
     },

@@ -4,7 +4,7 @@
 > **Status:** Revised & aligned with [`01_requirements.md`](./01_requirements.md) (§5, §6, §7, §8, §9) and [`content/home_copy.md`](./content/home_copy.md) — 2026-12-08
 > **Wireframes:** [`design/wireframes.md`](./design/wireframes.md)
 > **Reference Inspiration:** `ismail9k.com` (minimalist, editorial, terminal-inspired aesthetic)
-> **Scope:** V1 (`EN` only, Light Mode only; `TR` and Dark Mode tokens prepared for V1.1)
+> **Scope:** V1.1 (`EN` only, Light & Dark Mode active; `TR` deferred for V1.1+)
 
 ---
 
@@ -13,8 +13,7 @@
 * **Vibe:** Minimalist, crisp, and hardware/firmware-oriented. Prioritizes engineering clarity, system architecture, and real hardware evidence over decorative animations.
 * **Brand Signature:** Monospace terminal-inspired wordmark with a trailing underscore (`abdelaziz_`), paired with a subtle PCB/LED-inspired emerald accent (`#10B981`) on the underscore.
 * **Theme Mode:**
-  * **V1:** Clean Light Mode only, high-contrast typography, generous whitespace, and `1px` hairline borders.
-  * **V1.1 (deferred):** Dark Mode toggle. All colors in V1 are defined via CSS custom properties (`--bg-primary`, etc.) so dark mode requires zero component refactoring later.
+  * **V1.1 (active):** Dark Mode is the default theme (`<html data-theme="dark">`), with a persistent `Sun`/`Moon` navbar toggle (`localStorage`) allowing visitors to switch to Light Mode and back with zero FOUC.
 * **Language Support:**
   * **V1:** English (`EN`) only, `LTR` only. No language switcher UI in V1, no Arabic (`AR`) fonts or `RTL` styles.
   * **V1.1 (deferred):** Turkish (`TR`) after native-speaker review, enabled via Astro's built-in i18n routing.
@@ -23,11 +22,12 @@
 
 ## 2. Color Palette & Tokens
 
-### Light Mode (V1 Active)
+### Light Mode (`:root`)
 
 | CSS Token | Hex | Tailwind Equivalent | Usage |
 | :--- | :--- | :--- | :--- |
 | `--bg-primary` | `#FAFAFA` | `zinc-50` | Main page background |
+| `--bg-header` | `rgb(250 250 250 / 0.88)` | `bg-header` | Translucent sticky navbar backdrop |
 | `--bg-card` | `#FFFFFF` | `white` | Project cards, skill cards, Quick Specs bar |
 | `--bg-surface` | `#F4F4F5` | `zinc-100` | Tech pills, secondary buttons, missing-asset placeholders |
 | `--bg-surface-hover` | `#E4E4E7` | `zinc-200` | Hover state for pills and secondary buttons |
@@ -35,18 +35,21 @@
 | `--text-secondary` | `#3F3F46` | `zinc-700` | Body prose, project summaries, timeline descriptions |
 | `--text-muted` | `#52525B` | `zinc-600` | Dates, metadata labels, captions (WCAG AA ≥ 4.5:1 on `#FAFAFA` / `#FFFFFF`) |
 | `--border-subtle` | `#E4E4E7` | `zinc-200` | `1px` hairline dividers and card borders |
-| `--accent-primary` | `#10B981` | `emerald-500` | Decorative accents only: wordmark underscore `_` and focus rings |
-| `--accent-text` | `#047857` | `emerald-700` | Accessible accent text / inline status feedback (e.g., `"Copied!"`, WCAG AA ≥ 4.5:1) |
-| `--cta-primary-bg` | `#18181B` | `zinc-900` | Primary CTA button background (`#FFFFFF` text) |
+| `--border-hover` | `#D4D4D8` | `zinc-300` | Interactive card and button hover borders |
+| `--accent-primary` | `#10B981` | `emerald-500` | Decorative accents only: wordmark underscore `_` and bullet dots |
+| `--accent-text` | `#047857` | `emerald-700` | Accessible accent text, focus rings, and inline status feedback (e.g., `"Copied!"`, WCAG AA ≥ 4.5:1) |
+| `--cta-primary-bg` | `#18181B` | `zinc-900` | Primary CTA button background |
 | `--cta-primary-hover` | `#27272A` | `zinc-800` | Primary CTA hover background |
+| `--cta-primary-text` | `#FFFFFF` | `white` | Primary CTA button foreground text |
 
-> **Accessibility Rule (Lighthouse ≥ 95):** Never use `#10B981` (`emerald-500`) or `#71717A` (`zinc-500`) for small text on light backgrounds; use `--accent-text` (`#047857`) and `--text-muted` (`#52525B`) so every text element passes WCAG AA contrast (`≥ 4.5:1`).
+> **Accessibility Rule (Lighthouse ≥ 95):** Never use `#10B981` (`emerald-500`) or `#71717A` (`zinc-500`) for small text on light backgrounds; use `--accent-text` (`#047857` light / `#34D399` dark) and `--text-muted` (`#52525B` light / `#A1A1AA` dark) so every text element passes WCAG AA contrast (`≥ 4.5:1`).
 
-### Dark Mode Tokens (Prepared in CSS, Toggle Deferred to V1.1)
+### Dark Mode (`[data-theme='dark']`, Active in V1.1)
 
 | CSS Token | Hex | Usage |
 | :--- | :--- | :--- |
 | `--bg-primary` | `#09090B` | Main background |
+| `--bg-header` | `rgb(9 9 11 / 0.85)` | Translucent sticky navbar backdrop |
 | `--bg-card` | `#121215` | Elevated cards |
 | `--bg-surface` | `#18181B` | Pills & secondary buttons |
 | `--bg-surface-hover` | `#27272A` | Hover states |
@@ -54,6 +57,12 @@
 | `--text-secondary` | `#D4D4D8` | Body prose |
 | `--text-muted` | `#A1A1AA` | Dates & metadata |
 | `--border-subtle` | `#27272A` | Hairline borders |
+| `--border-hover` | `#3F3F46` | Interactive hover borders |
+| `--accent-primary` | `#10B981` | Decorative accents (`_` wordmark, bullet dots) |
+| `--accent-text` | `#34D399` | Accessible accent text & focus rings (`≥ 9:1` on dark surfaces) |
+| `--cta-primary-bg` | `#FAFAFA` | Primary CTA background |
+| `--cta-primary-hover` | `#E4E4E7` | Primary CTA hover background |
+| `--cta-primary-text` | `#09090B` | Primary CTA foreground text |
 
 ---
 
@@ -95,9 +104,9 @@
 ### A. Sticky Navigation Bar
 * **Height & Layout:** `h-16` (`64px`), `flex justify-between items-center`, subtle bottom border (`1px solid var(--border-subtle)`), translucent backdrop blur on scroll.
 * **Left:** Wordmark `abdelaziz_` in bold monospace (`_` in `--accent-primary`), links to `/`.
-* **Right (Desktop):** Anchor links `Projects` (`/#projects`), `Experience` (`/#experience`), `Skills` (`/#skills`), `Contact` (`/#contact`).
-* **Right (Mobile `< 640px`):** Compact menu button toggling a clean vertical dropdown.
-* **V1 Omissions:** No language switcher, no dark-mode toggle.
+* **Right (Desktop):** Anchor links `Projects` (`/#projects`), `Experience` (`/#experience`), `Skills` (`/#skills`), `Contact` (`/#contact`), hairline divider, and `Sun`/`Moon` Dark Mode toggle button (`36×36px`).
+* **Right (Mobile `< 640px`):** `Sun`/`Moon` Dark Mode toggle button (`44×44px`) paired beside the compact menu button (`44×44px`) toggling a clean vertical dropdown.
+* **Omissions:** No language switcher in V1/V1.1 (`TR` deferred until native-speaker review).
 
 ### B. Home Page (`/`) — Exact Section Order (`01_requirements.md` §5)
 

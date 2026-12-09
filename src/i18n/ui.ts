@@ -19,6 +19,8 @@ export const ui = {
     'nav.contact': 'Contact',
     'nav.menuToggle': 'Toggle navigation menu',
     'nav.skipToContent': 'Skip to main content',
+    'nav.themeToDark': 'Switch to dark mode',
+    'nav.themeToLight': 'Switch to light mode',
 
     'hero.viewProjects': 'View Projects',
     'hero.downloadCv': 'Download CV',

@@ -47,7 +47,7 @@ Land a **full-time Embedded Systems / IoT role in Turkey** as a 2026 Computer En
 
 ### Deferred to V1.1+
 * Turkish version (after review by a native speaker; unreviewed Turkish is never published)
-* Dark mode toggle
+* ~~Dark mode toggle~~ *(Shipped 2026-12-09: Dark Mode default for all visitors, zero-FOUC inline init, and persistent Dark/Light toggle in Navbar)*
 * Custom domain (e.g., `abdelazizhassan.dev`)
 * Physical camera photo of the assembled Fire/Gas/Temp ESP32 hardware (`assets/projects/fire-monitoring/hero.jpg`; V1 uses `architecture.png` per owner decision on 2026-12-08)
 * Relay or actuation upgrade to the heater module (would allow renaming it a "Safety" system)

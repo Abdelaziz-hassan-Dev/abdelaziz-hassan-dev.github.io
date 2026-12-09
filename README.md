@@ -10,7 +10,7 @@ Static engineering portfolio for **Abdelaziz Hassan** (*Embedded Systems & IoT E
 | :--- | :--- | :--- |
 | **Framework** | [Astro 5](https://astro.build/) (Static SSG) | Zero client JS by default; i18n-ready (`en` active, `tr` prepared for V1.1) |
 | **Content** | MDX + Astro Content Collections | Type-checked project/case-study schema in `src/content.config.ts` |
-| **Styling** | Tailwind CSS + CSS Custom Properties | Design tokens in `src/styles/global.css` (Light active; Dark tokens prepared) |
+| **Styling** | Tailwind CSS + CSS Custom Properties | Design tokens in `src/styles/global.css` (Light & Dark modes active with zero-FOUC toggle) |
 | **Typography** | Self-hosted `Inter` (`latin` + `latin-ext`) & `JetBrains Mono` | Full Turkish glyph support (`ğ, ü, ş, ı, İ, ö, ç`) with zero external font requests |
 | **Icons** | `@lucide/astro` | `1.75px` stroke hardware & UI icons |
 | **CI/CD** | GitHub Actions (`.github/workflows/deploy.yml`) | Runs build + automated link/asset/scope verification (`npm run verify`) on push to `main` |

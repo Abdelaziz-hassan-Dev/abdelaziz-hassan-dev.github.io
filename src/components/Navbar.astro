@@ -1,5 +1,5 @@
 ---
-import { Menu, X } from '@lucide/astro';
+import { Menu, Moon, Sun, X } from '@lucide/astro';
 import { siteMeta } from '../data/site';
 import { useTranslations } from '../i18n/ui';
 
@@ -13,7 +13,7 @@ const navItems = [
 ];
 ---
 
-<header class="sticky top-0 z-40 h-16 border-b border-line-subtle bg-page/90 backdrop-blur-md">
+<header class="sticky top-0 z-40 h-16 border-b border-line-subtle bg-header backdrop-blur-md">
   <div class="mx-auto flex h-full max-w-5xl items-center justify-between px-5 sm:px-8">
     <a
       href="/"
@@ -23,32 +23,60 @@ const navItems = [
       <span>{siteMeta.wordmark}</span><span class="text-accent" aria-hidden="true">_</span>
     </a>
 
-    {/* Desktop Navigation (≥ 640px) */}
-    <nav aria-label="Primary" class="hidden sm:flex sm:items-center sm:gap-7">
-      {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            class="text-sm font-medium text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
+    {/* Right Controls: Desktop Nav + Theme Toggle + Mobile Menu Button */}
+    <div class="flex items-center gap-2 sm:gap-5">
+      {/* Desktop Navigation (≥ 640px) */}
+      <nav aria-label="Primary" class="hidden sm:flex sm:items-center sm:gap-7">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              class="text-sm font-medium text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
 
-    {/* Mobile Compact Dropdown Button (< 640px) */}
-    <button
-      type="button"
-      id="mobile-menu-btn"
-      aria-expanded="false"
-      aria-controls="mobile-nav-menu"
-      aria-label={t('nav.menuToggle')}
-      class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line-subtle bg-card text-ink-primary transition-colors duration-150 hover:bg-surface sm:hidden"
-    >
-      <Menu id="menu-icon-open" class="h-5 w-5" stroke-width={1.75} aria-hidden="true" />
-      <X id="menu-icon-close" class="hidden h-5 w-5" stroke-width={1.75} aria-hidden="true" />
-    </button>
+      <span class="hidden h-4 w-px bg-line-subtle sm:block" aria-hidden="true" />
+
+      {/* Theme Toggle (Desktop & Mobile) */}
+      <button
+        type="button"
+        id="theme-toggle-btn"
+        data-label-dark={t('nav.themeToDark')}
+        data-label-light={t('nav.themeToLight')}
+        aria-label={t('nav.themeToLight')}
+        aria-pressed="true"
+        title={t('nav.themeToLight')}
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line-subtle bg-card text-ink-secondary transition-colors duration-150 hover:border-line-hover hover:bg-surface hover:text-ink-primary sm:h-9 sm:w-9"
+      >
+        <Moon
+          class="block h-[18px] w-[18px] dark:hidden"
+          stroke-width={1.75}
+          aria-hidden="true"
+        />
+        <Sun
+          class="hidden h-[18px] w-[18px] dark:block"
+          stroke-width={1.75}
+          aria-hidden="true"
+        />
+      </button>
+
+      {/* Mobile Compact Dropdown Button (< 640px) */}
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav-menu"
+        aria-label={t('nav.menuToggle')}
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line-subtle bg-card text-ink-primary transition-colors duration-150 hover:border-line-hover hover:bg-surface sm:hidden"
+      >
+        <Menu id="menu-icon-open" class="h-5 w-5" stroke-width={1.75} aria-hidden="true" />
+        <X id="menu-icon-close" class="hidden h-5 w-5" stroke-width={1.75} aria-hidden="true" />
+      </button>
+    </div>
   </div>
 
   {/* Mobile Dropdown Panel */}
@@ -77,33 +105,77 @@ const navItems = [
 
 <script is:inline>
   (() => {
+    /* Mobile menu toggle */
     const btn = document.getElementById('mobile-menu-btn');
     const menu = document.getElementById('mobile-nav-menu');
     const openIcon = document.getElementById('menu-icon-open');
     const closeIcon = document.getElementById('menu-icon-close');
-    if (!btn || !menu || !openIcon || !closeIcon) return;
 
-    const setOpen = (isOpen) => {
-      btn.setAttribute('aria-expanded', String(isOpen));
-      menu.classList.toggle('hidden', !isOpen);
-      openIcon.classList.toggle('hidden', isOpen);
-      closeIcon.classList.toggle('hidden', !isOpen);
+    if (btn && menu && openIcon && closeIcon) {
+      const setOpen = (isOpen) => {
+        btn.setAttribute('aria-expanded', String(isOpen));
+        menu.classList.toggle('hidden', !isOpen);
+        openIcon.classList.toggle('hidden', isOpen);
+        closeIcon.classList.toggle('hidden', !isOpen);
+      };
+
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        setOpen(!expanded);
+      });
+
+      menu.querySelectorAll('[data-mobile-link]').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+    }
+
+    /* Dark / Light theme toggle */
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (!themeBtn) return;
+
+    const STORAGE_KEY = 'theme';
+    const root = document.documentElement;
+    const metaTheme = document.getElementById('theme-color-meta');
+    const labelDark = themeBtn.getAttribute('data-label-dark') || 'Switch to dark mode';
+    const labelLight = themeBtn.getAttribute('data-label-light') || 'Switch to light mode';
+
+    const syncToggleUi = () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      const label = isDark ? labelLight : labelDark;
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('title', label);
+      themeBtn.setAttribute('aria-pressed', String(isDark));
+      if (metaTheme) {
+        metaTheme.setAttribute('content', isDark ? '#09090B' : '#FAFAFA');
+      }
     };
 
-    btn.addEventListener('click', () => {
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      setOpen(!expanded);
-    });
-
-    menu.querySelectorAll('[data-mobile-link]').forEach((link) => {
-      link.addEventListener('click', () => setOpen(false));
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        btn.focus();
+    const setTheme = (theme, persist) => {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+      } else {
+        root.removeAttribute('data-theme');
       }
+      if (persist) {
+        try {
+          localStorage.setItem(STORAGE_KEY, theme);
+        } catch {}
+      }
+      syncToggleUi();
+    };
+
+    syncToggleUi();
+
+    themeBtn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      setTheme(isDark ? 'light' : 'dark', true);
     });
   })();
 </script>

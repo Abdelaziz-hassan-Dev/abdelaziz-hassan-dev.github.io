@@ -6,9 +6,11 @@
 @tailwind utilities;
 
 @layer base {
-  /* Light Mode (V1 Active — portfolio_design_system.md §2) */
+  /* Light Mode (Active when [data-theme='dark'] is removed — portfolio_design_system.md §2) */
   :root {
+    color-scheme: light;
     --bg-primary: #FAFAFA;
+    --bg-header: rgb(250 250 250 / 0.88);
     --bg-card: #FFFFFF;
     --bg-surface: #F4F4F5;
     --bg-surface-hover: #E4E4E7;
@@ -16,15 +18,19 @@
     --text-secondary: #3F3F46;
     --text-muted: #52525B;
     --border-subtle: #E4E4E7;
+    --border-hover: #D4D4D8;
     --accent-primary: #10B981;
     --accent-text: #047857;
     --cta-primary-bg: #18181B;
     --cta-primary-hover: #27272A;
+    --cta-primary-text: #FFFFFF;
   }
 
-  /* Dark Mode Tokens (Prepared in CSS; toggle deferred to V1.1 — portfolio_design_system.md §2) */
+  /* Dark Mode (Active via [data-theme='dark'] — portfolio_design_system.md §2) */
   [data-theme='dark'] {
+    color-scheme: dark;
     --bg-primary: #09090B;
+    --bg-header: rgb(9 9 11 / 0.85);
     --bg-card: #121215;
     --bg-surface: #18181B;
     --bg-surface-hover: #27272A;
@@ -32,10 +38,12 @@
     --text-secondary: #D4D4D8;
     --text-muted: #A1A1AA;
     --border-subtle: #27272A;
+    --border-hover: #3F3F46;
     --accent-primary: #10B981;
     --accent-text: #34D399;
     --cta-primary-bg: #FAFAFA;
     --cta-primary-hover: #E4E4E7;
+    --cta-primary-text: #09090B;
   }
 
   html {

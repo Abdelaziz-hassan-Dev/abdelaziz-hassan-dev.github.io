@@ -29,7 +29,7 @@ const featuredProjects = allProjects.sort((a, b) => a.data.order - b.data.order)
         featuredProjects.map((project) => {
           const caseStudyHref = `/projects/${project.id}`;
           return (
-            <article class="rounded-2xl border border-line-subtle bg-card p-5 transition-colors duration-150 hover:border-zinc-300 sm:p-7">
+            <article class="rounded-2xl border border-line-subtle bg-card p-5 transition-colors duration-150 hover:border-line-hover sm:p-7">
               <div class="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
                 {/* Hardware Visual: Top on Mobile, Right (45% / 5 cols) on Desktop */}
                 <div class="order-1 lg:order-2 lg:col-span-5">
