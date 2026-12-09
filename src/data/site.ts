@@ -76,7 +76,7 @@ export interface FeaturedExperience {
   meta: string;
   role: string;
   organization: string;
-  summary: string;
+  summary?: string;
   bullets: FeaturedExperienceBullet[];
   pills: string[];
   visual: {
@@ -91,29 +91,25 @@ export const featuredExperience: FeaturedExperience = {
   meta: 'Preliminary Design & Simulation · Team of 6 · 02/2026 – 05/2026',
   role: 'Team Leader & Software Lead',
   organization: 'Teknofest Rotary-Wing UAV Competition',
-  summary:
-    'Led a 6-member multidisciplinary team through the Preliminary Design Report (PDR) phase of an autonomous rotary-wing UAV. Although the team did not advance to the flight finals, the submitted PDR scored 8/10 on the software section and earned near-full marks across the project timetable, equipment plan, and team-structure sections.',
   bullets: [
     {
-      label: 'Software, Algorithms & Simulation (8/10 PDR)',
-      text: 'Led the software sub-team, contributed to algorithm selection and hardware–software compatibility trade-offs (flight controller and onboard stack), and validated takeoff and waypoint mission logic in PX4, Gazebo Sim, and QGroundControl SITL.',
+      label: 'Team Leadership',
+      text: 'Led a 6-member team from diverse backgrounds through the Preliminary Design Report (PDR) phase on strict deadlines.',
     },
     {
-      label: 'Long-Horizon Project Planning',
-      text: 'Built a 3–4 month forward timetable, equipment/BOM plan, and team organization diagram — a planning discipline that directly shaped how I scope and execute subsequent engineering projects.',
+      label: 'Software & Simulation (8/10 PDR)',
+      text: 'Led the software sub-team on algorithm selection, hardware–software trade-offs, and PX4 / Gazebo / QGroundControl SITL validation.',
     },
     {
-      label: 'Cross-Background Leadership',
-      text: 'Coordinated 6 members from diverse backgrounds, aligned deliverables across sub-teams, and maintained strict adherence to competition deadlines.',
+      label: 'Project Planning (Near-Full Marks)',
+      text: 'Built the 3–4 month roadmap, equipment plan, and team diagram — a habit I now apply across all projects.',
     },
   ],
   pills: [
     'Team & Software Lead',
     'PDR: 8/10 Software',
-    'PX4 & Gazebo SITL',
-    'QGroundControl',
-    'Hardware–Software Trade-off',
-    '3–4 Month Roadmapping',
+    'PX4 / Gazebo SITL',
+    'Project Planning',
   ],
   visual: {
     src: 'assets/experience/teknofest-sitl.png',

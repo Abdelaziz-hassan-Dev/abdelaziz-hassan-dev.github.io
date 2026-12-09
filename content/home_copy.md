@@ -98,13 +98,11 @@ _Revision (2026-12-08): removed "looking to join a small team that ships real pr
 ### 4.1 Featured Experience Card — Teknofest Rotary-Wing UAV Competition
 - **Meta:** `Preliminary Design & Simulation · Team of 6 · 02/2026 – 05/2026`
 - **Role & Organization:** `Team Leader & Software Lead — Teknofest Rotary-Wing UAV Competition`
-- **Summary:**
-  > Led a 6-member multidisciplinary team through the Preliminary Design Report (PDR) phase of an autonomous rotary-wing UAV. Although the team did not advance to the flight finals, the submitted PDR scored 8/10 on the software section and earned near-full marks across the project timetable, equipment plan, and team-structure sections.
-- **Structured Contributions:**
-  - **Software, Algorithms & Simulation (8/10 PDR):** Led the software sub-team, contributed to algorithm selection and hardware–software compatibility trade-offs (flight controller and onboard stack), and validated takeoff and waypoint mission logic in PX4, Gazebo Sim, and QGroundControl SITL.
-  - **Long-Horizon Project Planning:** Built a 3–4 month forward timetable, equipment/BOM plan, and team organization diagram — a planning discipline that directly shaped how I scope and execute subsequent engineering projects.
-  - **Cross-Background Leadership:** Coordinated 6 members from diverse backgrounds, aligned deliverables across sub-teams, and maintained strict adherence to competition deadlines.
-- **Pills:** `Team & Software Lead` `PDR: 8/10 Software` `PX4 & Gazebo SITL` `QGroundControl` `Hardware–Software Trade-off` `3–4 Month Roadmapping`
+- **Structured Contributions (3 concise bullets, Leadership first):**
+  - **Team Leadership:** Led a 6-member team from diverse backgrounds through the Preliminary Design Report (PDR) phase on strict deadlines.
+  - **Software & Simulation (8/10 PDR):** Led the software sub-team on algorithm selection, hardware–software trade-offs, and PX4 / Gazebo / QGroundControl SITL validation.
+  - **Project Planning (Near-Full Marks):** Built the 3–4 month roadmap, equipment plan, and team diagram — a habit I now apply across all projects.
+- **Pills:** `Team & Software Lead` `PDR: 8/10 Software` `PX4 / Gazebo SITL` `Project Planning`
 - **Visual:** `assets/experience/teknofest-sitl.png` — Caption: `PX4 SITL, Gazebo Sim (x500_0) & QGroundControl mission validation`
 
 ### 4.2 Chronological Entries
