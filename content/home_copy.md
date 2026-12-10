@@ -141,7 +141,7 @@ _(Removed `Recognition` banner on 2026-12-09; showcased with ceremony photo in E
 - **Heading:** `Get in Touch`
 - **Subtext:** `Based in Istanbul — easiest to reach by email or LinkedIn.`
 - **Actions:**
-  - `abdelaziz.hassan.846@gmail.com` (`mailto:` + `Copy` button)
+  - `abdelaziz.hassan.dev@gmail.com` (`mailto:` + `Copy` button)
   - `LinkedIn ↗` (`https://www.linkedin.com/in/abdelaziz-hassan-dev/`)
   - `GitHub ↗` (`https://github.com/Abdelaziz-hassan-Dev`)
   - `Download CV` (`/cv.pdf`)

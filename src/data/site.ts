@@ -96,7 +96,7 @@ const sharedMeta = {
   owner: 'Abdelaziz Hassan',
   wordmark: 'abdelaziz',
   siteUrl: 'https://abdelazizhassan.dev',
-  email: 'abdelaziz.hassan.846@gmail.com',
+  email: 'abdelaziz.hassan.dev@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abdelaziz-hassan-dev/',
   github: 'https://github.com/Abdelaziz-hassan-Dev',
   siteRepoUrl: 'https://github.com/Abdelaziz-hassan-Dev/abdelaziz-hassan-dev.github.io',

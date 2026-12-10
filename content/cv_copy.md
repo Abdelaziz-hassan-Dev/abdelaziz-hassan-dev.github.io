@@ -29,7 +29,7 @@
   - **Portfolio:** `abdelazizhassan.dev` → `https://abdelazizhassan.dev`
   - **LinkedIn:** `LinkedIn` → `https://www.linkedin.com/in/abdelaziz-hassan-dev/`
   - **GitHub:** `GitHub` → `https://github.com/Abdelaziz-hassan-Dev`
-  - **Email:** `abdelaziz.hassan.846@gmail.com`
+  - **Email:** `abdelaziz.hassan.dev@gmail.com`
   - **Phone:** `+90 552 861 52 80` _(kept in CV; excluded from website per §4)_
   - **Location:** `Istanbul, Turkey`
 

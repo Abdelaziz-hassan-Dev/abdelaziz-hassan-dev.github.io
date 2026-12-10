@@ -161,7 +161,7 @@
 6. **Contact Section (`#contact`)**
    * **Header:** `H2` `"Get in Touch"` + subtext `"Based in Istanbul — easiest to reach by email or LinkedIn."`
    * **Action Bar:** Wrapping row of interactive bordered pills/buttons with Lucide icons:
-     * Email pill: `abdelaziz.hassan.846@gmail.com` (`mailto:` link) paired with an inline **`Copy` icon/button** (minimal vanilla JS island copying address to clipboard and showing `"Copied!"` in `--accent-text` for 2s).
+     * Email pill: `abdelaziz.hassan.dev@gmail.com` (`mailto:` link) paired with an inline **`Copy` icon/button** (minimal vanilla JS island copying address to clipboard and showing `"Copied!"` in `--accent-text` for 2s).
      * `LinkedIn ↗`
      * `GitHub ↗`
      * `Download CV` (`/cv.pdf`)

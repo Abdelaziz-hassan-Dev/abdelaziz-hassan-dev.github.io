@@ -118,7 +118,7 @@ Repos:
 * _(Updated 2026-12-08: removed the `Robotics & Autonomy` category from V1 Skills to match the CV and keep listed skills strictly within core Embedded/IoT interview readiness; PID and inverse kinematics remain documented on the Ball Balancing project.)_
 
 ### 6.4 Contact
-* Email: abdelaziz.hassan.846@gmail.com
+* Email: abdelaziz.hassan.dev@gmail.com
 * LinkedIn: https://www.linkedin.com/in/abdelaziz-hassan-dev/
 * GitHub: https://github.com/Abdelaziz-hassan-Dev
 

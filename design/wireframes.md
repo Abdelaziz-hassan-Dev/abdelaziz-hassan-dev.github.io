@@ -102,7 +102,7 @@
 |  Get in Touch                                                                    |
 |  Based in Istanbul — easiest to reach by email or LinkedIn.                      |
 |                                                                                  |
-|  [ ✉ abdelaziz.hassan.846@gmail.com | Copy ]  [ LinkedIn ↗ ]  [ GitHub ↗ ]       |
+|  [ ✉ abdelaziz.hassan.dev@gmail.com | Copy ]  [ LinkedIn ↗ ]  [ GitHub ↗ ]       |
 |  [ Download CV ↓ ]                                                               |
 +----------------------------------------------------------------------------------+
 |  abdelaziz_ · © 2026 Abdelaziz Hassan · Istanbul, Turkey    GitHub  LinkedIn  CV |
