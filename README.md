@@ -1,6 +1,6 @@
 # Abdelaziz Hassan — Engineering Portfolio (`abdelaziz_`)
 
-Static engineering portfolio for **Abdelaziz Hassan** (*Embedded Systems & IoT Engineer*), built with **Astro**, **Tailwind CSS**, and **MDX Content Collections**, and deployed automatically to **GitHub Pages** (`https://abdelaziz-hassan-dev.github.io`).
+Static engineering portfolio for **Abdelaziz Hassan** (*Embedded Systems & IoT Engineer*), built with **Astro**, **Tailwind CSS**, and **MDX Content Collections**, and deployed automatically to **GitHub Pages** (`https://abdelazizhassan.dev`).
 
 ---
 
@@ -141,4 +141,4 @@ Adding a new project requires **no component or routing code changes**:
 
 1. Push this repository to **`Abdelaziz-hassan-Dev/abdelaziz-hassan-dev.github.io`** (`main` branch).
 2. On GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-3. Every push to `main` triggers `.github/workflows/deploy.yml` and publishes to `https://abdelaziz-hassan-dev.github.io`.
+3. Every push to `main` triggers `.github/workflows/deploy.yml` and publishes to `https://abdelazizhassan.dev`.

@@ -122,4 +122,4 @@ Earlier Work card on the home page (links to GitHub).
 - **Deferred to V1.1 (`⏳`):**
   1. `assets/projects/fire-monitoring/hero.jpg` — physical camera photo of ESP32 + sensors hardware (deferred 2026-12-08; `architecture.png` active in V1)
 - **Before Week 4 launch:**
-  - Add live portfolio URL (`abdelaziz-hassan-dev.github.io`) to FlowCV header and re-export `cv.pdf` once the site is deployed
+  - Update live portfolio URL (`abdelazizhassan.dev`) and custom LinkedIn URL (`linkedin.com/in/abdelaziz-hassan-dev`) in FlowCV header and re-export `cv.pdf`

@@ -1,7 +1,7 @@
 # Portfolio — Product Requirements Document (PRD)
 
 > **Owner:** Abdelaziz Hassan
-> **Status:** Launched V1 (2026-12-08) — https://abdelaziz-hassan-dev.github.io (from requirements interview, 2026-12-07)
+> **Status:** Launched V1 (2026-12-08) — https://abdelazizhassan.dev (from requirements interview, 2026-12-07)
 > **Version scope:** V1 (launch) + V1.1 (deferred items)
 > **Related:** [`portfolio_design_system.md`](./portfolio_design_system.md) (revised & approved 2026-12-08), [`design/wireframes.md`](./design/wireframes.md), [`content/home_copy.md`](./content/home_copy.md), [`content/cv_copy.md`](./content/cv_copy.md)
 
@@ -119,7 +119,7 @@ Repos:
 
 ### 6.4 Contact
 * Email: abdelaziz.hassan.846@gmail.com
-* LinkedIn: https://www.linkedin.com/in/abdelaziz-hassan-5b58b0216/
+* LinkedIn: https://www.linkedin.com/in/abdelaziz-hassan-dev/
 * GitHub: https://github.com/Abdelaziz-hassan-Dev
 
 ## 7. Technical Decisions
@@ -132,7 +132,7 @@ Repos:
 | Icons | Lucide | Per the design system |
 | Hosting | **GitHub Pages**, repo `abdelaziz-hassan-dev.github.io` | Free, served at the root path |
 | CI/CD | **GitHub Actions** | Build and deploy on every push |
-| Domain | `*.github.io` now, custom domain after launch | Budget; switching later needs no rebuild |
+| Domain | Custom domain `abdelazizhassan.dev` (via Cloudflare DNS) | Upgraded from `*.github.io` with zero rebuild impact |
 | Analytics | None | Out of scope for V1 |
 
 ## 8. Assets Policy

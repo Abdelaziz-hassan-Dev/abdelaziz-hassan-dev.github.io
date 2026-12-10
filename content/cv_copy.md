@@ -9,7 +9,7 @@
 ## Checklist Against `01_requirements.md` §9
 
 - [ ] Title matches positioning: `Embedded Systems & IoT Engineer` (replaces `Computer Engineering | Embedded Systems`)
-- [ ] Portfolio link added to header: `abdelaziz-hassan-dev.github.io` _(Note: do not send this CV externally until Week 3/4 deploy is live, or keep a temporary copy without the link if applying before launch)_
+- [ ] Portfolio link added to header: `abdelazizhassan.dev` _(Note: do not send this CV externally until Week 3/4 deploy is live, or keep a temporary copy without the link if applying before launch)_
 - [ ] LinkedIn & GitHub are working hyperlinks
 - [ ] Skills match the 3 approved categories on the site (`Embedded Systems`, `IoT & Cloud`, `Tools`)
 - [ ] Heater project renamed to `IoT Fire, Gas & Temperature Monitoring Module`; `"safety system"` removed; repo link updated to `IoT_Fire_Gas_Temperature_Monitor`
@@ -26,8 +26,8 @@
 - **Name:** `Abdelaziz Hassan`
 - **Title:** `Embedded Systems & IoT Engineer`
 - **Links / Contact:**
-  - **Portfolio:** `abdelaziz-hassan-dev.github.io` → `https://abdelaziz-hassan-dev.github.io`
-  - **LinkedIn:** `LinkedIn` → `https://www.linkedin.com/in/abdelaziz-hassan-5b58b0216/`
+  - **Portfolio:** `abdelazizhassan.dev` → `https://abdelazizhassan.dev`
+  - **LinkedIn:** `LinkedIn` → `https://www.linkedin.com/in/abdelaziz-hassan-dev/`
   - **GitHub:** `GitHub` → `https://github.com/Abdelaziz-hassan-Dev`
   - **Email:** `abdelaziz.hassan.846@gmail.com`
   - **Phone:** `+90 552 861 52 80` _(kept in CV; excluded from website per §4)_

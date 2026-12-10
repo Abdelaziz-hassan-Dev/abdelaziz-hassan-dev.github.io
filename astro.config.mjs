@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://abdelaziz-hassan-dev.github.io',
+  site: 'https://abdelazizhassan.dev',
   output: 'static',
   integrations: [
     tailwind({

@@ -95,9 +95,9 @@ export interface LocalizedSiteData {
 const sharedMeta = {
   owner: 'Abdelaziz Hassan',
   wordmark: 'abdelaziz',
-  siteUrl: 'https://abdelaziz-hassan-dev.github.io',
+  siteUrl: 'https://abdelazizhassan.dev',
   email: 'abdelaziz.hassan.846@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/abdelaziz-hassan-5b58b0216/',
+  linkedin: 'https://www.linkedin.com/in/abdelaziz-hassan-dev/',
   github: 'https://github.com/Abdelaziz-hassan-Dev',
   siteRepoUrl: 'https://github.com/Abdelaziz-hassan-Dev/abdelaziz-hassan-dev.github.io',
   cvUrl: '/cv.pdf',
