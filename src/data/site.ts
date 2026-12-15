@@ -140,7 +140,7 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
       dates: '10/2024 – 01/2025',
       title: 'Real-Time Color Recognition',
       summary:
-        "Hey, we all started somewhere, don't judge my Arduino project 😂.\nA TCS3200 color sensor with an I2C LCD, and an RGB LED that mirrors whatever color you put in front of it.",
+        "Hey, we all started somewhere, don't judge my Arduino project 😂.\nA TCS3200 color sensor with an I2C LCD, and an RGB LED that mirrors whatever color you put in front of it. It was my first step into the embedded world.",
       techPills: ['Arduino Uno', 'C++', 'TCS3200', 'I2C', 'PWM'],
       githubUrl: 'https://github.com/Abdelaziz-hassan-Dev/Color_Sensor_Project',
       thumbnailPath: 'assets/projects/color-sensor/hero.jpg',
@@ -298,7 +298,7 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
       dates: '10/2024 – 01/2025',
       title: 'Gerçek Zamanlı Renk Tanıma',
       summary:
-        'Hepimiz bir yerden başladık, Arduino projemi yargılamayın 😂.\nBir TCS3200 renk sensörü, I2C LCD ekran ve önüne koyduğunuz rengi yansıtan bir RGB LED.',
+        'Hepimiz bir yerden başladık, Arduino projemi yargılamayın 😂.\nBir TCS3200 renk sensörü, I2C LCD ekran ve önüne koyduğunuz rengi yansıtan bir RGB LED. Gömülü sistemler dünyasına attığım ilk adımdı.',
       techPills: ['Arduino Uno', 'C++', 'TCS3200', 'I2C', 'PWM'],
       githubUrl: 'https://github.com/Abdelaziz-hassan-Dev/Color_Sensor_Project',
       thumbnailPath: 'assets/projects/color-sensor/hero.jpg',

@@ -32,7 +32,6 @@ export const ui = {
     'projects.heading': 'Selected Projects',
     'projects.caseStudy': 'Full Project Details',
     'projects.github': 'GitHub',
-    'projects.earlierWork': 'Earlier Work',
     'projects.techAria': 'Technologies used',
 
     'experience.heading': 'Experience & Education',
@@ -85,7 +84,6 @@ export const ui = {
     'projects.heading': 'Seçili Projeler',
     'projects.caseStudy': 'Tüm Proje Detayları',
     'projects.github': 'GitHub',
-    'projects.earlierWork': 'Erken Dönem Çalışma',
     'projects.techAria': 'Kullanılan teknolojiler',
 
     'experience.heading': 'Deneyim & Eğitim',
