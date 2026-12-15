@@ -20,5 +20,5 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Personal local study notes
-domain_setup_documentation.md
+# Personal local-only notes, checklists & local asset backups
+notes/

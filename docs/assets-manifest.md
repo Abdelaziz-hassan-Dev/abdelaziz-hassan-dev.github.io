@@ -1,6 +1,6 @@
 # Assets Manifest
 
-> **Reference:** [`01_requirements.md`](../01_requirements.md) (§8 Assets Policy)
+> **Reference:** [`requirements.md`](./requirements.md) (§8 Assets Policy)
 > **Rule:** Missing assets render as design-consistent placeholders during development and must never break the build. All **Required** assets must be in place (`✅`) before V1 launch.
 > **Last audit:** 2026-12-08
 
@@ -10,7 +10,6 @@
 
 ```text
 assets/
-├── MANIFEST.md
 ├── profile/
 │   └── portrait.jpg
 ├── projects/
@@ -25,11 +24,11 @@ assets/
 │   │   ├── hero.jpg
 │   │   ├── code-logic.jpg        # firmware control-flow diagram
 │   │   ├── demo.mp4
-│   │   ├── with_project.jpeg     # team photo, robot in hand (consent confirmed)
+│   │   ├── with-project.jpeg     # team photo, robot in hand (consent confirmed)
 │   │   └── certificate.jpeg      # team photo, certificate ceremony (consent confirmed)
 │   └── color-sensor/
 │       ├── hero.jpg
-│       └── Circuit_Diagram.jpg
+│       └── circuit-diagram.jpg
 ├── experience/
 │   ├── teknofest-sitl.jpg
 │   ├── nwat-alnahda.jpg
@@ -79,13 +78,13 @@ Matches route `/projects/ball-balancing`.
 | `assets/projects/ball-balancing/hero.jpg` | **Required** | Real hardware photo of the 3-servo balancing platform + laptop vision feed (no faces shown) | ✅ |
 | `assets/projects/ball-balancing/code-logic.jpg` | Optional | Firmware control-flow diagram (copied from repo `Image/Code_logic.jpg` for System Architecture section) | ✅ |
 | `assets/projects/ball-balancing/demo.mp4` | Strongly recommended | Real-time balancing demo (`1.5 MB`, within budget; also pushed to GitHub repo) | ✅ |
-| `assets/projects/ball-balancing/with_project.jpeg` | Optional | Team photo (5 members), finished robot held with the ball on the platform. Teammate consent confirmed 2026-12-08. | ✅ |
+| `assets/projects/ball-balancing/with-project.jpeg` | Optional | Team photo (5 members), finished robot held with the ball on the platform. Teammate consent confirmed 2026-12-08. | ✅ |
 | `assets/projects/ball-balancing/certificate.jpeg` | Optional | Team photo receiving Nwat-Alnahda capstone competition certificates (2nd Place overall). Teammate consent confirmed 2026-12-08. | ✅ |
 
 > [!IMPORTANT]
-> Teammate consent for `with_project.jpeg` and `certificate.jpeg` was confirmed on 2026-12-08.
+> Teammate consent for `with-project.jpeg` and `certificate.jpeg` was confirmed on 2026-12-08.
 >
-> Captions must match the 5-member role split in `01_requirements.md` §6.1: STM32 C/HAL firmware by Abdelaziz; MATLAB control/kinematics modeling, computer vision, and mechanics by teammates.
+> Captions must match the 5-member role split in `docs/requirements.md` §6.1: STM32 C/HAL firmware by Abdelaziz; MATLAB control/kinematics modeling, computer vision, and mechanics by teammates.
 
 ### 2.3 Real-Time Color Recognition (`assets/projects/color-sensor/`)
 Earlier Work card on the home page (links to GitHub).
@@ -93,7 +92,7 @@ Earlier Work card on the home page (links to GitHub).
 | File | Priority | Recommended Format / Notes | Status |
 | :--- | :--- | :--- | :---: |
 | `assets/projects/color-sensor/hero.jpg` | Optional | Real hardware photo of Arduino Uno + TCS3200 + `"Color Sensor Ready"` I2C LCD setup | ✅ |
-| `assets/projects/color-sensor/Circuit_Diagram.jpg` | Optional | Circuit diagram (kept for reference / GitHub) | ✅ |
+| `assets/projects/color-sensor/circuit-diagram.jpg` | Optional | Circuit diagram (kept for reference / GitHub) | ✅ |
 
 ---
 

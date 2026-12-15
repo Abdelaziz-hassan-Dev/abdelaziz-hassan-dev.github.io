@@ -1,7 +1,8 @@
 # Case Study 1: IoT Fire, Gas & Temperature Monitoring Module
 
+> **Archive Notice:** Historical Week 2 case-study draft. Live published case studies are in [`src/content/projects/en/fire-monitoring.mdx`](../../../src/content/projects/en/fire-monitoring.mdx) and [`src/content/projects/tr/fire-monitoring.mdx`](../../../src/content/projects/tr/fire-monitoring.mdx).
 > **Route:** `/projects/fire-monitoring`
-> **References:** [`01_requirements.md`](../../01_requirements.md) (§6.1, §11), [`portfolio_design_system.md`](../../portfolio_design_system.md) (§5.C), [`design/wireframes.md`](../../design/wireframes.md) (§3), [`content/home_copy.md`](../home_copy.md) (§3.1)
+> **References:** [`requirements.md`](../../requirements.md) (§6.1, §11), [`design-system.md`](../../design-system.md) (§5.C), [`wireframes.md`](../../wireframes.md) (§3), [`home-copy.md`](../home-copy.md) (§3.1)
 > **Status:** ✅ Approved (2026-12-08)
 
 ---
@@ -21,7 +22,7 @@
 | Sole Developer (End-to-End) | ESP32 DevKit V1, DHT22, IR Flame, MQ-2 | C/C++, FreeRTOS, HTTPS OTA, Firebase RTDB, Telegram Bot API | [GitHub Repo ↗](https://github.com/Abdelaziz-hassan-Dev/IoT_Fire_Gas_Temperature_Monitor) · [Watch Demo ↓](#results) |
 
 ### Hero Visual
-- **Asset:** `assets/projects/fire-monitoring/architecture.png` *(approved 2026-12-08 as V1 hero & card visual while physical camera photo `hero.jpg` is deferred to V1.1 per `assets/MANIFEST.md`)*
+- **Asset:** `assets/projects/fire-monitoring/architecture.png` *(approved 2026-12-08 as V1 hero & card visual while physical camera photo `hero.jpg` is deferred to V1.1 per `docs/assets-manifest.md`)*
 - **Caption:** `Data flow from the three sensors on ESP32 out to Telegram, Firebase RTDB (syncing the Netlify web dashboard), and Google Sheets.`
 
 ---
@@ -40,7 +41,7 @@ In that situation, I did not need a complicated control panel — I was in the n
 
 ## 2. System Architecture
 
-- **Diagram Asset:** `assets/projects/fire-monitoring/hero.png` *(to be renamed `architecture.png` at build per `assets/MANIFEST.md`)*
+- **Diagram Asset:** `assets/projects/fire-monitoring/hero.png` *(to be renamed `architecture.png` at build per `docs/assets-manifest.md`)*
 - **Diagram Caption:** `Data flow from the three sensors on ESP32 out to Telegram, Firebase RTDB (syncing the Netlify web dashboard), and Google Sheets.`
 
 Every `2000 ms` (`SYSTEM_TICK_INTERVAL`), the ESP32 samples all three sensors and routes data across three external channels, each chosen for a distinct job:

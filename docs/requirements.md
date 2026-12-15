@@ -3,7 +3,7 @@
 > **Owner:** Abdelaziz Hassan
 > **Status:** Launched V1 (2026-12-08) — https://abdelazizhassan.dev (from requirements interview, 2026-12-07)
 > **Version scope:** V1 (launch) + V1.1 (deferred items)
-> **Related:** [`portfolio_design_system.md`](./portfolio_design_system.md) (revised & approved 2026-12-08), [`design/wireframes.md`](./design/wireframes.md), [`content/home_copy.md`](./content/home_copy.md), [`content/cv_copy.md`](./content/cv_copy.md)
+> **Related:** [`design-system.md`](./design-system.md) (revised & approved 2026-12-08), [`wireframes.md`](./wireframes.md), [`archive/home-copy.md`](./archive/home-copy.md), `notes/cv-copy.md` (local-only)
 
 ---
 
@@ -61,7 +61,7 @@ Land a **full-time Embedded Systems / IoT role in Turkey** as a 2026 Computer En
 * Blog
 * Separate `/projects` index page
 * Generic online courses (Excel, Well-Being, etc.)
-* `Certifications` section (decided 2026-12-08: no current certificate is relevant to Embedded/IoT; inventory kept in [`content/certifications_inventory.md`](./content/certifications_inventory.md) for future updates)
+* `Certifications` section (decided 2026-12-08: no current certificate is relevant to Embedded/IoT; inventory kept locally in `notes/certifications-inventory.md` for future updates)
 * GPA (kept in the CV only)
 
 ## 5. Information Architecture
@@ -137,7 +137,7 @@ Repos:
 
 ## 8. Assets Policy
 
-* The exact asset folder structure was defined and approved in the **Content phase** (phase 2); see [`assets/MANIFEST.md`](./assets/MANIFEST.md) for the finalized directory tree, expected filenames, and status (`✅` / `⏳`).
+* The exact asset folder structure was defined and approved in the **Content phase** (phase 2); see [`assets-manifest.md`](./assets-manifest.md) for the finalized directory tree, expected filenames, and status (`✅` / `⏳`).
 * Missing assets render as **design-consistent placeholders** during development and never break the build.
 
 | Asset | Required before launch? |
@@ -150,7 +150,7 @@ Repos:
 
 ## 9. Required Changes to Other Artifacts
 
-### Design system (`portfolio_design_system.md`)
+### Design system (`docs/design-system.md`)
 * Remove `AR` / RTL / Arabic fonts and the language toggle from V1.
 * Replace `EN / AR` with i18n-ready `EN` (TR in V1.1).
 * Reorder home sections per §5.
@@ -176,7 +176,7 @@ Repos:
 
 | Week | Phase | Deliverables |
 | :--- | :--- | :--- |
-| **1** | **Foundation & home content** | Updated `portfolio_design_system.md`, low-fidelity wireframes (home + case study), updated CV, repo cleanup (§9), home page copy, `assets/MANIFEST.md` |
+| **1** | **Foundation & home content** | Updated `docs/design-system.md`, low-fidelity wireframes (home + case study), updated CV, repo cleanup (§9), home page copy, `docs/assets-manifest.md` |
 | **2** | **Case studies** (largest phase) | 2 full case studies: problem, architecture, engineering decisions, challenges, results, role. The author writes; AI assists with interview questions and editing. |
 | **3** | **Build & staging deploy** | Astro project, components, MDX content, GitHub Actions pipeline, staging deploy, maintenance README |
 | **4** | **Test, assets & launch** | Real photos/video in place, Lighthouse ≥ 95, accessibility (keyboard + contrast), mobile, broken-link check, CV/site consistency check, final review, publish, link added to CV and LinkedIn |
@@ -192,14 +192,14 @@ Repos:
 - [x] Works on mobile (≥ 360px) and desktop *(responsive layouts, 44px touch targets, and mobile menu verified)*
 - [x] No broken links; all repos are cleaned up per §9 *(all internal routes, anchors, external GitHub repos, YouTube demo, and CV hyperlinks verified HTTP 200)*
 - [x] Auto-deploys from `main` via GitHub Actions *(verified live on `.github/workflows/deploy.yml`)*
-- [x] README explains how to add a project or edit content *(see [`README.md`](./README.md))*
+- [x] README explains how to add a project or edit content *(see [`README.md`](../README.md))*
 
 ## 12. Open Items
 
 - [x] Exact Teknofest dates: Feb 2026 – May 2026
 - [x] LinkedIn URL
 - [x] Portrait photo (`assets/profile/portrait.jpg`, reviewed & accepted 2026-12-08)
-- [x] Ball balancing photos / video (`hero.jpg` & `demo.mp4` accepted; teammate consent confirmed 2026-12-08 for `with_project.jpeg` & `certificate.jpeg`)
+- [x] Ball balancing photos / video (`hero.jpg` & `demo.mp4` accepted; teammate consent confirmed 2026-12-08 for `with-project.jpeg` & `certificate.jpeg`)
 - [x] Real camera photo of physical Fire/Gas/Temp ESP32 hardware (`assets/projects/fire-monitoring/hero.jpg`) — *Deferred to V1.1 on 2026-12-08; `architecture.png` approved as V1 hero & card visual.*
 - [x] Manual GitHub UI settings & CV update (`IoT_Fire_Gas_Temperature_Monitor` renamed & configured; `assets/cv/cv.pdf` verified & accepted 2026-12-08; at Week 4 launch re-export `cv.pdf` with live portfolio URL + `"control modeling,"` wording in Ball Balancing bullet)
 

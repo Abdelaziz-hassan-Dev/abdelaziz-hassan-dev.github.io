@@ -77,7 +77,7 @@ for (const htmlPath of htmlFiles) {
   const relHtml = path.relative(distDir, htmlPath).replace(/\\/g, '/');
   const html = fs.readFileSync(htmlPath, 'utf8');
 
-  // 2. Scope exclusion checks (01_requirements.md §4)
+  // 2. Scope exclusion checks (docs/requirements.md §4)
   if (/open to work/i.test(html)) {
     errors.push(`[${relHtml}] Forbidden "Open to work" badge text detected.`);
   }

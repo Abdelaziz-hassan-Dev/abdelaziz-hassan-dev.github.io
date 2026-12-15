@@ -1,5 +1,6 @@
 # Türkçe İçerik İnceleme Dosyası (`TR` Review Sheet)
 
+> **Archive Notice:** Approved V1.1 Turkish localization review sheet. Live Turkish content is maintained in [`src/data/site.ts`](../../src/data/site.ts), [`src/i18n/ui.ts`](../../src/i18n/ui.ts), and `src/content/projects/tr/*.mdx`.
 > **Durum:** ✅ Ana dili Türkçe olan kişi tarafından incelendi ve onaylandı (2026-12-09).
 > **Dal (Branch):** `feat/turkish-i18n`
 > **İnceleme Notu (Reviewer için):** Lütfen cümlelerin doğal, akıcı ve Türkiye’deki bir gömülü sistemler / yazılım mühendisinin yazacağı üslupta olup olmadığını kontrol edin. Uluslararası teknik terimler (`FreeRTOS`, `STM32 HAL`, `PID`, `USB CDC`, `PWM`, `OTA`, `Firebase RTDB`, `CI/CD`, `PX4 / Gazebo SITL`) mühendislik dilinde doğal durması için bilinçli olarak İngilizce bırakılmıştır.
@@ -70,9 +71,9 @@
 Tam Türkçe metinler doğrudan aşağıdaki iki MDX dosyasındadır (inceleme sırasında doğrudan bu dosyalar üzerinde düzenleme yapılabilir):
 
 1. **IoT Yangın, Gaz & Sıcaklık İzleme Modülü (`/tr/projects/fire-monitoring/`):**
-   → [`src/content/projects/tr/fire-monitoring.mdx`](../src/content/projects/tr/fire-monitoring.mdx)
+   → [`src/content/projects/tr/fire-monitoring.mdx`](../../src/content/projects/tr/fire-monitoring.mdx)
 2. **Top Dengeleme Robotu (`/tr/projects/ball-balancing/`):**
-   → [`src/content/projects/tr/ball-balancing.mdx`](../src/content/projects/tr/ball-balancing.mdx)
+   → [`src/content/projects/tr/ball-balancing.mdx`](../../src/content/projects/tr/ball-balancing.mdx)
 
 ---
 

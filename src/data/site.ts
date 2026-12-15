@@ -2,7 +2,7 @@ import type { Lang } from '../i18n/ui';
 
 /**
  * Approved Site Content — Single Source of Truth (EN + TR)
- * Verbatim match with `content/home_copy.md`, `content/tr_review.md`, and `01_requirements.md` (§5, §6).
+ * Verbatim match with `docs/requirements.md` (§5, §6) and archived copy specs in `docs/archive/`.
  */
 
 export interface SiteMeta {

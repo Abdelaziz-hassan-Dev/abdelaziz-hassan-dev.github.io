@@ -1,6 +1,6 @@
 # Low-Fidelity Wireframes (V1)
 
-> **References:** [`01_requirements.md`](../01_requirements.md) (§5, §10, §11), [`portfolio_design_system.md`](../portfolio_design_system.md), [`content/home_copy.md`](../content/home_copy.md)
+> **References:** [`requirements.md`](./requirements.md) (§5, §10, §11), [`design-system.md`](./design-system.md), [`archive/home-copy.md`](./archive/home-copy.md)
 > **Status:** ✅ Approved (2026-12-08)
 > **Templates covered:**
 > 1. Home Page (`/`) — Desktop (`≥ 1024px`) & Mobile (`360px`)

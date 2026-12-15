@@ -1,6 +1,7 @@
 # Home Page Copy
 
-> **Reference:** [`01_requirements.md`](../01_requirements.md) §3 (Positioning), §5 (Home sections), §6 (Content)
+> **Archive Notice:** Historical Week 1–2 copy specification. Live Home page copy is maintained in [`src/data/site.ts`](../../src/data/site.ts).
+> **Reference:** [`requirements.md`](../requirements.md) §3 (Positioning), §5 (Home sections), §6 (Content)
 > **Rules:** Author's own voice; no generic AI phrasing; honest about role and scope; passes the 10-second test.
 
 ---
@@ -13,12 +14,12 @@
 
 _Considered and rejected: name only (without "Hi, I'm")._
 
-### CTAs — Status: ✅ Approved (from `01_requirements.md` §5)
+### CTAs — Status: ✅ Approved (from `docs/requirements.md` §5)
 - Primary: `View Projects`
 - Secondary: `Download CV`
 
 ### Status badge — Status: ❌ Excluded (2026-12-08)
-No "Open to work" badge. See `01_requirements.md` §4.
+No "Open to work" badge. See `docs/requirements.md` §4.
 
 ### Bio — Status: ✅ Approved (updated 2026-12-09)
 
@@ -116,7 +117,7 @@ _(Removed `Recognition` banner on 2026-12-09; showcased with ceremony photo in E
    - **Visual:** `assets/experience/award.jpg`
 
 3. **`2022 – 2026` · B.Sc. in Computer Engineering — Altınbaş University, Istanbul**
-   > _(Note: GPA `3.14` is kept in the CV only per `01_requirements.md` §4.)_
+   > _(Note: GPA `3.14` is kept in the CV only per `docs/requirements.md` §4.)_
    - **Visual:** `assets/experience/graduation.jpg`
 
 4. **`06/2023 – 09/2023` · Freelance Data Analyst — Upwork**
@@ -128,7 +129,7 @@ _(Removed `Recognition` banner on 2026-12-09; showcased with ceremony photo in E
 
 ## 5. Skills (`Technical Skills`) — Status: ✅ Approved (2026-12-08)
 
-3-category layout (matches CV; `Robotics & Autonomy` removed 2026-12-08 and logged in `01_requirements.md` §6.3):
+3-category layout (matches CV; `Robotics & Autonomy` removed 2026-12-08 and logged in `docs/requirements.md` §6.3):
 - **Embedded Systems:** `C`, `C++`, `FreeRTOS`, `STM32 (HAL)`, `ESP32`, `UART`, `I2C`, `PWM`, `USB CDC`, `OTA`
 - **IoT & Cloud:** `Firebase RTDB`, `Telegram Bot API`, `Google Sheets / Apps Script`, `Web Dashboards`
 - **Tools & Workflow:** `Git / GitHub`, `GitHub Actions (CI/CD)`, `PlatformIO`, `STM32CubeIDE`, `VS Code`, `Linux`, `AI Coding Agents`

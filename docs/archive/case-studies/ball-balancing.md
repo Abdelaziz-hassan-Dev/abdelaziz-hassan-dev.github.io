@@ -1,7 +1,8 @@
 # Case Study 2: Ball Balancing Robot (STM32 Control Firmware)
 
+> **Archive Notice:** Historical Week 2 case-study draft. Live published case studies are in [`src/content/projects/en/ball-balancing.mdx`](../../../src/content/projects/en/ball-balancing.mdx) and [`src/content/projects/tr/ball-balancing.mdx`](../../../src/content/projects/tr/ball-balancing.mdx).
 > **Route:** `/projects/ball-balancing`
-> **References:** [`01_requirements.md`](../../01_requirements.md) (§6.1, §11), [`portfolio_design_system.md`](../../portfolio_design_system.md) (§5.C), [`design/wireframes.md`](../../design/wireframes.md) (§3–§4), [`content/home_copy.md`](../home_copy.md) (§3.2)
+> **References:** [`requirements.md`](../../requirements.md) (§6.1, §11), [`design-system.md`](../../design-system.md) (§5.C), [`wireframes.md`](../../wireframes.md) (§3–§4), [`home-copy.md`](../home-copy.md) (§3.2)
 > **Status:** ✅ Approved (2026-12-08)
 
 ---
@@ -102,7 +103,7 @@ The three servos we bought from the local market were inexpensive hobby units wi
 - **Media Assets:**
   1. **Live Balancing Demo Video:** `assets/projects/ball-balancing/demo.mp4`
      - **Caption:** `Real-time balancing test: the STM32 firmware centers the ball and recovers after manual pushes.`
-  2. **Team & Hardware Photo:** `assets/projects/ball-balancing/with_project.jpeg` *(teammate consent confirmed)*
+  2. **Team & Hardware Photo:** `assets/projects/ball-balancing/with-project.jpeg` *(teammate consent confirmed)*
      - **Caption:** `Our 5-member capstone team with the finished robot (STM32 firmware by Abdelaziz Hassan; MATLAB control modeling, OpenCV vision, and mechanics by teammates).`
   3. **Competition Award Photo:** `assets/projects/ball-balancing/certificate.jpeg` *(teammate consent confirmed)*
      - **Caption:** `Receiving completion certificates at the Nwat-Alnahda Embedded Systems capstone competition, where our project placed 2nd overall.`

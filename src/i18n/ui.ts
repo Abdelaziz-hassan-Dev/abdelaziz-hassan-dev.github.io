@@ -1,5 +1,5 @@
 /**
- * i18n UI String Dictionary & Routing Helpers (01_requirements.md §4 & portfolio_design_system.md §1)
+ * i18n UI String Dictionary & Routing Helpers (docs/requirements.md §4 & docs/design-system.md §1)
  * Active locales: English ('en', default at /) and Turkish ('tr', prefixed at /tr/).
  */
 export const languages = {

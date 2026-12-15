@@ -1,8 +1,8 @@
 # Portfolio Design System
 
 > **Owner:** Abdelaziz Hassan
-> **Status:** Revised & aligned with [`01_requirements.md`](./01_requirements.md) (§5, §6, §7, §8, §9) and [`content/home_copy.md`](./content/home_copy.md) — 2026-12-08
-> **Wireframes:** [`design/wireframes.md`](./design/wireframes.md)
+> **Status:** Revised & aligned with [`requirements.md`](./requirements.md) (§5, §6, §7, §8, §9) and [`archive/home-copy.md`](./archive/home-copy.md) — 2026-12-08
+> **Wireframes:** [`wireframes.md`](./wireframes.md)
 > **Reference Inspiration:** `ismail9k.com` (minimalist, editorial, terminal-inspired aesthetic)
 > **Scope:** V1.1 (`EN` & `TR` active, Dark Mode default with Light Mode toggle)
 
@@ -97,8 +97,8 @@
 
 ## 5. Page & Component Architecture
 
-> Full visual layouts for desktop and mobile are in [`design/wireframes.md`](./design/wireframes.md).
-> Approved copy for every home component is in [`content/home_copy.md`](./content/home_copy.md).
+> Full visual layouts for desktop and mobile are in [`wireframes.md`](./wireframes.md).
+> Approved copy for every home component is in [`archive/home-copy.md`](./archive/home-copy.md).
 
 ### A. Sticky Navigation Bar
 * **Height & Layout:** `h-16` (`64px`), `flex justify-between items-center`, subtle bottom border (`1px solid var(--border-subtle)`), translucent backdrop blur on scroll.
@@ -106,15 +106,15 @@
 * **Right (Desktop):** Anchor links `Projects` (`/#projects`), `Experience` (`/#experience`), `Skills` (`/#skills`), `Contact` (`/#contact`), hairline divider, `Sun`/`Moon` Theme toggle (`36×36px`), and `TR / EN` language switcher button.
 * **Right (Mobile `< 640px`):** `Sun`/`Moon` Theme toggle (`44×44px`), `TR / EN` language switcher (`44px` height), and compact menu button (`44×44px`) toggling a clean vertical dropdown.
 
-### B. Home Page (`/`) — Exact Section Order (`01_requirements.md` §5)
+### B. Home Page (`/`) — Exact Section Order (`docs/requirements.md` §5)
 
 1. **Hero Section**
    * **Desktop:** 2-column grid (`60%` text left, `40%` portrait right). **Mobile:** Stacked (text first, portrait second so the 10-second test passes above the fold on 360px screens).
-   * **No Status Badge:** `"Open to work"` badge is explicitly excluded (`01_requirements.md` §4).
+   * **No Status Badge:** `"Open to work"` badge is explicitly excluded (`docs/requirements.md` §4).
    * **Text Column:**
      * `H1`: `"Hi, I'm Abdelaziz Hassan."`
      * Role subtitle: `"Embedded Systems & IoT Engineer."`
-     * Bio paragraph (`max-w-xl`): Approved 3-sentence bio from `content/home_copy.md`.
+     * Bio paragraph (`max-w-xl`): Approved 3-sentence bio from `docs/archive/home-copy.md`.
      * CTA row: Primary solid dark button `View Projects` (`#projects`) + Secondary bordered surface button `Download CV` (`/cv.pdf`, with download icon).
    * **Portrait Column:** `assets/profile/portrait.jpg` (`4:5` or `1:1` aspect ratio, `rounded-2xl`, `1px` border).
 
@@ -152,7 +152,7 @@
 
 5. **Skills Section (`#skills`)**
    * **Header:** `H2` `"Technical Skills"`.
-   * **Layout:** **3-column grid on desktop (`md:grid-cols-3`)**, 1-column stack on mobile, `gap-5`. *(Updated from 2×2 after removing `Robotics & Autonomy` per `01_requirements.md` §6.3.)*
+   * **Layout:** **3-column grid on desktop (`md:grid-cols-3`)**, 1-column stack on mobile, `gap-5`. *(Updated from 2×2 after removing `Robotics & Autonomy` per `docs/requirements.md` §6.3.)*
    * **3 Cards:**
      1. **Embedded Systems:** `C`, `C++`, `FreeRTOS`, `STM32 (HAL)`, `ESP32`, `UART`, `I2C`, `PWM`, `USB CDC`, `OTA`
      2. **IoT & Cloud:** `Firebase RTDB`, `Telegram Bot API`, `Google Sheets / Apps Script`, `Web Dashboards`
@@ -183,7 +183,7 @@ Used by `/projects/fire-monitoring` and `/projects/ball-balancing`. Replaces the
      3. **Core Stack** (e.g., `C/C++, FreeRTOS, OTA, Firebase` or `C, STM32 HAL, PID, USB CDC`)
      4. **Links** (`GitHub Repo ↗` + `Watch Demo ↓` anchor if video is on page)
 4. **Hero Visual:** Real hardware photo (`hero.png` / `hero.jpg`) or demo video player (`rounded-2xl`, `1px` border, caption underneath).
-5. **Structured Engineering Body (MDX, 5 Required Sections per `01_requirements.md` §11):**
+5. **Structured Engineering Body (MDX, 5 Required Sections per `docs/requirements.md` §11):**
    1. `Problem & Scope` — What real problem is solved, and honest system boundaries (e.g., monitoring & alerting without relay power cut-off).
    2. `System Architecture` — Block/wiring diagram (`architecture.png`, `wiring.png`) + data flow from sensor/input to output/cloud.
    3. `Key Engineering Decisions` — Concrete trade-offs (task partitioning & queues in FreeRTOS, inverse kinematics & PWM timing on STM32, protocol choices).
@@ -199,7 +199,7 @@ Used by `/projects/fire-monitoring` and `/projects/ball-balancing`. Replaces the
 
 ---
 
-## 6. Missing-Asset Placeholder Component (`01_requirements.md` §8)
+## 6. Missing-Asset Placeholder Component (`docs/requirements.md` §8)
 
 * During development (before launch), if an optional or pending image/video file is missing, an `<AssetFrame />` component renders a design-consistent placeholder (`--bg-surface`, `1px dashed var(--border-subtle)`, `rounded-2xl`, centered Lucide hardware/video icon + monospace caption) instead of a broken image or build error.
 * **Launch Gate (§11):** No placeholder is permitted on the portrait or featured projects at V1 launch.
@@ -214,7 +214,7 @@ Used by `/projects/fire-monitoring` and `/projects/ball-balancing`. Replaces the
 
 ---
 
-## 8. Locked Tech Stack (`01_requirements.md` §7)
+## 8. Locked Tech Stack (`docs/requirements.md` §7)
 
 | Layer | Locked Choice | Notes |
 | :--- | :--- | :--- |

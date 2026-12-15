@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /**
- * Syncs binary/downloadable assets from `assets/` (single source of truth per assets/MANIFEST.md)
+ * Syncs binary/downloadable assets from `assets/` (single source of truth per docs/assets-manifest.md)
  * into `public/` before `astro dev` / `astro build` without duplicating large files in Git.
  * Missing assets never break the build — <AssetFrame /> renders a placeholder automatically.
  */
