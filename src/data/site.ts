@@ -59,7 +59,7 @@ export interface FeaturedExperience {
   visual: {
     src: string;
     alt: string;
-    caption: string;
+    caption?: string;
   };
 }
 
@@ -140,7 +140,7 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
       dates: '10/2024 – 01/2025',
       title: 'Real-Time Color Recognition',
       summary:
-        "Hey, we all started somewhere — don't judge the Arduino Uno project 😂. A TCS3200 color sensor with a calibration mode, an I2C LCD, and an RGB LED that mirrors whatever color you put in front of it.",
+        "Hey, we all started somewhere, don't judge my Arduino Uno project 😂.\nA TCS3200 color sensor with an I2C LCD, and an RGB LED that mirrors whatever color you put in front of it.",
       techPills: ['Arduino Uno', 'C++', 'TCS3200', 'I2C', 'PWM'],
       githubUrl: 'https://github.com/Abdelaziz-hassan-Dev/Color_Sensor_Project',
       thumbnailPath: 'assets/projects/color-sensor/hero.jpg',
@@ -149,33 +149,27 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
     },
     featuredExperience: {
       period: '02/2026 – 05/2026',
-      meta: 'Preliminary Design & Simulation · Team of 6 · 02/2026 – 05/2026',
+      meta: '02/2026 – 05/2026 · Team of 6',
       role: 'Team Leader & Software Lead',
       organization: 'Teknofest Rotary-Wing UAV Competition',
       bullets: [
         {
-          label: 'Team Leadership',
-          text: 'Led a 6-member team from diverse backgrounds through the Preliminary Design Report (PDR) phase on strict deadlines.',
+          label: 'Leadership',
+          text: 'Led a 6-member team through the Preliminary Design Report (PDR) phase.',
         },
         {
-          label: 'Software & Simulation (8/10 PDR)',
-          text: 'Led the software sub-team on algorithm selection, hardware–software trade-offs, and PX4 / Gazebo / QGroundControl SITL validation.',
+          label: 'Software & SITL (8/10 PDR)',
+          text: 'Owned algorithm selection, hardware–software trade-offs, and PX4 / Gazebo / QGroundControl validation.',
         },
         {
-          label: 'Project Planning (Near-Full Marks)',
-          text: 'Built the 3–4 month roadmap, equipment plan, and team diagram — a habit I now apply across all projects.',
+          label: 'Planning (Near-Full Marks)',
+          text: 'Built the 3–4 month roadmap, equipment plan, and team structure.',
         },
       ],
-      pills: [
-        'Team & Software Lead',
-        'PDR: 8/10 Software',
-        'PX4 / Gazebo SITL',
-        'Project Planning',
-      ],
+      pills: [],
       visual: {
         src: 'assets/experience/teknofest-sitl.jpg',
         alt: 'Ubuntu Linux desktop running PX4 Autopilot SITL takeoff terminal, Gazebo Sim 3D quadcopter world, default.sdf physics config, and QGroundControl live mission telemetry',
-        caption: 'PX4 SITL, Gazebo Sim (x500_0) & QGroundControl mission validation',
       },
     },
     timelineEntries: [
@@ -184,7 +178,7 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
         role: 'Embedded Systems Trainee',
         organization: 'Nwat-Alnahda',
         summary:
-          'STM32 firmware training covering interrupts, hardware timers, PWM, UART, and USB CDC communication. Everything we learned went straight into our final capstone, the Ball Balancing Robot, where I owned the control firmware and our team placed 2nd overall.',
+          'STM32 firmware training covering interrupts, hardware timers, PWM, UART, and USB CDC communication. Everything I learned went straight into the Ball Balancing Robot.',
         image: 'assets/experience/nwat-alnahda.jpg',
         imageAlt: 'Nwat-Alnahda Embedded Systems training cohort holding completion certificates',
         imagePosition: 'top',
@@ -209,7 +203,7 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
         role: 'B.Sc. in Computer Engineering',
         organization: 'Altınbaş University, Istanbul',
         summary:
-          'Four years in Istanbul that took me from writing my first lines of C to building real embedded and IoT systems. Wrapped it up with my ESP32/FreeRTOS graduation project and plenty of hard-earned debugging lessons along the way.',
+          'Went from writing my first lines of C to building real embedded and IoT systems, wrapping it up with my ESP32/FreeRTOS graduation project.',
         image: 'assets/experience/graduation.jpg',
         imageAlt: 'Abdelaziz Hassan in Altınbaş University graduation gown holding his diploma',
         imagePosition: 'top',
@@ -304,7 +298,7 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
       dates: '10/2024 – 01/2025',
       title: 'Gerçek Zamanlı Renk Tanıma',
       summary:
-        'Hepimiz bir yerden başladık — Arduino Uno projesini yargılamayın 😂. Kalibrasyon moduna sahip bir TCS3200 renk sensörü, I2C LCD ekran ve önüne koyduğunuz rengi anında yansıtan bir RGB LED.',
+        'Hepimiz bir yerden başladık, Arduino Uno projemi yargılamayın 😂.\nBir TCS3200 renk sensörü, I2C LCD ekran ve önüne koyduğunuz rengi yansıtan bir RGB LED.',
       techPills: ['Arduino Uno', 'C++', 'TCS3200', 'I2C', 'PWM'],
       githubUrl: 'https://github.com/Abdelaziz-hassan-Dev/Color_Sensor_Project',
       thumbnailPath: 'assets/projects/color-sensor/hero.jpg',
@@ -313,33 +307,27 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
     },
     featuredExperience: {
       period: '02/2026 – 05/2026',
-      meta: 'Ön Tasarım & Simülasyon · 6 Kişilik Ekip · 02/2026 – 05/2026',
+      meta: '02/2026 – 05/2026 · 6 Kişilik Ekip',
       role: 'Takım Lideri & Yazılım Lideri',
       organization: 'Teknofest Döner Kanatlı İHA Yarışması',
       bullets: [
         {
-          label: 'Takım Liderliği',
-          text: 'Farklı alanlardan 6 kişilik ekibi sıkı teslim tarihleri altında Ön Tasarım Raporu (ÖTR / PDR) aşamasında yönettim.',
+          label: 'Liderlik',
+          text: '6 kişilik ekibi Ön Tasarım Raporu (ÖTR / PDR) aşamasında yönettim.',
         },
         {
-          label: 'Yazılım & Simülasyon (ÖTR Yazılım: 8/10)',
-          text: 'Algoritma seçimi, donanım–yazılım uyumluluk değerlendirmeleri ve PX4 / Gazebo / QGroundControl SITL doğrulama sürecinde yazılım alt ekibine liderlik ettim.',
+          label: 'Yazılım & SITL (ÖTR: 8/10)',
+          text: 'Algoritma seçimi, donanım–yazılım uyumluluğu ve PX4 / Gazebo / QGroundControl doğrulamasını üstlendim.',
         },
         {
-          label: 'Proje Planlama (Tam Puana Yakın)',
-          text: '3–4 aylık proje takvimini, ekipman planını ve ekip organizasyon şemasını hazırladım — bugün tüm projelerimde sürdürdüğüm bir disiplin.',
+          label: 'Planlama (Tam Puana Yakın)',
+          text: '3–4 aylık proje takvimini, ekipman planını ve ekip yapısını hazırladım.',
         },
       ],
-      pills: [
-        'Takım & Yazılım Lideri',
-        'ÖTR: 8/10 Yazılım',
-        'PX4 / Gazebo SITL',
-        'Proje Planlama',
-      ],
+      pills: [],
       visual: {
         src: 'assets/experience/teknofest-sitl.jpg',
         alt: 'PX4 Autopilot SITL kalkış terminali, Gazebo Sim 3D drone simülasyonu, default.sdf fizik ayarları ve QGroundControl canlı görev telemetrisini gösteren Ubuntu Linux ekranı',
-        caption: 'PX4 SITL, Gazebo Sim (x500_0) ve QGroundControl görev doğrulaması',
       },
     },
     timelineEntries: [
@@ -348,7 +336,7 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
         role: 'Gömülü Sistemler Kursiyeri',
         organization: 'Nwat-Alnahda',
         summary:
-          'Kesme (interrupt), donanım zamanlayıcıları (timer), PWM, UART ve USB CDC haberleşmesini kapsayan STM32 firmware eğitimi. Öğrendiklerimizin tamamı doğrudan final bitirme projemiz olan Top Dengeleme Robotu’na aktarıldı; kontrol firmware’ini ben üstlendim ve ekibimiz genel klasmanda 2. oldu.',
+          'Kesme (interrupt), donanım zamanlayıcıları (timer), PWM, UART ve USB CDC haberleşmesini kapsayan STM32 firmware eğitimi. Öğrendiklerimin tamamı doğrudan Top Dengeleme Robotu’na aktarıldı.',
         image: 'assets/experience/nwat-alnahda.jpg',
         imageAlt: 'Tamamlama sertifikalarıyla Nwat-Alnahda Gömülü Sistemler eğitim grubu',
         imagePosition: 'top',
@@ -372,7 +360,7 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
         role: 'Bilgisayar Mühendisliği (Lisans)',
         organization: 'Altınbaş Üniversitesi, İstanbul',
         summary:
-          'İstanbul’da ilk C satırlarımı yazmaktan gerçek gömülü ve IoT sistemler geliştirmeye uzanan dört yıl. Bu süreci ESP32/FreeRTOS tabanlı bitirme projem ve yol boyunca edindiğim bolca hata ayıklama deneyimiyle tamamladım.',
+          'İlk C satırlarımı yazmaktan gerçek gömülü ve IoT sistemler geliştirmeye uzanan dört yıl; ESP32/FreeRTOS bitirme projemle tamamlandı.',
         image: 'assets/experience/graduation.jpg',
         imageAlt: 'Abdelaziz Hassan, Altınbaş Üniversitesi mezuniyet cübbesi ve diplomasıyla',
         imagePosition: 'top',
