@@ -39,6 +39,9 @@ jobs:
       - name: Verify built routes, links, assets & strict launch gate
         run: node scripts/verify-build.mjs --strict-launch
 
+      - name: Audit static payload budget & WCAG 2.1 AA contrast tokens
+        run: npm run audit:metrics
+
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

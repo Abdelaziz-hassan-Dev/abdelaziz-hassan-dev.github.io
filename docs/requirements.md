@@ -188,7 +188,7 @@ Repos:
 - [x] All content in §6 is published and matches the CV exactly *(verified 2026-12-08 against live `/cv.pdf`)*
 - [x] Both case studies cover: problem, architecture, key engineering decisions, challenges, results, and role
 - [x] Portrait and ≥1 real visual per featured project are in place (no placeholders on featured content — `--strict-launch` verified; `fire-monitoring/hero.jpg` camera photo deferred to V1.1 with `architecture.png` active in V1)
-- [x] Lighthouse Performance / Accessibility / Best Practices / SEO ≥ 95 *(Mobile scores verified 2026-12-08: `/` = `100 / 100 / 100 / 100`, `/projects/fire-monitoring/` = `99 / 100 / 100 / 100`, `/projects/ball-balancing/` = `100 / 100 / 100 / 100`)*
+- [x] Lighthouse Performance / Accessibility / Best Practices / SEO ≥ 95 *(Mobile scores verified 2026-12-08 for V1: `/` = `100 / 100 / 100 / 100`, `/projects/fire-monitoring/` = `99 / 100 / 100 / 100`, `/projects/ball-balancing/` = `100 / 100 / 100 / 100`; full V1.1 production audit across all 6 EN+TR routes recorded in [`benchmarks.md`](./benchmarks.md))*
 - [x] Works on mobile (≥ 360px) and desktop *(responsive layouts, 44px touch targets, and mobile menu verified)*
 - [x] No broken links; all repos are cleaned up per §9 *(all internal routes, anchors, external GitHub repos, YouTube demo, and CV hyperlinks verified HTTP 200)*
 - [x] Auto-deploys from `main` via GitHub Actions *(verified live on `.github/workflows/deploy.yml`)*

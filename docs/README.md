@@ -10,6 +10,7 @@
 | [`design-system.md`](./design-system.md) | Visual identity, Light/Dark CSS custom property tokens, WCAG AA contrast rules, typography, and component anatomy. |
 | [`wireframes.md`](./wireframes.md) | Low-fidelity desktop (`>= 1024px`) and mobile (`360px`) layouts for the Home page and Case Study pages. |
 | [`assets-manifest.md`](./assets-manifest.md) | Media & CV inventory under [`assets/`](../assets/), status checklist, and launch readiness notes. |
+| [`benchmarks.md`](./benchmarks.md) | Live `V1.1` Lighthouse (`13.8.0`) & Core Web Vitals audit (with PageSpeed Insights verification links), static payload budget, and W3C WCAG 2.1 AA contrast matrix enforced in CI. |
 
 ## Historical Archive (`docs/archive/`)
 

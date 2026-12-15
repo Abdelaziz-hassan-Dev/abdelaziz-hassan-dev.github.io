@@ -1,5 +1,7 @@
 # Abdelaziz Hassan — Engineering Portfolio (`abdelaziz_`)
 
+[![Deploy & Verify Portfolio](https://github.com/Abdelaziz-hassan-Dev/abdelaziz-hassan-dev.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/Abdelaziz-hassan-Dev/abdelaziz-hassan-dev.github.io/actions/workflows/deploy.yml)
+
 Static engineering portfolio for **Abdelaziz Hassan** (*Embedded Systems & IoT Engineer*), built with **Astro**, **Tailwind CSS**, and **MDX Content Collections**, and deployed automatically to **GitHub Pages** (`https://abdelazizhassan.dev`).
 
 ---
@@ -30,11 +32,13 @@ Static engineering portfolio for **Abdelaziz Hassan** (*Embedded Systems & IoT E
 │   ├── design-system.md           # Approved Design System & Accessibility Specification
 │   ├── wireframes.md              # Desktop & 360px Mobile Low-Fidelity Wireframes
 │   ├── assets-manifest.md         # Asset inventory & launch status checklist
+│   ├── benchmarks.md              # Live Lighthouse, Core Web Vitals, payload & WCAG AA audit
 │   └── archive/                   # Approved Week 1–2 copy specs & TR review records
 ├── public/                        # Static root files (favicon.svg, robots.txt) + auto-synced cv.pdf & media/
 ├── scripts/
 │   ├── sync-public.mjs            # Copies cv.pdf & .mp4 demos from assets/ to public/ before dev/build
-│   └── verify-build.mjs           # Post-build verification of routes, links, anchors & scope rules
+│   ├── verify-build.mjs           # Post-build verification of routes, links, anchors & scope rules
+│   └── audit-metrics.mjs          # Enforces 0-JS/CSS payload budget & W3C WCAG 2.1 AA contrast ratios
 └── src/
     ├── components/                # Navbar, Footer, AssetFrame, CaseStudyPage, and Home sections
     ├── content/projects/{en,tr}/  # Localized MDX case studies (EN & TR)
@@ -58,7 +62,19 @@ As an Embedded Systems & IoT Engineer (not a dedicated frontend developer), I bu
 2. **Design System & Low-Fidelity Wireframes ([`docs/design-system.md`](./docs/design-system.md), [`docs/wireframes.md`](./docs/wireframes.md)):** Defined accessible WCAG AA Light/Dark CSS custom property tokens, typography scale, and desktop/360px mobile layouts upfront.
 3. **Asset Governance ([`docs/assets-manifest.md`](./docs/assets-manifest.md)):** Tracked every hardware photo, diagram, demo video, and CV export under a single source of truth with non-blocking development placeholders and a `--strict-launch` gate *(see [`docs/README.md`](./docs/README.md) for the full documentation index)*.
 4. **Automated CI/CD & Post-Build Verification ([`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)):** Every push to `main` runs `sync-public.mjs`, builds the static Astro bundle, executes `scripts/verify-build.mjs` (validating routes, internal links, hash anchors, assets, and scope rules), and deploys automatically to GitHub Pages.
-5. **Iterative Releases:** Shipped `V1` (English, Light Mode, Lighthouse `99–100 / 100 / 100 / 100`), followed by `V1.1` (default Dark Mode with zero-FOUC Light toggle, emerald visual refresh, and native-reviewed Turkish `/tr/` localization).
+5. **Iterative Releases:** Shipped `V1` (English, Light Mode, Lighthouse `99–100 / 100 / 100 / 100`), followed by `V1.1` (default Dark Mode with zero-FOUC Light toggle, emerald visual refresh, native-reviewed Turkish `/tr/` localization, and full live production verification in [`docs/benchmarks.md`](./docs/benchmarks.md)).
+
+### Quality & Performance Benchmarks (`V1.1` Live Production)
+
+This portfolio is benchmarked against recognized industry standards (**Google Lighthouse / W3C Core Web Vitals** and **W3C WCAG 2.1 Level AA**) with automated CI gates rather than unverified claims. Full per-route metrics (`EN` + `TR`, Mobile & Desktop), payload budgets, and step-by-step independent verification instructions live in **[`docs/benchmarks.md`](./docs/benchmarks.md)** — or verify immediately via **[Google PageSpeed Insights ↗](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fabdelazizhassan.dev%2F)** and the **[public GitHub Actions CI logs ↗](https://github.com/Abdelaziz-hassan-Dev/abdelaziz-hassan-dev.github.io/actions/workflows/deploy.yml)**:
+
+| Metric / Gate | Measured Result | Target / Standard |
+| :--- | :--- | :--- |
+| **Lighthouse Mobile (`6` routes)** | `98–100` Perf · `100` A11y · `100` Best Practices · `100` SEO | `>= 95` (`Lighthouse 13.8.0`) |
+| **Lighthouse Desktop (`6` routes)** | `100` Perf · `100` A11y · `100` Best Practices · `100` SEO (`CLS <= 0.033`, `TBT = 0 ms`) | `>= 95` (`Lighthouse 13.8.0`) |
+| **Client JS & CSS Budget** | `0 B` external JS bundles (`4.8–6.3 KB` minimal inline scripts); `8.62 KB` gzipped CSS | `npm run audit:metrics` |
+| **WCAG 2.1 AA Contrast** | Dark Mode `6.91:1–19.06:1` · Light Mode `5.38:1–19.90:1` across all `28` token pairs | W3C WCAG 2.1 `SC 1.4.3` / `1.4.11` |
+| **CI/CD Strict Gate** | `7` HTML pages, internal links/anchors, `0` placeholders, privacy/scope rules verified on push | `verify-build.mjs --strict-launch` |
 
 ---
 
@@ -79,7 +95,10 @@ npm run build
 # 4. Run automated route, link, anchor & scope verification
 npm run verify
 
-# (Week 4 Launch Gate) Fail verification if any missing-asset placeholder remains active:
+# 5. Audit static payload budget & W3C WCAG 2.1 AA contrast tokens
+npm run audit:metrics
+
+# (CI Launch Gate) Fail verification if any missing-asset placeholder remains active:
 node scripts/verify-build.mjs --strict-launch
 ```
 

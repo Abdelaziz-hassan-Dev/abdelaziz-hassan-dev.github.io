@@ -41,7 +41,7 @@
 | `--cta-primary-hover` | `#1B7A40` | `hover:bg-cta-hover` | Primary CTA hover background |
 | `--cta-primary-text` | `#FFFFFF` | `text-cta-ink` | Primary CTA button foreground text |
 
-> **Accessibility Rule (Lighthouse ≥ 95):** Never use `#10B981` (`emerald-500`) or `#71717A` (`zinc-500`) for small text on light backgrounds; use `--accent-text` (`#047857` light / `#34D399` dark) and `--text-muted` (`#52525B` light / `#A1A1AA` dark) so every text element passes WCAG AA contrast (`≥ 4.5:1`).
+> **Accessibility Rule (Lighthouse ≥ 95):** Never use `#10B981` (`emerald-500`) or `#71717A` (`zinc-500`) for small text on light backgrounds; use `--accent-text` (`#166434` light / `#34D399` dark) and `--text-muted` (`#52525B` light / `#A1A1AA` dark) so every text element passes WCAG AA contrast (`≥ 4.5:1`).
 
 ### Dark Mode (`[data-theme='dark']`, Default in V1.1)
 
