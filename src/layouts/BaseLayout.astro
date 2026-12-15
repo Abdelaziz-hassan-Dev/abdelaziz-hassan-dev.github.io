@@ -10,11 +10,13 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   lang = defaultLang,
   noindex = false,
+  structuredData,
 } = Astro.props;
 
 const { siteMeta } = getSiteData(lang);
@@ -23,9 +25,55 @@ const description = Astro.props.description ?? siteMeta.description;
 const t = useTranslations(lang);
 
 const baseOrigin = Astro.site ?? siteMeta.siteUrl;
+const siteOrigin = new URL(baseOrigin).origin;
 const canonicalUrl = new URL(Astro.url.pathname, baseOrigin).toString();
 const enAlternateUrl = new URL(getAlternatePath(Astro.url.pathname, 'en'), baseOrigin).toString();
 const trAlternateUrl = new URL(getAlternatePath(Astro.url.pathname, 'tr'), baseOrigin).toString();
+
+const knowsAbout = getSiteData('en').skillCategories.flatMap((category) => category.skills);
+const extraSchemas = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
+
+const jsonLd = noindex
+  ? null
+  : {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Person',
+          '@id': `${siteOrigin}/#person`,
+          name: siteMeta.owner,
+          url: siteOrigin,
+          jobTitle: siteMeta.roleTitle,
+          description: siteMeta.description,
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Istanbul',
+            addressCountry: 'TR',
+          },
+          alumniOf: {
+            '@type': 'CollegeOrUniversity',
+            name: 'Altınbaş University',
+          },
+          sameAs: [siteMeta.github, siteMeta.linkedin],
+          knowsAbout,
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${siteOrigin}/#website`,
+          name: siteMeta.owner,
+          url: siteOrigin,
+          description: siteMeta.description,
+          inLanguage: ['en', 'tr'],
+          author: { '@id': `${siteOrigin}/#person` },
+          publisher: { '@id': `${siteOrigin}/#person` },
+        },
+        ...extraSchemas,
+      ],
+    };
 ---
 
 <!doctype html>
@@ -87,6 +135,15 @@ const trAlternateUrl = new URL(getAlternatePath(Astro.url.pathname, 'tr'), baseO
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    {
+      jsonLd && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+        />
+      )
+    }
   </head>
   <body class="relative flex min-h-screen flex-col bg-page text-ink-primary antialiased">
     {/* Subtle Ambient Background Glow */}

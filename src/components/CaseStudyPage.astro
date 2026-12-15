@@ -19,12 +19,36 @@ const { data } = entry;
 const backHref = localizePath(lang, '/#projects');
 const nextCaseStudyHref = localizePath(lang, `/projects/${data.nextCaseStudy.slug}`);
 const contactHref = localizePath(lang, '/#contact');
+
+const siteOrigin = new URL(Astro.site ?? siteMeta.siteUrl).origin;
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+
+const caseStudySchema = {
+  '@type': 'TechArticle',
+  '@id': `${canonicalUrl}#article`,
+  headline: data.title,
+  description: data.leadSummary,
+  url: canonicalUrl,
+  inLanguage: lang,
+  keywords: data.cardTechPills,
+  author: { '@id': `${siteOrigin}/#person` },
+  publisher: { '@id': `${siteOrigin}/#person` },
+  isPartOf: { '@id': `${siteOrigin}/#website` },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+  about: {
+    '@type': 'SoftwareSourceCode',
+    name: data.title,
+    codeRepository: data.quickSpecs.githubUrl,
+    programmingLanguage: data.cardTechPills,
+  },
+};
 ---
 
 <BaseLayout
   lang={lang}
   title={`${data.title} — ${siteMeta.owner}`}
   description={data.leadSummary}
+  structuredData={caseStudySchema}
 >
   <article class="py-10 sm:py-16">
     <div class="mx-auto max-w-5xl px-5 sm:px-8">

@@ -77,7 +77,7 @@ Measured deterministically from `dist/` and enforced in CI by [`scripts/audit-me
 | :--- | :---: | :---: | :---: | :--- |
 | **External JavaScript (`.js`)** | **`0`** | **`0 B`** | **`0 B`** | Zero client framework/runtime bundles shipped (enforced in CI) |
 | **Stylesheets (`.css`)** | `1` | `28.79 KB` | `8.62 KB` | Single purged Tailwind + custom token stylesheet (`<= 20 KB` gzip budget) |
-| **HTML Pages (`.html`)** | `7` | `260.50 KB` | `68.29 KB` | `6` active routes + `404.html` (`noindex`) |
+| **HTML Pages (`.html`)** | `7` | `273.54 KB` | `71.83 KB` | `6` active routes + `404.html` (`noindex`); includes static `application/ld+json` metadata (`0 B` executable JS) |
 | **Self-Hosted Fonts (`.woff2`)** | `12` | `295.63 KB` | — | Local `Inter` + `JetBrains Mono` (`latin` + `latin-ext`); `0` external font CDN requests |
 | **Optimized Images (`.webp`)** | `48` | `2,434.89 KB` | — | Responsive `srcset` widths `[480, 768, 1024, 1440]` generated at build via `astro:assets` |
 | **Demo Videos (`.mp4`)** | `2` | `7,276.02 KB` | — | Rendered with `preload="none"` so `0 B` of video loads until user plays (enforced in CI) |
@@ -89,12 +89,12 @@ Every page uses zero external JS files and relies only on small inline scripts f
 
 | Built Output File | HTML Raw | HTML Gzip | Inline `<script>` Tags | Inline Script Bytes (Raw) | Demo `<video>` Preload |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `index.html` | `48.00 KB` | `9.39 KB` | `3` | `6,478 B` | — |
-| `tr/index.html` | `48.85 KB` | `9.91 KB` | `3` | `6,478 B` | — |
-| `projects/fire-monitoring/index.html` | `36.09 KB` | `11.09 KB` | `2` | `4,943 B` | `preload="none"` |
-| `tr/projects/fire-monitoring/index.html` | `37.83 KB` | `11.77 KB` | `2` | `4,943 B` | `preload="none"` |
-| `projects/ball-balancing/index.html` | `36.45 KB` | `10.71 KB` | `2` | `4,943 B` | `preload="none"` |
-| `tr/projects/ball-balancing/index.html` | `37.95 KB` | `11.34 KB` | `2` | `4,943 B` | `preload="none"` |
+| `index.html` | `49.39 KB` | `9.82 KB` | `3` | `6,478 B` | — |
+| `tr/index.html` | `50.32 KB` | `10.34 KB` | `3` | `6,478 B` | — |
+| `projects/fire-monitoring/index.html` | `38.56 KB` | `11.73 KB` | `2` | `4,943 B` | `preload="none"` |
+| `tr/projects/fire-monitoring/index.html` | `40.45 KB` | `12.43 KB` | `2` | `4,943 B` | `preload="none"` |
+| `projects/ball-balancing/index.html` | `38.92 KB` | `11.38 KB` | `2` | `4,943 B` | `preload="none"` |
+| `tr/projects/ball-balancing/index.html` | `40.56 KB` | `12.04 KB` | `2` | `4,943 B` | `preload="none"` |
 | `404.html` | `15.34 KB` | `4.08 KB` | `2` | `4,943 B` | — |
 
 ---
