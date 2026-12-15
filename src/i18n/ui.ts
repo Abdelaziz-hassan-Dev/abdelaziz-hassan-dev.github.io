@@ -40,7 +40,6 @@ export const ui = {
     'skills.heading': 'Technical Skills',
 
     'contact.heading': 'Get in Touch',
-    'contact.subtext': 'Based in Istanbul — easiest to reach by email or LinkedIn.',
     'contact.copy': 'Copy',
     'contact.copied': 'Copied!',
     'contact.copyAria': 'Copy email address to clipboard',
@@ -62,8 +61,8 @@ export const ui = {
     'footer.copyright': '© 2026 Abdelaziz Hassan · Istanbul, Turkey',
     'footer.email': 'Email',
     'footer.cv': 'CV',
-    'footer.colophon': 'Spec-driven build (Antigravity) · Automated CI/CD',
-    'footer.source': 'Source',
+    'footer.colophon': 'Built with love, passion, and Antigravity',
+    'footer.source': 'Check the repo for full code & documentation',
   },
   tr: {
     'nav.projects': 'Projeler',
@@ -94,7 +93,6 @@ export const ui = {
     'skills.heading': 'Teknik Yetkinlikler',
 
     'contact.heading': 'İletişime Geçin',
-    'contact.subtext': 'İstanbul’dayım — bana en hızlı e-posta veya LinkedIn üzerinden ulaşabilirsiniz.',
     'contact.copy': 'Kopyala',
     'contact.copied': 'Kopyalandı!',
     'contact.copyAria': 'E-posta adresini panoya kopyala',
@@ -116,8 +114,8 @@ export const ui = {
     'footer.copyright': '© 2026 Abdelaziz Hassan · İstanbul, Türkiye',
     'footer.email': 'E-posta',
     'footer.cv': 'CV (EN)',
-    'footer.colophon': 'Spec odaklı geliştirme (Antigravity) · Otomatik CI/CD',
-    'footer.source': 'Kaynak Kod',
+    'footer.colophon': 'Sevgi, tutku ve Antigravity ile geliştirildi',
+    'footer.source': 'Tüm kod ve dokümantasyon için repoya göz atın',
   },
 } as const;
 

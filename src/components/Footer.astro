@@ -66,10 +66,9 @@ const homeHref = localizePath(lang, '/');
         href={siteMeta.siteRepoUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1 text-ink-secondary underline decoration-line-subtle underline-offset-4 transition-colors duration-150 hover:text-accent-text hover:decoration-accent-text"
+        class="text-ink-secondary underline decoration-line-subtle underline-offset-4 transition-colors duration-150 hover:text-accent-text hover:decoration-accent-text"
       >
-        <span>{t('footer.source')}</span>
-        <span aria-hidden="true">↗</span>
+        {t('footer.source')}<span aria-hidden="true">&nbsp;↗</span>
       </a>
     </p>
   </div>

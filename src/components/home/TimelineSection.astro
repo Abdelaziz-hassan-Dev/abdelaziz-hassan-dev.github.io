@@ -110,19 +110,22 @@ const t = useTranslations(lang);
                   </p>
                 )}
 
-                {entry.link && (
-                  <div class="mt-4">
-                    <a
-                      href={entry.link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex min-h-[36px] items-center gap-1 text-sm font-semibold text-ink-primary transition-colors duration-150 hover:text-accent-text"
-                    >
-                      <span>{entry.link.label}</span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                )}
+                {entry.link && (() => {
+                  const isExternal = entry.link.href.startsWith('http');
+                  return (
+                    <div class="mt-4">
+                      <a
+                        href={entry.link.href}
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noopener noreferrer' : undefined}
+                        class="inline-flex min-h-[36px] items-center gap-1 text-sm font-semibold text-ink-primary transition-colors duration-150 hover:text-accent-text"
+                      >
+                        <span>{entry.link.label}</span>
+                        <span aria-hidden="true">{isExternal ? '↗' : '→'}</span>
+                      </a>
+                    </div>
+                  );
+                })()}
               </div>
 
               {entry.image && (

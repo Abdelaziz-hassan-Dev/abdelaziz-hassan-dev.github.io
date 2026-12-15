@@ -140,7 +140,7 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
       dates: '10/2024 – 01/2025',
       title: 'Real-Time Color Recognition',
       summary:
-        'An early Arduino Uno project using a TCS3200 sensor with a calibration mode, displaying detected colors on an I2C LCD and reproducing them on an RGB LED.',
+        "Hey, we all started somewhere — don't judge the Arduino Uno project 😂. A TCS3200 color sensor with a calibration mode, an I2C LCD, and an RGB LED that mirrors whatever color you put in front of it.",
       techPills: ['Arduino Uno', 'C++', 'TCS3200', 'I2C', 'PWM'],
       githubUrl: 'https://github.com/Abdelaziz-hassan-Dev/Color_Sensor_Project',
       thumbnailPath: 'assets/projects/color-sensor/hero.jpg',
@@ -184,16 +184,21 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
         role: 'Embedded Systems Trainee',
         organization: 'Nwat-Alnahda',
         summary:
-          'Completed intensive STM32 firmware training covering interrupts, hardware timers, PWM, UART, and USB CDC communication.',
+          'STM32 firmware training covering interrupts, hardware timers, PWM, UART, and USB CDC communication. Everything we learned went straight into our final capstone, the Ball Balancing Robot, where I owned the control firmware and our team placed 2nd overall.',
         image: 'assets/experience/nwat-alnahda.jpg',
         imageAlt: 'Nwat-Alnahda Embedded Systems training cohort holding completion certificates',
         imagePosition: 'top',
+        link: {
+          href: '/projects/ball-balancing',
+          label: 'View Ball Balancing Robot',
+        },
       },
       {
         period: '08/2025',
         role: 'Academic Excellence Recognition',
         organization: 'İlim Talebesi Vakfı',
-        summary: 'Recognized for academic performance among university students in Istanbul.',
+        summary:
+          'Awarded by İlim Talebesi Vakfı for academic standing. A proud moment that made the tough semesters worth it.',
         image: 'assets/experience/award.jpg',
         imageAlt:
           'Abdelaziz Hassan receiving the Academic Excellence certificate from İlim Talebesi Vakfı in 2025',
@@ -203,6 +208,8 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
         period: '2022 – 2026',
         role: 'B.Sc. in Computer Engineering',
         organization: 'Altınbaş University, Istanbul',
+        summary:
+          'Four years in Istanbul that took me from writing my first lines of C to building real embedded and IoT systems. Wrapped it up with my ESP32/FreeRTOS graduation project and plenty of hard-earned debugging lessons along the way.',
         image: 'assets/experience/graduation.jpg',
         imageAlt: 'Abdelaziz Hassan in Altınbaş University graduation gown holding his diploma',
         imagePosition: 'top',
@@ -297,7 +304,7 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
       dates: '10/2024 – 01/2025',
       title: 'Gerçek Zamanlı Renk Tanıma',
       summary:
-        'Kalibrasyon moduna sahip TCS3200 sensörüyle geliştirilen erken dönem Arduino Uno projesi; algılanan renkleri I2C LCD ekranda gösterir ve RGB LED ile yeniden üretir.',
+        'Hepimiz bir yerden başladık — Arduino Uno projesini yargılamayın 😂. Kalibrasyon moduna sahip bir TCS3200 renk sensörü, I2C LCD ekran ve önüne koyduğunuz rengi anında yansıtan bir RGB LED.',
       techPills: ['Arduino Uno', 'C++', 'TCS3200', 'I2C', 'PWM'],
       githubUrl: 'https://github.com/Abdelaziz-hassan-Dev/Color_Sensor_Project',
       thumbnailPath: 'assets/projects/color-sensor/hero.jpg',
@@ -341,16 +348,21 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
         role: 'Gömülü Sistemler Kursiyeri',
         organization: 'Nwat-Alnahda',
         summary:
-          'Kesme (interrupt), donanım zamanlayıcıları (timer), PWM, UART ve USB CDC haberleşmesini kapsayan yoğun STM32 firmware eğitimini tamamladım.',
+          'Kesme (interrupt), donanım zamanlayıcıları (timer), PWM, UART ve USB CDC haberleşmesini kapsayan STM32 firmware eğitimi. Öğrendiklerimizin tamamı doğrudan final bitirme projemiz olan Top Dengeleme Robotu’na aktarıldı; kontrol firmware’ini ben üstlendim ve ekibimiz genel klasmanda 2. oldu.',
         image: 'assets/experience/nwat-alnahda.jpg',
         imageAlt: 'Tamamlama sertifikalarıyla Nwat-Alnahda Gömülü Sistemler eğitim grubu',
         imagePosition: 'top',
+        link: {
+          href: '/tr/projects/ball-balancing',
+          label: 'Top Dengeleme Robotunu İncele',
+        },
       },
       {
         period: '08/2025',
         role: 'Akademik Başarı Ödülü',
         organization: 'İlim Talebesi Vakfı',
-        summary: 'İstanbul’daki üniversite öğrencileri arasında akademik başarı nedeniyle ödüle layık görüldüm.',
+        summary:
+          'Akademik başarı dolayısıyla İlim Talebesi Vakfı tarafından ödüle layık görüldüm. Zorlu dönemlerin emeğine değdiğini hissettiren gurur verici bir andı.',
         image: 'assets/experience/award.jpg',
         imageAlt: 'Abdelaziz Hassan, 2025 yılında İlim Talebesi Vakfı’ndan Akademik Başarı belgesini alırken',
         imagePosition: 'top',
@@ -359,6 +371,8 @@ const siteDataByLang: Record<Lang, LocalizedSiteData> = {
         period: '2022 – 2026',
         role: 'Bilgisayar Mühendisliği (Lisans)',
         organization: 'Altınbaş Üniversitesi, İstanbul',
+        summary:
+          'İstanbul’da ilk C satırlarımı yazmaktan gerçek gömülü ve IoT sistemler geliştirmeye uzanan dört yıl. Bu süreci ESP32/FreeRTOS tabanlı bitirme projem ve yol boyunca edindiğim bolca hata ayıklama deneyimiyle tamamladım.',
         image: 'assets/experience/graduation.jpg',
         imageAlt: 'Abdelaziz Hassan, Altınbaş Üniversitesi mezuniyet cübbesi ve diplomasıyla',
         imagePosition: 'top',
